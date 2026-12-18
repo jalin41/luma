@@ -24,9 +24,16 @@ data/local/
 
 # Logs e cache
 *.log
+*.tsbuildinfo
 .DS_Store
 .cache/
 coverage/
+
+# Tauri generated schemas
+apps/desktop/src-tauri/gen/schemas/
+
+# Ferramentas locais do editor/agentes
+.claude/
 
 # Editor
 .vscode/*

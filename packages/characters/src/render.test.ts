@@ -43,6 +43,55 @@ describe("renderPetSVG", () => {
     expect(happy).not.toContain(">z</text>");
   });
 
+  it("expressões extras geram rostos distintos e classes de animação", () => {
+    const expressions = ["play", "love", "excited", "wink", "shy", "dizzy", "eat", "drink", "bathe"] as const;
+    const svgs = expressions.map((animation) => renderPetSVG(sample, { animation }));
+    expect(new Set(svgs).size).toBe(expressions.length);
+    for (const e of expressions) expect(ANIMATION_CLASS[e]).toBeTruthy();
+    expect(PET_ANIMATION_CSS).toContain("luma-play-bounce");
+    expect(PET_ANIMATION_CSS).toContain("luma-love-sway");
+    expect(PET_ANIMATION_CSS).toContain("luma-eat-lean");
+    expect(PET_ANIMATION_CSS).toContain("luma-sip-bob");
+    expect(PET_ANIMATION_CSS).toContain("luma-act-eat .luma-actor");
+    const eatSvg = renderPetSVG(sample, { animation: "eat" });
+    expect(eatSvg).toContain("luma-spoon");
+    expect(eatSvg).toContain("luma-bite");
+    const drinkSvg = renderPetSVG(sample, { animation: "drink" });
+    expect(drinkSvg).toContain("luma-cup");
+    expect(drinkSvg).toContain("luma-water");
+    const batheSvg = renderPetSVG(sample, { animation: "bathe" });
+    expect(batheSvg).toContain("luma-bub");
+    expect(batheSvg).toContain("luma-drop");
+  });
+
+  it("无手角色（幽灵）的吃喝动作不需要手持道具", () => {
+    const ghost = generateCharacters().find((c) => c.category === "ghost")!;
+    const drink = renderPetSVG(ghost, { animation: "drink" });
+    expect(drink).toContain("luma-water");
+    expect(drink).not.toContain("luma-cup"); // 杯子固定不动，不自己飞到嘴边
+    const eat = renderPetSVG(ghost, { animation: "eat" });
+    expect(eat).toContain("luma-bite");
+    expect(eat).not.toContain("luma-spoon"); // 没有手，不用勺子
+
+    // 有手的 Q 版角色仍使用勺子/举杯动作
+    const chibi = generateCharacters().find((c) => c.category === "animal")!;
+    expect(renderPetSVG(chibi, { animation: "eat" })).toContain("luma-spoon");
+    expect(renderPetSVG(chibi, { animation: "drink" })).toContain("luma-cup");
+  });
+
+  it("depth3d adiciona camadas de profundidade e gradientes", () => {
+    const ghost = generateCharacters().find((c) => c.category === "ghost")!;
+    const flat = renderPetSVG(ghost, { animation: "idle" });
+    const deep = renderPetSVG(ghost, { animation: "idle", depth3d: true });
+    expect(deep).not.toBe(flat);
+    expect(deep).toContain("dp-g-");
+    expect(deep).toContain("dl-g-");
+    expect(deep).toContain('transform="translate(0 4)"');
+    // 有肢体的角色也能开启立体模式
+    const animal = generateCharacters().find((c) => c.category === "animal")!;
+    expect(renderPetSVG(animal, { animation: "idle", depth3d: true })).toContain("dp-g-");
+  });
+
   it("brilho reduzido diminui a opacidade do corpo", () => {
     const dim = renderPetSVG(sample, { light: 0.2 });
     const bright = renderPetSVG(sample, { light: 1 });

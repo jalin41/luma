@@ -9,6 +9,8 @@ import { useSyncStore } from "../stores/syncStore";
 import { useArtStore } from "../stores/artStore";
 import { useMemoryStore } from "../stores/memoryStore";
 import { useChatStore } from "../stores/chatStore";
+import { isAutostartEnabled, setAutostartEnabled } from "../lib/autostart";
+import { ConfirmDialog } from "./ConfirmDialog";
 import type { SyncMode } from "@luma/shared";
 import { downloadBackup, importBackup, eraseAllData } from "../lib/dataPrivacy";
 
@@ -24,6 +26,7 @@ export function SettingsPanel() {
   const demoGrow = useProgressStore((s) => s.demoGrow);
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const [dialog, setDialog] = useState<"clearChat" | "erase" | null>(null);
 
   const onImport = (file: File) => {
     const reader = new FileReader();
@@ -35,24 +38,8 @@ export function SettingsPanel() {
     reader.readAsText(file);
   };
 
-  const onClearChat = () => {
-    const ok = window.confirm(
-      "确定清空全部聊天记录吗？\n\n宠物、关系、长期记忆和日记不受影响，但模型会忘记最近聊过的上下文。",
-    );
-    if (!ok) return;
-    useChatStore.getState().clearHistory();
-    setMsg("聊天记录已清空 🧹");
-  };
-
-  const onErase = () => {
-    const ok = window.confirm(
-      "要从零开始吗？\n\n这会清除所有数据（宠物、日记、习惯、成就、联系人）并回到最初——就像一只全新的 LUMA。无法撤销。",
-    );
-    if (ok) {
-      eraseAllData();
-      location.reload();
-    }
-  };
+  const onClearChat = () => setDialog("clearChat");
+  const onErase = () => setDialog("erase");
 
   return (
     <div className="flex h-full flex-col gap-4 overflow-y-auto pr-1">
@@ -110,6 +97,9 @@ export function SettingsPanel() {
 
       {/* Sincronização */}
       <SyncSection />
+
+      {/* 开机自启 */}
+      <StartupSection />
 
       {/* privacidade */}
       <section>
@@ -172,6 +162,33 @@ export function SettingsPanel() {
       <p className="px-1 pb-2 text-center text-[10px] text-luma-muted/70">
         LUMA 是陪伴与关怀 —— 不能替代专业帮助。💛
       </p>
+
+      <ConfirmDialog
+        open={dialog === "clearChat"}
+        title="清空聊天记录"
+        message={"确定清空全部聊天记录吗？\n\n宠物、关系、长期记忆和日记不受影响，但模型会忘记最近聊过的上下文。"}
+        confirmLabel="清空记录"
+        danger
+        onCancel={() => setDialog(null)}
+        onConfirm={() => {
+          setDialog(null);
+          useChatStore.getState().clearHistory();
+          setMsg("聊天记录已清空 🧹");
+        }}
+      />
+      <ConfirmDialog
+        open={dialog === "erase"}
+        title="从零开始"
+        message={"这会清除所有数据（宠物、日记、习惯、成就、联系人）并回到最初——就像一只全新的 LUMA。\n\n无法撤销。"}
+        confirmLabel="清除所有数据"
+        danger
+        onCancel={() => setDialog(null)}
+        onConfirm={() => {
+          setDialog(null);
+          setMsg("正在清除所有数据……");
+          void eraseAllData().finally(() => location.reload());
+        }}
+      />
     </div>
   );
 }
@@ -441,6 +458,7 @@ function MemorySection() {
   const clearSummaries = useMemoryStore((s) => s.clearSummaries);
   const [draft, setDraft] = useState("");
   const [flash, setFlash] = useState<string | null>(null);
+  const [confirmClear, setConfirmClear] = useState(false);
   const list = [...memories].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
   const submit = () => {
@@ -539,9 +557,7 @@ function MemorySection() {
             </p>
             <button
               type="button"
-              onClick={() => {
-                if (window.confirm("清空全部对话摘要？")) clearSummaries();
-              }}
+              onClick={() => setConfirmClear(true)}
               className="text-[10px] text-luma-muted transition hover:text-red-300"
             >
               清空摘要
@@ -556,6 +572,69 @@ function MemorySection() {
           </div>
         </div>
       )}
+
+      <ConfirmDialog
+        open={confirmClear}
+        title="清空对话摘要"
+        message={"确定清空全部对话摘要吗？\n\n长期记忆和聊天记录不受影响。"}
+        confirmLabel="清空摘要"
+        danger
+        onCancel={() => setConfirmClear(false)}
+        onConfirm={() => {
+          setConfirmClear(false);
+          clearSummaries();
+        }}
+      />
+    </section>
+  );
+}
+
+function StartupSection() {
+  const [enabled, setEnabled] = useState<boolean | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    void isAutostartEnabled().then(setEnabled);
+  }, []);
+
+  const toggle = async () => {
+    const next = !(enabled ?? false);
+    const res = await setAutostartEnabled(next);
+    if (res.ok) {
+      setEnabled(next);
+      setMsg(next ? "已开启：登录 Windows 后会自动启动 LUMA" : "已关闭开机自启");
+    } else {
+      setMsg(`设置失败：${res.error ?? "未知错误"}`);
+    }
+  };
+
+  return (
+    <section>
+      <h3 className="mb-1.5 px-1 text-xs font-semibold text-luma-ink">开机自启</h3>
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-3">
+        <div className="min-w-0">
+          <p className="text-[12px] text-luma-ink">登录 Windows 后自动启动 LUMA</p>
+          <p className="mt-0.5 text-[10px] leading-relaxed text-luma-muted">
+            {enabled === null ? "检测中……" : enabled ? "当前：已开启" : "当前：未开启"}
+            {msg ? ` · ${msg}` : ""}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => void toggle()}
+          disabled={enabled === null}
+          className={`shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-bold transition disabled:opacity-40 ${
+            enabled
+              ? "border border-emerald-300/30 bg-emerald-400/15 text-emerald-200"
+              : "bg-gradient-to-r from-luma-accent to-luma-accent2 text-luma-bg0"
+          }`}
+        >
+          {enabled ? "关闭" : "开启"}
+        </button>
+      </div>
+      <p className="mt-1.5 px-1 text-[10px] leading-relaxed text-luma-muted/70">
+        开发模式下绑定的是当前的调试程序路径；正式安装版请安装后再开启。
+      </p>
     </section>
   );
 }
@@ -614,7 +693,7 @@ const SYNC_STATUS: Record<string, string> = {
 };
 
 function SyncSection() {
-  const { mode, baseUrl, status, message, lastSyncAt, setMode, setBaseUrl, syncNow } =
+  const { mode, baseUrl, token, status, message, lastSyncAt, setMode, setBaseUrl, setToken, syncNow } =
     useSyncStore();
 
   return (
@@ -651,6 +730,15 @@ function SyncSection() {
             value={baseUrl}
             onChange={(e) => setBaseUrl(e.target.value)}
             placeholder="http://localhost:4000"
+            className="rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-sm text-luma-ink outline-none"
+          />
+          <label className="text-[10px] text-luma-muted">访问令牌（可选，对应服务端 LUMA_SYNC_TOKEN）</label>
+          <input
+            type="password"
+            value={token}
+            onChange={(e) => setToken(e.target.value)}
+            placeholder="留空表示服务端未启用令牌"
+            autoComplete="off"
             className="rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-sm text-luma-ink outline-none"
           />
           <div className="flex items-center justify-between">

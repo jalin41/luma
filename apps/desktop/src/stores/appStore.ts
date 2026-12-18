@@ -70,7 +70,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
   },
 
   reset: () => {
-    kvRemove(LS_KEY);
+    void kvRemove(LS_KEY);
     set({
       phase: "onboarding",
       adoptedDefId: null,

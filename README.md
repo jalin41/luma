@@ -4,7 +4,8 @@
 
 ### Um ser vivo digital que mora no seu computador e cresce com você. 🌙
 
-Companhia • bem-estar • autocuidado • memória viva — **100% offline, 100% seu.**
+Companhia • bem-estar • autocuidado • memória viva — **offline-first, local e seu**
+(IA local Ollama ou gateway OpenAI-compatible opcional).
 
 <br/>
 
@@ -94,16 +95,18 @@ caminho para sprites/ilustração ricos via Plugin Engine — ver
 
 | | | |
 |---|---|---|
-| 🏡 **Casa** — pet vivo, reage ao humor | 💬 **Conversa** — IA local com memória | 🌌 **Mundo espelho** — paisagem da jornada |
+| 🏡 **Casa** — pet vivo, reage ao humor | 💬 **Conversa** — IA local/opcional com memória | 🌌 **Mundo espelho** — paisagem da jornada |
 | 📖 **História** — narrativa contínua | 📓 **Diário** — vira estrelas no mundo | 🌿 **Hábitos** — check-in gentil + streak |
 | 🫧 **Respirar** — minigame de calma | 🎣 **Pescar** — minigame cozy | 🎀 **Loja** — skins (fagulhas) |
 | 💛 **Apoio** — contatos + recursos de crise | 🏆 **Conquistas** — badges sem punição | ⚙️ **Ajustes** — IA, país, privacidade |
+| 🐾 **Modo 桌宠** — janela transparente no desktop + bandeja | 🧼 **Necessidades gentis** — fome/limpeza sem barras | 🚀 **Início automático** — opcional no Windows |
 
 </div>
 
 **Por baixo:** Emotional Context Engine (lê o tom, sem clínica), Memory tiers
-(curto/longo/emocional/marco), Growth Engine (ciclo de vida), AI Orchestrator
-(escolhe o melhor modelo local pela sua RAM), Plugin Engine (extensível) e mais.
+(curto/longo/emocional/marco + resumo rolante), Growth Engine (ciclo de vida),
+AI Orchestrator (escolhe o melhor modelo local pela sua RAM), Safety Layer,
+Plugin Engine (extensível), necessidades gentis, sync opt-in e mais.
 
 ---
 
@@ -125,6 +128,13 @@ pnpm --filter @luma/desktop tauri dev
 ollama pull phi3:mini      # ou gemma2:2b, llama3.2, qwen2.5, mistral...
 # depois, no app: ⚙️ Ajustes → IA local (Ollama) → Testar conexão
 ```
+
+### Gateway OpenAI-compatible (opcional)
+No app: ⚙️ Ajustes → 单位网关, informe Base URL (`http://host:port` ou `.../v1`),
+API Key e modelo (ex.: New API, LM Studio, vLLM, DeepSeek). Nesse modo as mensagens
+do chat são enviadas ao gateway; a API Key fica apenas no seu computador (localStorage
++ SQLite local, em texto puro — não use em computador público). Memórias e diário
+continuam locais.
 
 ### Comandos úteis
 ```bash
@@ -150,7 +160,9 @@ tamago/
 │   ├── characters/  # 100 personagens (gerador) + renderizador SVG
 │   └── db/          # schema SQLite + PostgreSQL
 └── apps/
-    └── desktop/     # Tauri + React + Zustand + Tailwind (app nativo)
+    ├── desktop/     # Tauri + React + Zustand + Tailwind (app nativo + 3D ghost)
+    ├── web/         # site institucional Next.js
+    └── api/         # API de sync opcional (padrão: só 127.0.0.1)
 ```
 
 📚 **Documentação completa** em [`docs/`](docs/):
@@ -194,7 +206,7 @@ completo em **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 - [x] **Fase 2** — Chat + IA Local + Memory
 - [x] **Fase 3** — Relationship + World + Hábitos + Crescimento
 - [x] **Sprints A–D** — Emoção, Memória em camadas, Narrativa, Eventos, AI Orchestrator, Plugin Engine
-- [ ] **Fase 4** — Web sincronizada + Backend + Sync
+- [ ] **Fase 4** — Web sincronizada + Backend + Sync (site, API de sync opt-in e pull no desktop já existem)
 - [ ] **V2** — Família do pet (moradores), Mobile, galeria comunitária
 
 Detalhes em [docs/02-ROADMAP.md](docs/02-ROADMAP.md) e [docs/14-ROADMAP-UNIFICADO.md](docs/14-ROADMAP-UNIFICADO.md).

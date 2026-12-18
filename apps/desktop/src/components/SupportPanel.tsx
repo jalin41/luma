@@ -10,6 +10,7 @@ import {
 } from "@luma/core";
 import type { ContactRelation, EmergencyMode } from "@luma/shared";
 import { useSupportStore } from "../stores/supportStore";
+import { ConfirmDialog } from "./ConfirmDialog";
 
 const RELATION_LABEL: Record<ContactRelation, string> = {
   family: "家人",
@@ -33,6 +34,7 @@ export function SupportPanel() {
   const provider = useMemo(() => getHelpProvider(country), [country]);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const [pendingAlert, setPendingAlert] = useState<{ names: string; message: string } | null>(null);
 
   const handleAlert = (kind: AlertKind) => {
     const decision = decideAlert(kind, prefs, contacts);
@@ -52,14 +54,10 @@ export function SupportPanel() {
     }
     if (decision.action === "confirm") {
       const names = decision.contacts.map((c) => c.name).join("、");
-      const ok = window.confirm(
-        `发送消息“${buildAlert(kind, decision.contacts).message}”给：${names}？\n\n（不会分享任何聊天记录或日记。）`,
-      );
-      setFeedback(
-        ok
-          ? `好的。需要的时候，随时联系 ${names}。💛`
-          : "没关系，什么都没有发送。",
-      );
+      setPendingAlert({
+        names,
+        message: buildAlert(kind, decision.contacts).message,
+      });
     }
   };
 
@@ -205,6 +203,36 @@ export function SupportPanel() {
           ))}
         </div>
       </div>
+
+      <ConfirmDialog
+        open={Boolean(pendingAlert)}
+        title="向支持者求助"
+        message={
+          pendingAlert
+            ? `准备好的消息：\n“${pendingAlert.message}”\n\n发给：${pendingAlert.names}\n\n（只是复制到剪贴板帮你转发，LUMA 不会自动发送，也不会分享聊天记录或日记。）`
+            : ""
+        }
+        confirmLabel="复制消息"
+        cancelLabel="先不用"
+        onCancel={() => {
+          setPendingAlert(null);
+          setFeedback("没关系，什么都没有发送。");
+        }}
+        onConfirm={() => {
+          const alert = pendingAlert;
+          setPendingAlert(null);
+          if (!alert) return;
+          const fallback = `好的。需要的时候，随时联系 ${alert.names}。💛`;
+          if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+            void navigator.clipboard
+              .writeText(alert.message)
+              .then(() => setFeedback(`消息已复制，可以粘贴发给 ${alert.names}。💛`))
+              .catch(() => setFeedback(fallback));
+          } else {
+            setFeedback(fallback);
+          }
+        }}
+      />
     </div>
   );
 }

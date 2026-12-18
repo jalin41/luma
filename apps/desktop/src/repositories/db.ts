@@ -1,6 +1,8 @@
-// Acesso ao SQLite via tauri-plugin-sql. Carregado dinamicamente para que o app
-// continue rodando no browser (dev) sem o Tauri — nesse caso db() retorna null
-// e os repositórios usam memória. Veja docs/03-BANCO-DE-DADOS.md.
+// Acesso ao SQLite via tauri-plugin-sql. O pacote JS é empacotado junto com o
+// frontend (é apenas um wrapper fino de invoke), e só é inicializado quando o
+// app roda dentro do Tauri; no browser/dev db() retorna null e os repositórios
+// usam memória. Veja docs/03-BANCO-DE-DADOS.md.
+import Database from "@tauri-apps/plugin-sql";
 
 export interface SqlDatabase {
   execute(query: string, bindValues?: unknown[]): Promise<unknown>;
@@ -16,15 +18,16 @@ export function isTauri(): boolean {
 
 export function db(): Promise<SqlDatabase | null> {
   if (dbPromise) return dbPromise;
-  dbPromise = (async () => {
-    if (!isTauri()) return null;
-    // Especificador dinâmico (variável) para o bundler NÃO analisar estaticamente:
-    // o pacote só existe no contexto Tauri (instalado no build nativo).
-    const pkg = ["@tauri-apps", "plugin-sql"].join("/");
-    const mod = (await import(/* @vite-ignore */ pkg)) as {
-      default: { load(path: string): Promise<SqlDatabase> };
-    };
-    return mod.default.load("sqlite:luma.db");
-  })();
+  if (!isTauri()) {
+    dbPromise = Promise.resolve(null);
+    return dbPromise;
+  }
+  dbPromise = Database.load("sqlite:luma.db")
+    .then((database) => database as unknown as SqlDatabase)
+    .catch((e) => {
+      console.warn("SQLite 初始化失败，将仅使用 localStorage", e);
+      dbPromise = null;
+      return null;
+    });
   return dbPromise;
 }

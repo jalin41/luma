@@ -1,9 +1,14 @@
 // Privacidade — exportar / importar / apagar TODOS os dados do usuário.
 // Requisito do produto (docs/01 e briefing): dados são do usuário, sempre
-// exportáveis e apagáveis. Hoje os stores usam localStorage; este módulo é a
-// fonte única das chaves para um backup/restauro coerente.
-import { kvGet, kvSet, kvRemove } from "../repositories";
+// exportáveis e apagáveis. Hoje os stores usam localStorage (+ espelho SQLite);
+// este módulo é a fonte única das chaves para um backup/restauro coerente.
+import { db, kvGet, kvSet, flushKvWrites } from "../repositories";
 
+/**
+ * Chaves incluídas no backup do usuário (dados de conteúdo).
+ * Configurações/credenciais (luma.ai, luma.sync, luma.windowMode, luma.art)
+ * ficam fora do backup de propósito para não vazar API Key.
+ */
 export const LUMA_KEYS = [
   "luma.adoption", // appStore — pet adotado + nome
   "luma.progress", // progressStore — crescimento, badges, streak
@@ -13,6 +18,19 @@ export const LUMA_KEYS = [
   "luma.support", // supportStore — contatos + emergência
   "luma.chat.v1", // chatStore — 聊天记录 + 关系值
   "luma.summaries.v1", // memoryStore — 对话滚动摘要
+  "luma.needs.v1", // needsStore — 饱食度/清洁度
+] as const;
+
+/**
+ * Todas as chaves persistidas pelo app (inclui configurações e credenciais),
+ * usadas para hidratar do SQLite no boot e para "清除所有数据".
+ */
+export const STORAGE_KEYS = [
+  ...LUMA_KEYS,
+  "luma.ai", // aiStore — provider/modelo + API Key (local)
+  "luma.sync", // syncStore — modo + servidor + token
+  "luma.windowMode", // windowStore — painel/桌宠
+  "luma.art", // artStore — estilo de arte (string crua)
 ] as const;
 
 export interface LumaBackup {
@@ -74,7 +92,41 @@ export function importBackup(json: string): boolean {
   return true;
 }
 
-/** Apaga TODOS os dados do LUMA (irreversível). */
-export function eraseAllData(): void {
-  for (const key of LUMA_KEYS) kvRemove(key);
+/**
+ * Apaga TODOS os dados do LUMA (irreversível): localStorage, espelho SQLite
+ * (app_kv) e tabelas de estado (character_states). Aguarda as escritas
+ * pendentes antes de deletar para evitar que um write antigo recrie registros.
+ */
+export async function eraseAllData(): Promise<void> {
+  try {
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const key = localStorage.key(i);
+      if (key && (key.startsWith("luma.") || (STORAGE_KEYS as readonly string[]).includes(key))) {
+        localStorage.removeItem(key);
+      }
+    }
+  } catch {
+    /* ignore */
+  }
+  for (const key of STORAGE_KEYS) {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      /* ignore */
+    }
+  }
+  // Garante que nenhum write anterior em andamento seja aplicado depois do DELETE.
+  await flushKvWrites();
+  const database = await db();
+  if (!database) return;
+  try {
+    await database.execute("DELETE FROM app_kv");
+  } catch {
+    /* ignore */
+  }
+  try {
+    await database.execute("DELETE FROM character_states");
+  } catch {
+    /* ignore */
+  }
 }

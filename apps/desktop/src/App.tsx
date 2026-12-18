@@ -6,9 +6,11 @@ import { useProgressStore } from "./stores/progressStore";
 import { useHabitsStore } from "./stores/habitsStore";
 import { useShopStore } from "./stores/shopStore";
 import { stageScale, stageLabel } from "@luma/core";
+import type { PetExpression } from "@luma/characters";
 import { PetView } from "./components/PetView";
 import { Scene } from "./components/Scene";
-import { InteractionBar } from "./components/InteractionBar";
+import { InteractionBar, type InteractionAction } from "./components/InteractionBar";
+import { useNeedsStore } from "./stores/needsStore";
 import { Onboarding } from "./components/Onboarding";
 import { EggHatch } from "./components/EggHatch";
 import { Chat } from "./components/Chat";
@@ -27,6 +29,10 @@ import { PetSpeech } from "./components/PetSpeech";
 import { Celebration } from "./components/Celebration";
 import { relationshipLabel } from "./lib/relationshipLabel";
 import { SPECIES_LABEL } from "./lib/categories";
+import { DesktopPet } from "./components/DesktopPet";
+import { Ghost3D } from "./components/Ghost3D";
+import { useWindowStore } from "./stores/windowStore";
+import { applyWindowMode, listenTauriEvent } from "./lib/windowControl";
 
 type Tab =
   | "pet"
@@ -82,11 +88,23 @@ function Home() {
   const dailyCheckin = useProgressStore((s) => s.dailyCheckin);
   const sparks = useHabitsStore((s) => s.sparks);
   const skinColors = useShopStore((s) => s.skinColors());
+  const setWindowMode = useWindowStore((s) => s.setMode);
+  const tickNeeds = useNeedsStore((s) => s.tick);
   const [tab, setTab] = useState<Tab>("pet");
+  const [reaction, setReaction] = useState<{ text: string; expr: PetExpression } | null>(null);
+  const [petTilt, setPetTilt] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
 
   const character = findCharacter(adoptedDefId);
   const rel = relationshipLabel(relationship);
   const scale = stageScale(growth.stage);
+  const displayName = petName.trim() || character.name;
+  const useGhost3D = character.category === "ghost";
+
+  useEffect(() => {
+    if (!reaction) return;
+    const t = setTimeout(() => setReaction(null), 3200);
+    return () => clearTimeout(t);
+  }, [reaction]);
 
   useEffect(() => {
     if (adoptedDefId) setCharacter(adoptedDefId);
@@ -95,20 +113,70 @@ function Home() {
   useEffect(() => {
     void hydrate();
     dailyCheckin(); // conta o convívio do dia (alimenta crescimento + streak)
-    const id = setInterval(runTick, 30_000);
+    tickNeeds();
+    const id = setInterval(() => {
+      runTick();
+      tickNeeds();
+    }, 30_000);
     return () => clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hydrate, runTick]);
+  }, [hydrate, runTick, tickNeeds]);
 
-  // interações também alimentam o crescimento (pontos de cuidado)
-  const handleInteract = (kind: Parameters<typeof interact>[0]) => {
+  // 互动：真正更新宠物状态，并给出看得见的文字/动作反馈
+  const handleInteract = (action: InteractionAction) => {
+    if (action === "feed") {
+      interact("comfort");
+      care("interaction");
+      useNeedsStore.getState().feed();
+      setReaction({ text: `${displayName} 啊呜啊呜，吃得津津有味～ 🍖`, expr: "eat" });
+      return;
+    }
+    if (action === "drink") {
+      interact("comfort");
+      care("interaction");
+      setReaction({ text: `${displayName} 咕咚咕咚喝了好多水，好清爽～ 💧`, expr: "drink" });
+      return;
+    }
+    if (action === "clean") {
+      interact("comfort");
+      care("interaction");
+      useNeedsStore.getState().wash();
+      setReaction({ text: `${displayName} 洗得香喷喷的，清爽多啦～ 🧼`, expr: "bathe" });
+      return;
+    }
+    const kind = action;
     interact(kind);
-    care(kind === "checkin" ? "checkin" : "interaction");
+    if (kind === "talk") {
+      care("interaction");
+      setReaction(null);
+      setTab("chat");
+      return;
+    }
+    if (kind === "checkin") {
+      dailyCheckin();
+      care("checkin");
+      const streakNow = useProgressStore.getState().streak.current;
+      setReaction({ text: `今天也来啦，已连续陪伴 ${streakNow} 天 ✅`, expr: "wink" });
+      return;
+    }
+    care("interaction");
+    if (kind === "play") {
+      setReaction({ text: `${displayName} 玩得好开心！🎾`, expr: "play" });
+    } else if (kind === "comfort") {
+      setReaction({ text: `${displayName} 好喜欢你，蹭蹭你～ 💗`, expr: "love" });
+    } else {
+      setReaction({ text: `${displayName} 打了个盹，精神满满 😴`, expr: "sleep" });
+    }
+  };
+
+  const enterPetMode = () => {
+    setWindowMode("pet");
+    void applyWindowMode("pet");
   };
 
   return (
     <div className="relative flex h-full w-full flex-col overflow-hidden bg-gradient-to-b from-luma-bg to-luma-bg0">
-      <TitleBar title="LUMA" />
+      <TitleBar title="LUMA" onPetMode={enterPetMode} />
       <Celebration />
 
       {/* header do pet */}
@@ -159,18 +227,60 @@ function Home() {
             <div className="min-h-0 flex-1">
               <Scene signals={signals}>
                 <div className="flex flex-col items-center gap-2">
-                  <PetView
-                    character={character}
-                    signals={signals}
-                    size={184}
-                    scale={scale}
-                    skinColors={skinColors}
-                    stage={growth.stage}
-                    branch={growth.branch}
-                    onPet={() => handleInteract("comfort")}
-                  />
+                  <div
+                    className="transition-transform duration-100"
+                    style={{
+                      transform: useGhost3D
+                        ? undefined
+                        : `perspective(800px) rotateX(${petTilt.x}deg) rotateY(${petTilt.y}deg)`,
+                      transformStyle: "preserve-3d",
+                    }}
+                    onMouseMove={(e) => {
+                      const r = e.currentTarget.getBoundingClientRect();
+                      if (r.width <= 0 || r.height <= 0) return;
+                      const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+                      const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+                      const next = { x: Math.round(-dy * 12 * 10) / 10, y: Math.round(dx * 16 * 10) / 10 };
+                      setPetTilt((p) => (p.x === next.x && p.y === next.y ? p : next));
+                    }}
+                    onMouseLeave={() => setPetTilt({ x: 0, y: 0 })}
+                    onClick={useGhost3D ? () => handleInteract("comfort") : undefined}
+                  >
+                    {useGhost3D ? (
+                      <Ghost3D
+                        expression={reaction?.expr}
+                        size={Math.round(184 * scale)}
+                        skinColors={skinColors}
+                        tilt={petTilt}
+                        fallback={
+                          <PetView
+                            character={character}
+                            signals={signals}
+                            expression={reaction?.expr}
+                            size={184}
+                            scale={scale}
+                            skinColors={skinColors}
+                            stage={growth.stage}
+                            branch={growth.branch}
+                          />
+                        }
+                      />
+                    ) : (
+                      <PetView
+                        character={character}
+                        signals={signals}
+                        expression={reaction?.expr}
+                        size={184}
+                        scale={scale}
+                        skinColors={skinColors}
+                        stage={growth.stage}
+                        branch={growth.branch}
+                        onPet={() => handleInteract("comfort")}
+                      />
+                    )}
+                  </div>
                   <p className="max-w-xs text-center text-sm text-luma-ink/90">
-                    {petLine(signals.animation, petName)}
+                    {reaction ? reaction.text : petLine(signals.animation, petName)}
                   </p>
                   <PetSpeech />
                 </div>
@@ -290,6 +400,25 @@ export default function App() {
   const hatch = useAppStore((s) => s.hatch);
   const adoptedDefId = useAppStore((s) => s.adoptedDefId);
   const petName = useAppStore((s) => s.petName);
+  const mode = useWindowStore((s) => s.mode);
+
+  // 托盘菜单「打开完整面板」→ 切回完整面板模式并应用窗口尺寸
+  useEffect(() => {
+    return listenTauriEvent("luma://panel", () => {
+      useWindowStore.getState().setMode("panel");
+      void applyWindowMode("panel");
+    });
+  }, []);
+
+  // 引导/孵化阶段强制回到完整面板尺寸，避免桌宠小窗口装不下引导页
+  useEffect(() => {
+    if (phase !== "home" || !adoptedDefId || !hatched) {
+      if (useWindowStore.getState().mode !== "panel") {
+        useWindowStore.getState().setMode("panel");
+      }
+      void applyWindowMode("panel");
+    }
+  }, [phase, adoptedDefId, hatched]);
 
   if (phase === "onboarding") return <Onboarding />;
 
@@ -303,6 +432,8 @@ export default function App() {
       />
     );
   }
+
+  if (mode === "pet") return <DesktopPet />;
 
   return <Home />;
 }

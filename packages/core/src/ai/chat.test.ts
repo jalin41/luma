@@ -91,4 +91,29 @@ describe("talkToPet (fluxo com Safety)", () => {
     });
     expect(r.offeredResources).toBe(false);
   });
+
+  it("streaming: repassa parciais acumulados e devolve texto final", async () => {
+    const parts: string[] = [];
+    const streamProvider = {
+      id: "mock" as const,
+      isAvailable: async () => true,
+      generate: async () => ({ text: "unused" }),
+      async *stream() {
+        yield "你";
+        yield "好";
+        yield "呀";
+      },
+    };
+    const r = await talkToPet({
+      character,
+      context: baseCtx,
+      history: [],
+      userMessage: "你好",
+      provider: streamProvider,
+      onPartial: (p) => parts.push(p),
+    });
+    expect(parts).toEqual(["你", "你好", "你好呀"]);
+    expect(r.reply).toBe("你好呀");
+    expect(r.error).toBeUndefined();
+  });
 });

@@ -41,6 +41,14 @@ interface HabitsStore extends Persisted {
   complete: (habitId: string) => number;
   /** adiciona fagulhas (recompensa de mini-games) */
   addSparks: (amount: number) => void;
+  /** mescla logs de hábitos vindos do servidor de sync (por habitId+date) */
+  mergeRemoteLogs: (records: RemoteHabitLogRecord[]) => number;
+}
+
+export interface RemoteHabitLogRecord {
+  habitId?: string;
+  date?: string;
+  deletedAt?: string | null;
 }
 
 export const useHabitsStore = create<HabitsStore>((set, get) => {
@@ -64,6 +72,31 @@ export const useHabitsStore = create<HabitsStore>((set, get) => {
       const next = { logs: get().logs, sparks: get().sparks + amount };
       persist(next);
       set(next);
+    },
+
+    mergeRemoteLogs: (records) => {
+      let logs = get().logs;
+      let changed = 0;
+      for (const r of records) {
+        if (!r || typeof r.habitId !== "string" || !r.habitId) continue;
+        if (typeof r.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(r.date)) continue;
+        const exists = logs.some((l) => l.habitId === r.habitId && l.date === r.date);
+        if (r.deletedAt) {
+          if (exists) {
+            logs = logs.filter((l) => !(l.habitId === r.habitId && l.date === r.date));
+            changed++;
+          }
+        } else if (!exists) {
+          logs = [...logs, { habitId: r.habitId, date: r.date }];
+          changed++;
+        }
+      }
+      if (changed > 0) {
+        const next = { logs, sparks: get().sparks };
+        persist(next);
+        set(next);
+      }
+      return changed;
     },
   };
 });

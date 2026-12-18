@@ -1,9 +1,14 @@
 // Barra de interações (ações com o pet). Curtas, gentis, opcionais.
 import type { InteractionKind } from "@luma/core";
 
-const ACTIONS: { kind: InteractionKind; label: string; emoji: string }[] = [
+export type InteractionAction = InteractionKind | "feed" | "clean" | "drink";
+
+const ACTIONS: { kind: InteractionAction; label: string; emoji: string }[] = [
   { kind: "talk", label: "聊天", emoji: "💬" },
+  { kind: "feed", label: "喂食", emoji: "🍖" },
+  { kind: "drink", label: "喝水", emoji: "💧" },
   { kind: "play", label: "玩耍", emoji: "🎾" },
+  { kind: "clean", label: "清洁", emoji: "🧼" },
   { kind: "comfort", label: "贴贴", emoji: "🫂" },
   { kind: "rest", label: "休息", emoji: "😴" },
   { kind: "checkin", label: "签到", emoji: "✅" },
@@ -12,7 +17,7 @@ const ACTIONS: { kind: InteractionKind; label: string; emoji: string }[] = [
 export function InteractionBar({
   onAction,
 }: {
-  onAction: (kind: InteractionKind) => void;
+  onAction: (kind: InteractionAction) => void;
 }) {
   return (
     <div className="flex flex-wrap justify-center gap-2">

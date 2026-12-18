@@ -13,7 +13,7 @@ interface ChatProps {
 }
 
 export function Chat({ character, petName, onEmotion }: ChatProps) {
-  const { messages, sending, send, greet, offeredResources, lastError } = useChatStore();
+  const { messages, sending, send, greet, offeredResources, lastError, streamingText } = useChatStore();
   const award = useProgressStore((s) => s.award);
   const country = useSupportStore((s) => s.country);
   const [text, setText] = useState("");
@@ -62,11 +62,20 @@ export function Chat({ character, petName, onEmotion }: ChatProps) {
         ))}
         {sending && (
           <div className="flex justify-start">
-            <div className="flex items-center gap-1 rounded-2xl rounded-bl-md border border-white/10 bg-white/[0.07] px-3.5 py-2.5">
-              <Dot delay={0} />
-              <Dot delay={150} />
-              <Dot delay={300} />
-            </div>
+            {streamingText ? (
+              <div className="max-w-[82%] whitespace-pre-wrap rounded-2xl rounded-bl-md border border-white/10 bg-white/[0.07] px-3.5 py-2 text-sm leading-relaxed text-luma-ink">
+                <span className="mb-0.5 block text-[10px] font-semibold text-luma-accent">
+                  {petName}
+                </span>
+                {streamingText}
+              </div>
+            ) : (
+              <div className="flex items-center gap-1 rounded-2xl rounded-bl-md border border-white/10 bg-white/[0.07] px-3.5 py-2.5">
+                <Dot delay={0} />
+                <Dot delay={150} />
+                <Dot delay={300} />
+              </div>
+            )}
           </div>
         )}
         <div ref={endRef} />

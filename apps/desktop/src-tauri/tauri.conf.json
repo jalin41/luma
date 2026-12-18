@@ -17,14 +17,14 @@
         "title": "LUMA",
         "width": 420,
         "height": 640,
-        "minWidth": 340,
-        "minHeight": 520,
+        "minWidth": 200,
+        "minHeight": 240,
         "resizable": true,
         "transparent": true,
         "decorations": false,
         "alwaysOnTop": false,
         "skipTaskbar": false,
-        "shadow": true,
+        "shadow": false,
         "center": true
       }
     ],

@@ -100,6 +100,8 @@ interface ChatStore {
   sending: boolean;
   /** 上一条消息的错误提示（网关/模型调用失败或回退简易模式） */
   lastError: string | null;
+  /** 流式输出时当前的半成品回复（非流式或空闲时为 null） */
+  streamingText: string | null;
   /** Safety Layer ofereceu recursos reais na última resposta (sinal sensível) */
   offeredResources: boolean;
   send: (character: CharacterDef, text: string) => Promise<string>;
@@ -226,6 +228,7 @@ export const useChatStore = create<ChatStore>((set, get) => ({
   ...loadChat(),
   sending: false,
   lastError: null,
+  streamingText: null,
   offeredResources: false,
 
   dismissResources: () => set({ offeredResources: false }),
@@ -233,7 +236,7 @@ export const useChatStore = create<ChatStore>((set, get) => ({
   clearHistory: () => {
     if (get().sending) return;
     persistChat({ messages: [], relationship: get().relationship });
-    set({ messages: [], lastError: null, offeredResources: false });
+    set({ messages: [], lastError: null, streamingText: null, offeredResources: false });
   },
 
   greet: () => {
@@ -247,7 +250,7 @@ export const useChatStore = create<ChatStore>((set, get) => ({
   send: async (character, text) => {
     const clean = text.trim();
     if (!clean || get().sending) return "calm";
-    set({ sending: true, lastError: null });
+    set({ sending: true, lastError: null, streamingText: "" });
 
     const { messages, relationship } = get();
     const memories = useMemoryStore.getState().memories;
@@ -287,6 +290,7 @@ export const useChatStore = create<ChatStore>((set, get) => ({
       history,
       userMessage: clean,
       provider,
+      onPartial: (partial) => set({ streamingText: partial }),
     });
 
     // 记忆：简易模式用本地规则；真实模型用 LLM 异步提取（失败时退回规则候选）
@@ -319,6 +323,7 @@ export const useChatStore = create<ChatStore>((set, get) => ({
       relationship: nextRel,
       sending: false,
       lastError: errorText,
+      streamingText: null,
       offeredResources: result.offeredResources,
     });
 

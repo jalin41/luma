@@ -1,11 +1,15 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import App from "./App";
 import { hydrateFromSqlite } from "./repositories";
-import { LUMA_KEYS } from "./lib/dataPrivacy";
+import { STORAGE_KEYS } from "./lib/dataPrivacy";
 import "./index.css";
 
-function mount() {
+async function boot() {
+  // Restaura o cache local a partir do SQLite (durável) ANTES de importar o App:
+  // os stores Zustand leem o localStorage no momento em que seus módulos são
+  // avaliados, então a importação dinâmica garante que já vejam os dados restaurados.
+  await hydrateFromSqlite(STORAGE_KEYS).catch(() => false);
+  const { default: App } = await import("./App");
   ReactDOM.createRoot(document.getElementById("root")!).render(
     <React.StrictMode>
       <App />
@@ -13,6 +17,4 @@ function mount() {
   );
 }
 
-// Restaura o cache local a partir do SQLite (durável) caso o webview tenha sido
-// limpo; depois monta o app. No browser (sem Tauri) é no-op imediato.
-hydrateFromSqlite([...LUMA_KEYS]).finally(mount);
+void boot();

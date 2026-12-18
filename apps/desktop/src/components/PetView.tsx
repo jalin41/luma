@@ -5,6 +5,7 @@ import {
   renderFromSignals,
   ANIMATION_CLASS,
   PET_ANIMATION_CSS,
+  type PetExpression,
 } from "@luma/characters";
 import { pluginRegistry } from "@luma/core";
 import { useArtStore } from "../stores/artStore";
@@ -38,13 +39,20 @@ interface PetViewProps {
   stage?: LifeStage;
   /** ramo de evolução — adiciona um detalhe ao adulto */
   branch?: EvolutionBranch;
+  /** 临时表情/动作覆盖（贴贴、玩耍、卖萌、待机小动作等） */
+  expression?: PetExpression;
+  /** 是否绘制角色脚下椭圆阴影（桌宠模式传 false） */
+  groundShadow?: boolean;
+  /** 立体模式（伪 3D 厚度与光影） */
+  depth3d?: boolean;
   onPet?: () => void;
 }
 
-export function PetView({ character, signals, size = 200, scale = 1, skinColors, stage, branch, onPet }: PetViewProps) {
+export function PetView({ character, signals, size = 200, scale = 1, skinColors, stage, branch, expression, groundShadow, depth3d, onPet }: PetViewProps) {
   usePetAnimationCSS();
   const artStyle = useArtStore((s) => s.style);
-  const animClass = ANIMATION_CLASS[signals.animation];
+  const effectiveExpression = expression ?? signals.animation;
+  const animClass = ANIMATION_CLASS[effectiveExpression];
   const px = Math.round(size * scale);
 
   // Arte híbrida: no estilo "ai", se um sprite-pack fornecer arte para este pet
@@ -52,7 +60,7 @@ export function PetView({ character, signals, size = 200, scale = 1, skinColors,
   // renderizador vetorial — que sempre funciona. Alterna com um clique nos Ajustes.
   const sprite =
     artStyle === "ai" && stage !== "egg"
-      ? pluginRegistry.spriteFrame(character.id, signals.animation)
+      ? pluginRegistry.spriteFrame(character.id, effectiveExpression)
       : undefined;
 
   const inner = sprite ? (
@@ -70,8 +78,11 @@ export function PetView({ character, signals, size = 200, scale = 1, skinColors,
       dangerouslySetInnerHTML={{
         __html: renderFromSignals(character, signals, {
           size: px,
+          expression: effectiveExpression,
           // estilo "ai" sem sprite -> render rico (sombra+brilho); senão vetorial
           rich: artStyle === "ai",
+          ...(groundShadow !== undefined ? { groundShadow } : {}),
+          ...(depth3d !== undefined ? { depth3d } : {}),
           ...(skinColors ? { skinColors } : {}),
           ...(stage ? { stage } : {}),
           ...(branch ? { branch } : {}),

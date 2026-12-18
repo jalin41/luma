@@ -97,9 +97,24 @@ interface MemoryStore {
   addDiary: (text: string, emotion?: string) => Memory | null;
   /** apaga uma memória (privacidade) */
   remove: (id: string) => void;
+  /** mescla memórias vindas do servidor de sync (por id, respeita deletedAt) */
+  mergeRemote: (records: RemoteMemoryRecord[]) => number;
   /** entradas de diário, mais recentes primeiro */
   diaryEntries: () => Memory[];
 }
+
+export interface RemoteMemoryRecord {
+  id?: string;
+  userId?: string;
+  content?: string;
+  emotion?: string;
+  importance?: number;
+  source?: string;
+  createdAt?: string;
+  deletedAt?: string | null;
+}
+
+const VALID_SOURCES = new Set(["conversation", "habit", "mood", "manual"]);
 
 export const useMemoryStore = create<MemoryStore>((set, get) => {
   const commit = (next: Memory[]) => {
@@ -194,6 +209,57 @@ export const useMemoryStore = create<MemoryStore>((set, get) => {
 
     remove: (id) => {
       commit(get().memories.filter((m) => m.id !== id));
+    },
+
+    mergeRemote: (records) => {
+      let list = get().memories;
+      let changed = 0;
+      for (const r of records) {
+        if (!r || typeof r.id !== "string" || !r.id) continue;
+        if (r.deletedAt) {
+          const next = list.filter((m) => m.id !== r.id);
+          if (next.length !== list.length) {
+            list = next;
+            changed++;
+          }
+          continue;
+        }
+        const content = typeof r.content === "string" ? r.content.trim() : "";
+        if (!content) continue;
+        const source = VALID_SOURCES.has(String(r.source))
+          ? (r.source as Memory["source"])
+          : "conversation";
+        const mem: Memory = {
+          id: r.id,
+          userId: typeof r.userId === "string" && r.userId ? r.userId : "local",
+          content,
+          importance: Math.max(0, Math.min(100, Math.round(Number(r.importance) || 0))),
+          source,
+          createdAt:
+            typeof r.createdAt === "string" && r.createdAt
+              ? r.createdAt
+              : new Date().toISOString(),
+          ...(typeof r.emotion === "string" && r.emotion ? { emotion: r.emotion } : {}),
+        };
+        const idx = list.findIndex((m) => m.id === mem.id);
+        const existing = idx >= 0 ? list[idx] : undefined;
+        const same =
+          existing &&
+          existing.content === mem.content &&
+          existing.importance === mem.importance &&
+          existing.source === mem.source &&
+          existing.emotion === mem.emotion &&
+          existing.userId === mem.userId &&
+          existing.createdAt === mem.createdAt;
+        if (same) continue;
+        list =
+          idx >= 0
+            ? [...list.slice(0, idx), mem, ...list.slice(idx + 1)]
+            : [...list, mem];
+        changed++;
+      }
+      if (changed > 0) commit(list);
+      return changed;
     },
 
     diaryEntries: () =>

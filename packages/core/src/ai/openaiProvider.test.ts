@@ -130,4 +130,112 @@ describe("OpenAICompatProvider", () => {
     const p = new OpenAICompatProvider({ baseUrl: "http://host/v1", apiKey: "bad" });
     await expect(p.listModels()).rejects.toThrow("API Key 无效或未授权（401）");
   });
+
+  it("stream 逐块解析 SSE 并拼接文本", async () => {
+    const encoder = new TextEncoder();
+    const sse = [
+      'data: {"choices":[{"delta":{"content":"你"}}]}\n\n',
+      'data: {"choices":[{"delta":{"content":"好"}}]}\n\n',
+      "data: [DONE]\n\n",
+    ];
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        for (const part of sse) controller.enqueue(encoder.encode(part));
+        controller.close();
+      },
+    });
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(body, { status: 200, headers: { "Content-Type": "text/event-stream" } }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const p = new OpenAICompatProvider({ baseUrl: "http://host/v1", apiKey: "k", model: "m" });
+    const chunks: string[] = [];
+    for await (const c of p.stream(req)) chunks.push(c);
+    expect(chunks).toEqual(["你", "好"]);
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(JSON.parse(String(init.body)).stream).toBe(true);
+  });
+
+  it("stream 处理末尾没有换行符的 data 行", async () => {
+    const encoder = new TextEncoder();
+    const sse = [
+      'data: {"choices":[{"delta":{"content":"你"}}]}\n\n',
+      'data: {"choices":[{"delta":{"content":"好"}}]}',
+    ];
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(encoder.encode(sse.join("")));
+        controller.close();
+      },
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(body, { status: 200 })),
+    );
+    const p = new OpenAICompatProvider({ baseUrl: "http://host/v1", model: "m" });
+    const chunks: string[] = [];
+    for await (const c of p.stream(req)) chunks.push(c);
+    expect(chunks).toEqual(["你", "好"]);
+  });
+
+  it("stream 遇到 [DONE] 后停止读取后续数据", async () => {
+    const encoder = new TextEncoder();
+    const sse = [
+      'data: {"choices":[{"delta":{"content":"A"}}]}\n\n',
+      "data: [DONE]\n\n",
+      'data: {"choices":[{"delta":{"content":"B"}}]}\n\n',
+    ];
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(encoder.encode(sse.join("")));
+        controller.close();
+      },
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(body, { status: 200 })),
+    );
+    const p = new OpenAICompatProvider({ baseUrl: "http://host/v1", model: "m" });
+    const chunks: string[] = [];
+    for await (const c of p.stream(req)) chunks.push(c);
+    expect(chunks).toEqual(["A"]);
+  });
+
+  it("stream 在只有 reasoning_content 时回退输出推理文本", async () => {
+    const encoder = new TextEncoder();
+    const sse = [
+      'data: {"choices":[{"delta":{"reasoning_content":"想一想"}}]}\n\n',
+      'data: {"choices":[{"delta":{"reasoning_content":"再回复"}}]}\n\n',
+      "data: [DONE]\n\n",
+    ];
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(encoder.encode(sse.join("")));
+        controller.close();
+      },
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(body, { status: 200 })),
+    );
+    const p = new OpenAICompatProvider({ baseUrl: "http://host/v1", model: "m" });
+    const chunks: string[] = [];
+    for await (const c of p.stream(req)) chunks.push(c);
+    expect(chunks).toEqual(["想一想再回复"]);
+  });
+
+  it("stream 在 401 时抛可读错误", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => jsonResponse({ error: { message: "bad key" } }, 401)),
+    );
+    const p = new OpenAICompatProvider({ baseUrl: "http://host/v1", apiKey: "bad", model: "m" });
+    let got = "";
+    const run = async () => {
+      for await (const c of p.stream(req)) got += c;
+    };
+    await expect(run()).rejects.toThrow("API Key 无效或未授权（401）");
+    expect(got).toBe("");
+  });
 });

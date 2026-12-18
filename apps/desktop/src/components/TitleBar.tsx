@@ -5,6 +5,7 @@ import { isTauri } from "../repositories";
 
 interface TauriWin {
   minimize(): Promise<void>;
+  hide(): Promise<void>;
   close(): Promise<void>;
   toggleMaximize(): Promise<void>;
 }
@@ -16,7 +17,13 @@ function getWin(): TauriWin | null {
   return g.__TAURI__?.window?.getCurrentWindow?.() ?? null;
 }
 
-export function TitleBar({ title }: { title: string }) {
+export function TitleBar({
+  title,
+  onPetMode,
+}: {
+  title: string;
+  onPetMode?: () => void;
+}) {
   const tauri = isTauri();
 
   const act = (fn: (w: TauriWin) => Promise<void>) => () => {
@@ -37,6 +44,17 @@ export function TitleBar({ title }: { title: string }) {
       </div>
       {tauri && (
         <div className="flex items-center gap-1">
+          {onPetMode && (
+            <button
+              type="button"
+              onClick={onPetMode}
+              className="grid h-7 w-7 place-items-center rounded-lg text-sm text-luma-muted transition hover:bg-white/10 hover:text-luma-ink"
+              aria-label="桌宠模式"
+              title="桌宠模式（只把宠物放到桌面上）"
+            >
+              🐾
+            </button>
+          )}
           <button
             type="button"
             onClick={act((w) => w.minimize())}
@@ -57,10 +75,10 @@ export function TitleBar({ title }: { title: string }) {
           </button>
           <button
             type="button"
-            onClick={act((w) => w.close())}
+            onClick={act((w) => w.hide())}
             className="grid h-7 w-7 place-items-center rounded-lg text-luma-muted transition hover:bg-red-400/40 hover:text-white"
-            aria-label="关闭"
-            title="关闭"
+            aria-label="隐藏到托盘"
+            title="隐藏到托盘"
           >
             ×
           </button>

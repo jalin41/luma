@@ -55,7 +55,9 @@ export function DiaryPanel() {
                 title={m.label}
                 aria-pressed={mood === m.id}
                 className={`grid h-8 w-8 place-items-center rounded-lg text-base transition ${
-                  mood === m.id ? "bg-white/15 ring-1 ring-luma-accent" : "hover:bg-white/10"
+                  mood === m.id
+                    ? "glass-chip ring-1 ring-luma-accent/50"
+                    : "hover:bg-white/50"
                 }`}
               >
                 {m.emoji}
@@ -98,7 +100,7 @@ export function DiaryPanel() {
                 type="button"
                 onClick={() => remove(e.id)}
                 aria-label="删除这段回忆"
-                className="opacity-0 transition group-hover:opacity-100 text-luma-muted hover:text-red-300"
+                className="opacity-0 transition group-hover:opacity-100 text-luma-muted hover:text-red-500"
               >
                 ×
               </button>

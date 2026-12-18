@@ -180,31 +180,31 @@ function Home() {
       <Celebration />
 
       {/* header do pet */}
-      <div className="flex items-center justify-between px-4 pb-2">
-        <div>
-          <h1 className="text-lg font-extrabold leading-none">{petName}</h1>
-          <p className="mt-1 flex items-center gap-1.5 text-[11px] text-luma-muted">
-            {SPECIES_LABEL[character.species] ?? character.species.replace(/-/g, " ")}
-            <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10px]">
+      <div className="flex items-start justify-between gap-3 px-4 pb-2">
+        <div className="min-w-0">
+          <h1 className="truncate text-xl font-extrabold leading-tight">{petName}</h1>
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-luma-muted">
+            <span className="truncate">
+              {SPECIES_LABEL[character.species] ?? character.species.replace(/-/g, " ")}
+            </span>
+            <span className="glass-chip rounded-full px-2 py-0.5 text-[11px] font-semibold">
               {stageLabel(growth.stage)}
             </span>
-          </p>
-        </div>
-        <div className="flex flex-col items-end gap-1">
-          <div className="glass-chip flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] text-luma-muted">
-            <span aria-hidden>{rel.emoji}</span>
-            {rel.text}
-          </div>
-          <div className="flex items-center gap-1.5">
-            {streak.current > 0 && (
-              <span className="glass-chip flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] text-orange-100">
-                🔥 {streak.current}
-              </span>
-            )}
-            <span className="glass-chip flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] text-amber-100">
-              ✨ {sparks}
+            <span className="glass-chip inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold text-luma-muted">
+              <span aria-hidden>{rel.emoji}</span>
+              {rel.text}
             </span>
           </div>
+        </div>
+        <div className="flex shrink-0 items-center gap-1.5 pt-0.5">
+          {streak.current > 0 && (
+            <span className="glass-chip flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold text-orange-600">
+              🔥 {streak.current}
+            </span>
+          )}
+          <span className="glass-chip flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold text-amber-600">
+            ✨ {sparks}
+          </span>
         </div>
       </div>
 
@@ -249,7 +249,7 @@ function Home() {
                     {useGhost3D ? (
                       <Ghost3D
                         expression={reaction?.expr}
-                        size={Math.round(184 * scale)}
+                        size={Math.round(168 * scale)}
                         skinColors={skinColors}
                         tilt={petTilt}
                         fallback={
@@ -257,7 +257,7 @@ function Home() {
                             character={character}
                             signals={signals}
                             expression={reaction?.expr}
-                            size={184}
+                            size={168}
                             scale={scale}
                             skinColors={skinColors}
                             stage={growth.stage}
@@ -270,7 +270,7 @@ function Home() {
                         character={character}
                         signals={signals}
                         expression={reaction?.expr}
-                        size={184}
+                        size={168}
                         scale={scale}
                         skinColors={skinColors}
                         stage={growth.stage}
@@ -279,7 +279,7 @@ function Home() {
                       />
                     )}
                   </div>
-                  <p className="max-w-xs text-center text-sm text-luma-ink/90">
+                  <p className="max-w-[280px] text-center text-[13px] font-medium leading-snug text-white/95">
                     {reaction ? reaction.text : petLine(signals.animation, petName)}
                   </p>
                   <PetSpeech />

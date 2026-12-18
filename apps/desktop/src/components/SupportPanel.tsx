@@ -118,7 +118,7 @@ export function SupportPanel() {
                 {r.phone && (
                   <a
                     href={`tel:${r.phone}`}
-                    className="shrink-0 rounded-lg bg-emerald-400/15 px-2 py-0.5 text-xs font-bold text-emerald-200"
+                    className="glass-chip shrink-0 rounded-lg px-2 py-0.5 text-xs font-bold text-emerald-700"
                   >
                     📞 {r.phone}
                   </a>
@@ -169,7 +169,7 @@ export function SupportPanel() {
                 <button
                   type="button"
                   onClick={() => removeContact(c.id)}
-                  className="opacity-0 transition group-hover:opacity-100 text-luma-muted hover:text-red-300"
+                  className="opacity-0 transition group-hover:opacity-100 text-luma-muted hover:text-red-500"
                   aria-label="移除联系人"
                 >
                   ×

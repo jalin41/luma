@@ -306,11 +306,13 @@ export function Ghost3D({
     const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
     bodyGroup.add(bodyMesh);
 
-    // 紫色描边外壳
+    // 柔和淡紫描边外壳（更薄、更通透，避免白色背景上出现突兀黑边）
     const outlineGeo = bodyGeo.clone();
-    outlineGeo.scale(1.05, 1.045, 1.08);
+    outlineGeo.scale(1.032, 1.03, 1.055);
     const outlineMat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color("#6b58b3"),
+      color: new THREE.Color("#a895e6"),
+      transparent: true,
+      opacity: 0.72,
       side: THREE.BackSide,
     });
     const outlineMesh = new THREE.Mesh(outlineGeo, outlineMat);
@@ -321,7 +323,7 @@ export function Ghost3D({
     const glossMat = new THREE.MeshBasicMaterial({
       color: "#ffffff",
       transparent: true,
-      opacity: 0.36,
+      opacity: 0.44,
       depthWrite: false,
     });
     const gloss = new THREE.Mesh(glossGeo, glossMat);
@@ -744,6 +746,8 @@ export function Ghost3D({
       bubblesGroup.visible = expr === "bathe";
       drops.forEach((d) => (d.visible = expr === "bathe"));
       ball.visible = expr === "play";
+      // 饭粒只在进食动画中显示；否则停在 root 原点会变成肚子上的黄点
+      if (expr !== "eat") morsels.forEach((m) => (m.visible = false));
 
       switch (expr) {
         case "happy":

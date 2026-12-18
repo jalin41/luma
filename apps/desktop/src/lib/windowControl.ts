@@ -49,6 +49,13 @@ let lastAppliedMode: AppWindowMode | null = null;
 let savedPetPos: TauriPos | null = null;
 /** scaleFactor 缓存（偶尔刷新，减少 90ms 轮询的 IPC 次数） */
 let scaleCache = { value: 1, at: 0 };
+/** 窗口操作串行队列：避免 applyWindowMode 与动态高度调整并发导致尺寸被覆盖 */
+let windowQueue: Promise<void> = Promise.resolve();
+function enqueueWindowOp(task: () => Promise<void>): Promise<void> {
+  const next = windowQueue.then(task, task);
+  windowQueue = next.catch(() => undefined);
+  return next;
+}
 
 export function markPetAutoMove(ms = 500): void {
   autoMoveUntil = Date.now() + ms;
@@ -76,7 +83,11 @@ export async function setWindowGlass(enabled: boolean): Promise<void> {
 }
 
 /** 切换窗口尺寸、置顶与居中，使其适配完整面板或桌宠模式 */
-export async function applyWindowMode(mode: AppWindowMode): Promise<void> {
+export function applyWindowMode(mode: AppWindowMode): Promise<void> {
+  return enqueueWindowOp(() => applyWindowModeNow(mode));
+}
+
+async function applyWindowModeNow(mode: AppWindowMode): Promise<void> {
   const t = tauri();
   const win = t?.window?.getCurrentWindow?.();
   if (!win) return;
@@ -130,7 +141,11 @@ export async function applyWindowMode(mode: AppWindowMode): Promise<void> {
  * 调整桌宠窗口高度，保持窗口底边位置不变（向上/向下伸缩）。
  * 用于气泡或输入框出现/收起时自适应，避免固定大窗口占桌面。
  */
-export async function resizePetWindowHeight(height: number): Promise<void> {
+export function resizePetWindowHeight(height: number): Promise<void> {
+  return enqueueWindowOp(() => resizePetWindowHeightNow(height));
+}
+
+async function resizePetWindowHeightNow(height: number): Promise<void> {
   const t = tauri();
   const win = t?.window?.getCurrentWindow?.();
   if (!win) return;

@@ -24,7 +24,9 @@ export function BadgesPanel() {
           >
             <span
               className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl text-lg ${
-                has ? "bg-gradient-to-br from-luma-accent/40 to-luma-accent2/40" : "bg-white/5 grayscale"
+                has
+                  ? "bg-gradient-to-br from-luma-accent/25 to-luma-accent2/25"
+                  : "bg-white/45 grayscale"
               }`}
             >
               {has ? b.emoji : "🔒"}

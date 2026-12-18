@@ -40,7 +40,7 @@ export function Fishing() {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-5 text-center">
       <div
-        className="relative grid h-44 w-full max-w-xs place-items-center overflow-hidden rounded-[22px] border border-white/10"
+        className="liquid-scene relative grid h-44 w-full max-w-xs place-items-center overflow-hidden rounded-[24px]"
         style={{ background: "linear-gradient(180deg,#243a52 0%,#1d2c40 60%,#16263a 100%)" }}
       >
         {/* ondas */}

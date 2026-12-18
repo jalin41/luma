@@ -20,18 +20,20 @@ export function InteractionBar({
   onAction: (kind: InteractionAction) => void;
 }) {
   return (
-    <div className="flex flex-wrap justify-center gap-2">
+    <div className="grid shrink-0 grid-cols-4 gap-2">
       {ACTIONS.map((a) => (
         <button
           key={a.kind}
           type="button"
           onClick={() => onAction(a.kind)}
-          className="glass-btn group flex flex-col items-center gap-0.5 rounded-2xl px-3 py-2 text-luma-ink transition hover:-translate-y-0.5 active:translate-y-0"
+          className="glass-btn group flex w-full flex-col items-center gap-1 rounded-2xl px-2 py-2 text-luma-ink transition hover:-translate-y-0.5 active:translate-y-0"
         >
-          <span aria-hidden className="text-lg transition group-hover:scale-110">
+          <span aria-hidden className="text-xl leading-none transition group-hover:scale-110">
             {a.emoji}
           </span>
-          <span className="text-[11px] text-luma-ink/75">{a.label}</span>
+          <span className="text-[12px] font-semibold leading-none text-luma-ink/80">
+            {a.label}
+          </span>
         </button>
       ))}
     </div>

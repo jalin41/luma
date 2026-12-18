@@ -10,13 +10,11 @@ import {
 import { useChatStore } from "../stores/chatStore";
 import { useProgressStore } from "../stores/progressStore";
 import { useHabitsStore } from "../stores/habitsStore";
-import { useAppStore } from "../stores/appStore";
 
 export function PetSpeech() {
   const relationship = useChatStore((s) => s.relationship);
   const streak = useProgressStore((s) => s.streak.current);
   const habitsToday = useHabitsStore((s) => s.doneToday());
-  const petName = useAppStore((s) => s.petName);
   const [dismissed, setDismissed] = useState(false);
 
   const line = useMemo(() => {
@@ -39,18 +37,15 @@ export function PetSpeech() {
   if (!line || dismissed) return null;
 
   return (
-    <div className="glass-bubble fade-up mx-auto flex max-w-xs items-start gap-2 rounded-2xl px-3 py-2">
-      <p className="flex-1 text-center text-[12px] leading-relaxed text-luma-ink/90">
-        <span className="mb-0.5 block text-[10px] font-semibold text-luma-accent">
-          {petName}
-        </span>
+    <div className="glass-bubble fade-up relative w-full max-w-[270px] rounded-2xl px-4 py-2 pr-7 text-center">
+      <p className="text-[12.5px] font-medium leading-relaxed text-luma-ink">
         {line.text}
       </p>
       <button
         type="button"
         onClick={() => setDismissed(true)}
         aria-label="关闭"
-        className="text-luma-muted transition hover:text-luma-ink"
+        className="absolute right-2 top-1.5 text-sm leading-none text-luma-muted transition hover:text-luma-ink"
       >
         ×
       </button>

@@ -82,7 +82,7 @@ export function Chat({ character, petName, onEmotion }: ChatProps) {
       </div>
 
       {lastError && (
-        <div className="glass-warning shrink-0 rounded-2xl px-3 py-2 text-[11px] leading-relaxed text-orange-100 fade-up">
+        <div className="glass-warning shrink-0 rounded-2xl px-3 py-2 text-[11px] leading-relaxed fade-up">
           {lastError}
         </div>
       )}
@@ -99,7 +99,7 @@ export function Chat({ character, petName, onEmotion }: ChatProps) {
               {r.phone && (
                 <a
                   href={`tel:${r.phone}`}
-                  className="shrink-0 rounded-lg bg-emerald-400/20 px-2 py-0.5 text-xs font-bold text-emerald-200"
+                  className="glass-chip shrink-0 rounded-lg px-2 py-0.5 text-xs font-bold text-emerald-700"
                 >
                   📞 {r.phone}
                 </a>

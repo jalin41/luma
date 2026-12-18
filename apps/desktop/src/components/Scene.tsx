@@ -16,7 +16,7 @@ function Ground() {
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20">
       <div className="absolute inset-x-0 bottom-0 h-20 rounded-b-[24px] bg-gradient-to-t from-black/30 to-transparent" />
-      <div className="absolute inset-x-6 bottom-5 h-3 rounded-full bg-black/30 blur-md" />
+      <div className="absolute inset-x-6 bottom-5 h-3 rounded-full bg-black/20 blur-md" />
     </div>
   );
 }
@@ -93,7 +93,9 @@ export function Scene({ signals, children }: SceneProps) {
       <WeatherFX weather={signals.weather} />
       <Ground />
       <div className="aura" style={{ opacity: signals.light }} />
-      <div className="relative z-10 pb-6">{children}</div>
+      <div className="relative z-10 flex max-h-full w-full flex-col items-center justify-center gap-1.5 px-4 py-2.5">
+        {children}
+      </div>
     </div>
   );
 }

@@ -48,7 +48,7 @@ export function TitleBar({
             <button
               type="button"
               onClick={onPetMode}
-              className="grid h-7 w-7 place-items-center rounded-lg text-sm text-luma-muted transition hover:bg-white/10 hover:text-luma-ink"
+              className="grid h-7 w-7 place-items-center rounded-lg text-sm text-luma-muted transition hover:bg-white/60 hover:text-luma-ink"
               aria-label="桌宠模式"
               title="桌宠模式（只把宠物放到桌面上）"
             >
@@ -58,7 +58,7 @@ export function TitleBar({
           <button
             type="button"
             onClick={act((w) => w.minimize())}
-            className="grid h-7 w-7 place-items-center rounded-lg text-luma-muted transition hover:bg-white/10"
+            className="grid h-7 w-7 place-items-center rounded-lg text-luma-muted transition hover:bg-white/60"
             aria-label="最小化"
             title="最小化"
           >
@@ -67,7 +67,7 @@ export function TitleBar({
           <button
             type="button"
             onClick={act((w) => w.toggleMaximize())}
-            className="grid h-7 w-7 place-items-center rounded-lg text-luma-muted transition hover:bg-white/10"
+            className="grid h-7 w-7 place-items-center rounded-lg text-luma-muted transition hover:bg-white/60"
             aria-label="最大化"
             title="最大化 / 还原"
           >
@@ -76,7 +76,7 @@ export function TitleBar({
           <button
             type="button"
             onClick={act((w) => w.hide())}
-            className="grid h-7 w-7 place-items-center rounded-lg text-luma-muted transition hover:bg-red-400/40 hover:text-white"
+            className="grid h-7 w-7 place-items-center rounded-lg text-luma-muted transition hover:bg-red-500/10 hover:text-red-600"
             aria-label="隐藏到托盘"
             title="隐藏到托盘"
           >

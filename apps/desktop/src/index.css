@@ -3,36 +3,37 @@
 @tailwind utilities;
 
 /* ============================================================
-   LUMA — Liquid Glass Design System
-   在任意桌面/窗口背景上保持高可读性与质感：
-   - 面板模式启用系统 Acrylic 真实模糊 + 深色半透明染色 + 极光渐变
-   - 桌宠模式透明窗口上的气泡/菜单/按钮使用高对比度液态玻璃
+   LUMA — Luminous Liquid Glass Design System
+   在任意桌面/窗口背景上保持清晰可读与高级质感：
+   - 面板模式：系统 Acrylic 真实模糊 + 珍珠白/粉紫极光玻璃底
+   - 桌宠模式：高亮磨砂玻璃气泡/菜单/按钮，深色文字，任何壁纸都清楚
+   - 全部使用浅色/彩色柔和阴影，不使用厚重黑色阴影
    ============================================================ */
 :root {
-  --bg-0: #0e0d1b;
-  --bg-1: #19172c;
-  --card: rgba(255, 255, 255, 0.07);
-  --card-strong: rgba(255, 255, 255, 0.12);
-  --stroke: rgba(255, 255, 255, 0.16);
-  --ink: #f7f4ff;
-  --muted: #b9b2dc;
-  --accent: #ff9ec7;
-  --accent-2: #b69cff;
+  --bg-0: #f7f2fc;
+  --bg-1: #fffaff;
+  --card: rgba(255, 255, 255, 0.42);
+  --card-strong: rgba(255, 255, 255, 0.62);
+  --stroke: rgba(255, 255, 255, 0.78);
+  --ink: #2b2342;
+  --muted: #6f6689;
+  --accent: #d65397;
+  --accent-2: #7c63d8;
   --radius: 22px;
-  --glass-border: rgba(255, 255, 255, 0.18);
-  --glass-border-strong: rgba(255, 255, 255, 0.26);
-  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    inset 1px 0 0 rgba(255, 255, 255, 0.12),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
-  --glass-shadow: 0 12px 36px rgba(4, 3, 15, 0.36),
-    0 2px 8px rgba(4, 3, 15, 0.24);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-hairline: rgba(134, 112, 188, 0.16);
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 1px 0 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.22);
+  --glass-shadow: 0 10px 28px rgba(112, 92, 170, 0.13),
+    0 2px 6px rgba(112, 92, 170, 0.08);
   --glass-sheen: linear-gradient(
-    138deg,
-    rgba(255, 255, 255, 0.2) 0%,
-    rgba(255, 255, 255, 0.07) 26%,
-    rgba(255, 255, 255, 0.015) 52%,
-    rgba(255, 255, 255, 0.055) 82%,
-    rgba(255, 255, 255, 0.1) 100%
+    135deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.3) 26%,
+    rgba(255, 255, 255, 0.1) 52%,
+    rgba(255, 255, 255, 0.2) 80%,
+    rgba(255, 255, 255, 0.42) 100%
   );
 }
 
@@ -47,7 +48,8 @@ body,
 body {
   background: transparent;
   color: var(--ink);
-  font-family: "Quicksand", "Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  font-family: "Quicksand", "Nunito", "PingFang SC", "Microsoft YaHei UI",
+    "Microsoft YaHei", "Noto Sans SC", ui-rounded, "Segoe UI", system-ui, sans-serif;
   -webkit-user-select: none;
   user-select: none;
   overflow: hidden;
@@ -55,40 +57,45 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* 让原生控件也拥有玻璃质感（排除复选框/单选框/文件选择） */
+/* 原生输入控件：浅色磨砂玻璃 */
 input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
 select,
 textarea {
-  background-color: rgba(12, 11, 26, 0.42) !important;
-  border-color: rgba(255, 255, 255, 0.14) !important;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.28),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.03) !important;
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  color: var(--ink) !important;
+  background-color: rgba(255, 255, 255, 0.52) !important;
+  border-color: rgba(168, 150, 214, 0.34) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.75),
+    inset 0 0 0 1px rgba(134, 112, 188, 0.06),
+    0 2px 8px rgba(112, 92, 170, 0.07) !important;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  transition: border-color 160ms ease, box-shadow 160ms ease,
+    background-color 160ms ease;
 }
 input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
 select:focus,
 textarea:focus {
-  border-color: rgba(255, 178, 214, 0.62) !important;
-  background-color: rgba(16, 14, 32, 0.55) !important;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25),
-    0 0 0 3px rgba(255, 158, 199, 0.14),
-    0 0 22px rgba(182, 156, 255, 0.12) !important;
+  border-color: rgba(214, 83, 151, 0.55) !important;
+  background-color: rgba(255, 255, 255, 0.76) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.85),
+    0 0 0 3px rgba(233, 106, 168, 0.14),
+    0 4px 16px rgba(150, 100, 200, 0.14) !important;
   outline: none;
 }
 input::placeholder,
 textarea::placeholder {
-  color: rgba(185, 178, 220, 0.58) !important;
+  color: rgba(111, 102, 137, 0.58) !important;
 }
 select option {
-  background: #17152a;
+  background: #fffaff;
   color: var(--ink);
 }
 
 /* 焦点可见性 */
 :where(button, a, [role="button"]):focus-visible {
-  outline: 2px solid rgba(255, 158, 199, 0.75);
+  outline: 2px solid rgba(214, 83, 151, 0.55);
   outline-offset: 2px;
 }
 
@@ -113,335 +120,378 @@ textarea,
 *::-webkit-scrollbar-thumb {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.24),
-    rgba(255, 255, 255, 0.08)
+    rgba(124, 100, 180, 0.3),
+    rgba(124, 100, 180, 0.14)
   );
   border: 2px solid transparent;
   background-clip: padding-box;
   border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(124, 100, 180, 0.45),
+    rgba(124, 100, 180, 0.24)
+  );
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 *::-webkit-scrollbar-track {
   background: transparent;
 }
 
 /* ============================================================
-   Panel shell — 深色液态玻璃底 + 极光晕染
+   Panel shell — 珍珠白液态玻璃 + 粉紫青极光
    ============================================================ */
 .luma-app-shell {
   position: relative;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.82);
   background:
-    radial-gradient(120% 72% at 8% -8%, rgba(255, 158, 199, 0.24) 0%, transparent 56%),
-    radial-gradient(110% 70% at 102% 2%, rgba(148, 126, 255, 0.26) 0%, transparent 56%),
-    radial-gradient(105% 70% at 50% 112%, rgba(102, 208, 255, 0.14) 0%, transparent 62%),
+    radial-gradient(120% 78% at 8% -10%, rgba(255, 182, 214, 0.44) 0%, transparent 56%),
+    radial-gradient(112% 74% at 102% 0%, rgba(192, 172, 255, 0.42) 0%, transparent 56%),
+    radial-gradient(105% 72% at 50% 112%, rgba(154, 224, 255, 0.32) 0%, transparent 62%),
     linear-gradient(
-      155deg,
-      rgba(34, 30, 58, 0.64) 0%,
-      rgba(20, 18, 38, 0.74) 48%,
-      rgba(11, 10, 22, 0.84) 100%
+      152deg,
+      rgba(255, 253, 255, 0.76) 0%,
+      rgba(247, 242, 255, 0.7) 48%,
+      rgba(240, 234, 252, 0.76) 100%
     );
-  backdrop-filter: blur(34px) saturate(185%) brightness(1.04);
-  -webkit-backdrop-filter: blur(34px) saturate(185%) brightness(1.04);
+  backdrop-filter: blur(36px) saturate(190%) brightness(1.05);
+  -webkit-backdrop-filter: blur(36px) saturate(190%) brightness(1.05);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    inset 1px 0 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    inset 0 -28px 48px rgba(0, 0, 0, 0.22),
-    0 24px 70px rgba(0, 0, 0, 0.45);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 1px 0 0 rgba(255, 255, 255, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32),
+    inset 0 -30px 52px rgba(168, 146, 220, 0.1),
+    0 24px 70px rgba(100, 80, 164, 0.22),
+    0 4px 16px rgba(100, 80, 164, 0.1);
+  color: var(--ink);
 }
 
 /* 标题栏 */
 .luma-titlebar {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.075) 0%,
-    rgba(255, 255, 255, 0.015) 70%,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.12) 68%,
     transparent 100%
   );
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.055);
+  box-shadow: inset 0 -1px 0 rgba(134, 112, 188, 0.1);
+  border-radius: 22px 22px 0 0;
 }
 
 /* ============================================================
-   Reusable Liquid Glass Surfaces
+   Reusable Luminous Glass Surfaces
    ============================================================ */
 .glass-card {
   border: 1px solid var(--glass-border);
   background:
     var(--glass-sheen),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 46%),
-    rgba(25, 23, 46, 0.44);
-  box-shadow: var(--glass-inset), var(--glass-shadow);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.06) 50%),
+    rgba(255, 255, 255, 0.16);
+  box-shadow:
+    var(--glass-inset),
+    0 0 0 1px var(--glass-hairline),
+    var(--glass-shadow);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
 }
 
 .glass-strong {
-  border: 1px solid var(--glass-border-strong);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   background:
     var(--glass-sheen),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 42%),
-    rgba(15, 14, 30, 0.9);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18) 48%),
+    rgba(255, 251, 255, 0.58);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    inset 1px 0 0 rgba(255, 255, 255, 0.1),
-    0 20px 56px rgba(0, 0, 0, 0.5),
-    0 4px 12px rgba(0, 0, 0, 0.32);
-  backdrop-filter: blur(30px) saturate(190%);
-  -webkit-backdrop-filter: blur(30px) saturate(190%);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.7),
+    0 0 0 1px rgba(134, 112, 188, 0.14),
+    0 18px 46px rgba(104, 84, 164, 0.22),
+    0 3px 10px rgba(104, 84, 164, 0.1);
+  backdrop-filter: blur(30px) saturate(195%);
+  -webkit-backdrop-filter: blur(30px) saturate(195%);
+  color: var(--ink);
 }
 
 .glass-chip {
-  border: 1px solid rgba(255, 255, 255, 0.17);
-  background:
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.16) 0%,
-      rgba(255, 255, 255, 0.055) 46%,
-      rgba(255, 255, 255, 0.09) 100%
-    ),
-    rgba(26, 24, 48, 0.36);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
-    0 4px 14px rgba(0, 0, 0, 0.18);
-  backdrop-filter: blur(18px) saturate(170%);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-}
-
-.glass-btn {
-  position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.17);
-  background:
-    var(--glass-sheen),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 55%),
-    rgba(26, 24, 48, 0.38);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
-    0 4px 14px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(18px) saturate(175%);
-  -webkit-backdrop-filter: blur(18px) saturate(175%);
-  transition: transform 150ms ease, background-color 150ms ease,
-    border-color 150ms ease, box-shadow 150ms ease, filter 150ms ease;
-}
-.glass-btn:hover {
-  border-color: rgba(255, 255, 255, 0.28);
-  background:
-    var(--glass-sheen),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 55%),
-    rgba(38, 35, 68, 0.44);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.1),
-    0 8px 22px rgba(0, 0, 0, 0.26),
-    0 0 22px rgba(255, 158, 199, 0.08);
-}
-.glass-btn:active {
-  transform: translateY(0) scale(0.985);
-  filter: brightness(0.96);
-}
-
-.glass-btn-primary {
-  border: 1px solid rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.78);
   background:
     linear-gradient(
       135deg,
       rgba(255, 255, 255, 0.62) 0%,
-      rgba(255, 255, 255, 0.1) 28%,
-      transparent 55%,
-      rgba(255, 255, 255, 0.12) 100%
+      rgba(255, 255, 255, 0.26) 46%,
+      rgba(255, 255, 255, 0.4) 100%
     ),
-    linear-gradient(135deg, #ffd3e6 0%, #ff9ec7 34%, #b69cff 100%);
-  color: #1c1630;
+    rgba(255, 255, 255, 0.1);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    inset 0 -2px 6px rgba(110, 60, 150, 0.24),
-    0 8px 24px rgba(255, 158, 199, 0.28),
-    0 2px 8px rgba(0, 0, 0, 0.24);
-  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
-}
-.glass-btn-primary:hover {
-  filter: brightness(1.06) saturate(1.06);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.78),
-    inset 0 -2px 6px rgba(110, 60, 150, 0.2),
-    0 10px 30px rgba(255, 158, 199, 0.38),
-    0 2px 8px rgba(0, 0, 0, 0.22);
-}
-.glass-btn-primary:active {
-  transform: translateY(1px) scale(0.99);
-}
-.glass-btn-primary:disabled {
-  filter: grayscale(0.15) brightness(0.86);
-  opacity: 0.55;
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+    0 0 0 1px rgba(134, 112, 188, 0.1),
+    0 4px 12px rgba(112, 92, 170, 0.09);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
 }
 
-.glass-danger {
-  border: 1px solid rgba(255, 150, 172, 0.42);
+.glass-btn {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  background:
+    var(--glass-sheen),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.08) 55%),
+    rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+    0 0 0 1px rgba(134, 112, 188, 0.12),
+    0 4px 14px rgba(112, 92, 170, 0.11);
+  backdrop-filter: blur(18px) saturate(185%);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  color: var(--ink);
+  transition: transform 150ms ease, background-color 150ms ease,
+    border-color 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+.glass-btn:hover {
+  border-color: rgba(255, 255, 255, 0.96);
+  background:
+    var(--glass-sheen),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.14) 55%),
+    rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(214, 83, 151, 0.14),
+    0 8px 22px rgba(112, 92, 170, 0.16),
+    0 0 22px rgba(255, 158, 199, 0.18);
+  transform: translateY(-1px);
+}
+.glass-btn:active {
+  transform: translateY(0) scale(0.985);
+  filter: brightness(0.97);
+}
+
+.glass-btn-primary {
+  border: 1px solid rgba(255, 255, 255, 0.78);
   background:
     linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.05) 35%,
-      transparent 60%,
-      rgba(255, 255, 255, 0.06) 100%
+      rgba(255, 255, 255, 0.62) 0%,
+      rgba(255, 255, 255, 0.08) 28%,
+      transparent 55%,
+      rgba(255, 255, 255, 0.16) 100%
     ),
-    rgba(112, 28, 52, 0.52);
-  color: #ffe3ea;
+    linear-gradient(135deg, #ffd6e8 0%, #ff9ec7 36%, #b49bff 100%);
+  color: #2a163f;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.16),
-    0 6px 18px rgba(90, 16, 40, 0.3);
-  backdrop-filter: blur(18px) saturate(170%);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 6px rgba(150, 84, 180, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 8px 24px rgba(226, 120, 184, 0.26),
+    0 3px 10px rgba(140, 110, 210, 0.16);
+  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+}
+.glass-btn-primary:hover {
+  filter: brightness(1.05) saturate(1.05);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 6px rgba(150, 84, 180, 0.12),
+    0 10px 30px rgba(226, 120, 184, 0.34),
+    0 3px 10px rgba(140, 110, 210, 0.16);
+  transform: translateY(-1px);
+}
+.glass-btn-primary:active {
+  transform: translateY(0) scale(0.99);
+}
+.glass-btn-primary:disabled {
+  filter: grayscale(0.15) brightness(0.95);
+  opacity: 0.55;
+  transform: none;
+}
+
+.glass-danger {
+  border: 1px solid rgba(230, 130, 156, 0.55);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.62) 0%,
+      rgba(255, 255, 255, 0.14) 38%,
+      transparent 62%,
+      rgba(255, 255, 255, 0.16) 100%
+    ),
+    rgba(255, 222, 231, 0.62);
+  color: #962341;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(200, 100, 130, 0.16),
+    0 4px 14px rgba(200, 90, 130, 0.14);
+  backdrop-filter: blur(18px) saturate(175%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
   transition: transform 150ms ease, filter 150ms ease, background-color 150ms ease;
 }
 .glass-danger:hover {
-  filter: brightness(1.1) saturate(1.05);
-  background-color: rgba(150, 40, 70, 0.6);
+  filter: brightness(1.04);
+  background-color: rgba(255, 208, 222, 0.72);
 }
 .glass-danger:active {
-  transform: translateY(1px) scale(0.99);
+  transform: translateY(0) scale(0.99);
 }
 
 /* 选中态（选项卡 / 分类 / 模式切换） */
 .liquid-selected {
-  border-color: rgba(255, 190, 225, 0.55) !important;
+  border-color: rgba(255, 255, 255, 0.96) !important;
   background:
     linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.24) 0%,
-      rgba(255, 255, 255, 0.05) 40%,
-      rgba(255, 255, 255, 0.08) 100%
+      rgba(255, 255, 255, 0.86) 0%,
+      rgba(255, 255, 255, 0.28) 38%,
+      rgba(255, 255, 255, 0.18) 62%,
+      rgba(255, 255, 255, 0.4) 100%
     ),
-    linear-gradient(135deg, rgba(255, 158, 199, 0.28), rgba(182, 156, 255, 0.24)) !important;
+    linear-gradient(135deg, rgba(255, 188, 220, 0.48), rgba(190, 172, 255, 0.46)) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    0 6px 20px rgba(255, 158, 199, 0.18),
-    0 2px 8px rgba(0, 0, 0, 0.2) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(214, 83, 151, 0.2),
+    0 6px 18px rgba(214, 104, 170, 0.18),
+    0 2px 8px rgba(112, 92, 170, 0.1) !important;
   color: var(--ink) !important;
 }
 
 /* 顶部导航标签 */
 .liquid-tab-active {
-  border: 1px solid rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.84);
   background:
     linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.58) 0%,
-      rgba(255, 255, 255, 0.08) 30%,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.14) 32%,
       transparent 58%,
-      rgba(255, 255, 255, 0.1) 100%
+      rgba(255, 255, 255, 0.22) 100%
     ),
-    linear-gradient(135deg, #ffd3e6 0%, #ff9ec7 38%, #b69cff 100%);
-  color: #1d1732;
+    linear-gradient(135deg, #ffd6e8 0%, #ff9ec7 38%, #b69cff 100%);
+  color: #2a163f;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.75),
-    inset 0 -1px 2px rgba(100, 50, 140, 0.22),
-    0 6px 18px rgba(255, 158, 199, 0.28),
-    0 2px 6px rgba(0, 0, 0, 0.22);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.88),
+    inset 0 -1px 2px rgba(150, 84, 180, 0.14),
+    0 5px 16px rgba(226, 120, 184, 0.26),
+    0 2px 6px rgba(140, 110, 210, 0.14);
 }
 .liquid-tab-idle {
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.68);
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.025) 55%, rgba(255, 255, 255, 0.06)),
-    rgba(24, 22, 45, 0.34);
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.52),
+      rgba(255, 255, 255, 0.18) 55%,
+      rgba(255, 255, 255, 0.34)
+    ),
+    rgba(255, 255, 255, 0.08);
   color: var(--muted);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 8px rgba(0, 0, 0, 0.14);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 1px rgba(134, 112, 188, 0.1),
+    0 2px 8px rgba(112, 92, 170, 0.08);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
 }
 .liquid-tab-idle:hover {
   color: var(--ink);
-  border-color: rgba(255, 255, 255, 0.24);
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.045) 55%, rgba(255, 255, 255, 0.09)),
-    rgba(34, 31, 62, 0.42);
-}
-
-/* 场景舞台 */
-.liquid-scene {
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.26),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    inset 0 -30px 50px rgba(0, 0, 0, 0.24),
-    0 14px 40px rgba(0, 0, 0, 0.32);
-  backdrop-filter: blur(12px) saturate(150%);
-  -webkit-backdrop-filter: blur(12px) saturate(150%);
-}
-
-/* 桌宠气泡 / 菜单 / 悬浮按钮：高对比度液态玻璃，适配任意桌面背景 */
-.glass-bubble {
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.9);
   background:
     linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.2) 0%,
-      rgba(255, 255, 255, 0.055) 32%,
-      rgba(255, 255, 255, 0.02) 60%,
-      rgba(255, 255, 255, 0.075) 100%
+      135deg,
+      rgba(255, 255, 255, 0.7),
+      rgba(255, 255, 255, 0.28) 55%,
+      rgba(255, 255, 255, 0.46)
     ),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 48%),
-    rgba(18, 16, 36, 0.82);
+    rgba(255, 255, 255, 0.16);
+}
+
+/* 场景舞台（深色暮光玻璃，让宠物与光点更突出） */
+.liquid-scene {
+  border: 1px solid rgba(255, 255, 255, 0.4);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.46),
-    inset 1px 0 0 rgba(255, 255, 255, 0.12),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    0 14px 38px rgba(0, 0, 0, 0.48),
-    0 2px 8px rgba(0, 0, 0, 0.32);
-  backdrop-filter: blur(28px) saturate(190%) brightness(1.05);
-  -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.05);
-  color: #fdfbff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 -30px 50px rgba(0, 0, 0, 0.18),
+    0 14px 36px rgba(104, 84, 164, 0.2),
+    0 3px 10px rgba(104, 84, 164, 0.1);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  color: #f7f4ff;
+}
+
+/* ============================================================
+   Desktop Pet — 高亮液态玻璃（适配白底/黑底/彩色壁纸）
+   ============================================================ */
+.glass-bubble {
+  border: 1px solid rgba(150, 130, 205, 0.34);
+  background:
+    radial-gradient(120% 120% at 12% 0%, rgba(255, 210, 232, 0.32) 0%, transparent 52%),
+    radial-gradient(120% 120% at 100% 100%, rgba(194, 176, 255, 0.24) 0%, transparent 55%),
+    linear-gradient(
+      138deg,
+      rgba(255, 255, 255, 0.8) 0%,
+      rgba(255, 255, 255, 0.48) 34%,
+      rgba(255, 255, 255, 0.34) 60%,
+      rgba(255, 255, 255, 0.55) 100%
+    ),
+    rgba(255, 255, 255, 0.38);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(30px) saturate(195%) brightness(1.06);
+  -webkit-backdrop-filter: blur(30px) saturate(195%) brightness(1.06);
+  color: var(--ink);
 }
 
 .glass-orb {
   background:
     radial-gradient(
       circle at 30% 24%,
-      rgba(255, 255, 255, 0.55) 0%,
-      rgba(255, 255, 255, 0.14) 28%,
-      rgba(255, 255, 255, 0.02) 46%,
-      transparent 60%
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.5) 26%,
+      rgba(255, 255, 255, 0.14) 48%,
+      transparent 64%
     ),
-    radial-gradient(circle at 70% 88%, rgba(182, 156, 255, 0.2), transparent 55%),
-    rgba(20, 18, 38, 0.58);
+    radial-gradient(circle at 70% 88%, rgba(190, 172, 255, 0.32), transparent 58%),
+    rgba(255, 255, 255, 0.54);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    inset 0 -2px 5px rgba(0, 0, 0, 0.24),
-    0 5px 16px rgba(0, 0, 0, 0.34),
-    0 0 0 1px rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 4px rgba(120, 100, 170, 0.14),
+    0 0 0 1px rgba(134, 112, 188, 0.14),
+    0 5px 14px rgba(112, 92, 170, 0.18);
+  backdrop-filter: blur(18px) saturate(185%);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
 }
 .glass-orb:hover {
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -2px 5px rgba(0, 0, 0, 0.2),
-    0 8px 22px rgba(0, 0, 0, 0.38),
-    0 0 18px rgba(255, 158, 199, 0.22);
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 4px rgba(120, 100, 170, 0.1),
+    0 0 0 1px rgba(214, 83, 151, 0.24),
+    0 8px 20px rgba(112, 92, 170, 0.22),
+    0 0 18px rgba(255, 158, 199, 0.24);
 }
 
 .glass-pill {
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.82);
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)),
-    rgba(16, 14, 32, 0.72);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 2px 8px rgba(0, 0, 0, 0.24);
-  backdrop-filter: blur(16px) saturate(170%);
-  -webkit-backdrop-filter: blur(16px) saturate(170%);
-  color: #f4f0ff;
+    linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.34)),
+    rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(134, 112, 188, 0.14),
+    0 2px 8px rgba(112, 92, 170, 0.14);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  color: var(--ink);
 }
 
-/* 让桌宠本体在浅色 / 花哨桌面背景上也有清晰边缘与悬浮感 */
+/* 桌宠本体：只保留极轻的紫调底影，避免黑色描边感 */
 .luma-pet-glow {
-  filter:
-    drop-shadow(0 10px 16px rgba(0, 0, 0, 0.34))
-    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.24))
-    drop-shadow(0 0 14px rgba(255, 255, 255, 0.16));
+  filter: drop-shadow(0 4px 7px rgba(104, 82, 164, 0.16));
 }
 
 /* 环境光晕 */
@@ -450,37 +500,40 @@ textarea,
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(closest-side, rgba(255, 158, 199, 0.22), transparent 72%),
-    radial-gradient(60% 60% at 70% 60%, rgba(182, 156, 255, 0.14), transparent 72%);
+    radial-gradient(closest-side, rgba(255, 188, 222, 0.4), transparent 72%),
+    radial-gradient(60% 60% at 70% 60%, rgba(190, 172, 255, 0.28), transparent 72%);
+  mix-blend-mode: screen;
 }
 
 /* 聊天用户气泡 / 警告条 */
 .liquid-user-bubble {
-  border: 1px solid rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.78);
   background:
     linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.55) 0%,
-      rgba(255, 255, 255, 0.08) 30%,
+      rgba(255, 255, 255, 0.6) 0%,
+      rgba(255, 255, 255, 0.12) 30%,
       transparent 58%,
-      rgba(255, 255, 255, 0.1) 100%
+      rgba(255, 255, 255, 0.16) 100%
     ),
-    linear-gradient(135deg, #ffd3e6 0%, #ff9ec7 36%, #b69cff 100%);
+    linear-gradient(135deg, #ffd6e8 0%, #ff9ec7 36%, #b49bff 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    0 6px 20px rgba(255, 158, 199, 0.24),
-    0 2px 6px rgba(0, 0, 0, 0.2);
-  color: #1d1732;
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 5px 16px rgba(214, 104, 170, 0.2),
+    0 2px 6px rgba(112, 92, 170, 0.1);
+  color: #2a163f;
 }
 .glass-warning {
-  border: 1px solid rgba(255, 196, 140, 0.34);
+  border: 1px solid rgba(232, 180, 92, 0.48);
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 45%),
-    rgba(74, 42, 24, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 8px 24px rgba(0, 0, 0, 0.24);
-  backdrop-filter: blur(20px) saturate(170%);
-  -webkit-backdrop-filter: blur(20px) saturate(170%);
+    linear-gradient(135deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.16) 55%),
+    rgba(255, 244, 216, 0.66);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 18px rgba(196, 142, 62, 0.14);
+  backdrop-filter: blur(20px) saturate(175%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  color: #7c4a12;
 }
 
 /* 旧版 .glass 兼容 */

@@ -43,12 +43,12 @@ export function HabitsPanel() {
               {p.def.title}
             </p>
             {p.streak > 0 && (
-              <p className="text-[10px] text-orange-200">🔥 连续 {p.streak} 天</p>
+              <p className="text-[10px] font-medium text-orange-600">🔥 连续 {p.streak} 天</p>
             )}
           </div>
           <span className="shrink-0 text-sm">
             {p.doneToday ? (
-              <span className="text-emerald-300">✓ 已完成</span>
+              <span className="font-semibold text-emerald-600">✓ 已完成</span>
             ) : (
               <span className="text-luma-muted">✨ {p.def.reward}</span>
             )}

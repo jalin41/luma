@@ -20,10 +20,10 @@ export const CATEGORY_LABEL: Record<CharacterCategory, { label: string; emoji: s
 
 export const RARITY_STYLE: Record<string, string> = {
   common: "text-luma-muted",
-  uncommon: "text-emerald-300",
-  rare: "text-sky-300",
-  epic: "text-fuchsia-300",
-  legendary: "text-amber-300",
+  uncommon: "text-emerald-600",
+  rare: "text-sky-600",
+  epic: "text-fuchsia-600",
+  legendary: "text-amber-600",
 };
 
 

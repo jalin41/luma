@@ -63,7 +63,7 @@ interface RequestState {
 const BASE_HEIGHT = PET_WINDOW_SIZE.height;
 const BUBBLE_EXTRA = 96;
 const BUBBLE_EXPANDED_EXTRA = 190;
-const INPUT_EXTRA = 40;
+const INPUT_EXTRA = 42;
 
 export function DesktopPet() {
   const { adoptedDefId, petName } = useAppStore();
@@ -326,12 +326,6 @@ export function DesktopPet() {
     setReaction({ text: `${displayName} 啊呜啊呜，吃得津津有味～ 🍖`, expr: "eat" });
   };
 
-  const reactDrink = () => {
-    doInteract("comfort");
-    setRequest(null);
-    setReaction({ text: `${displayName} 咕咚咕咚喝了好多水，好清爽～ 💧`, expr: "drink" });
-  };
-
   const reactClean = () => {
     doInteract("comfort");
     useNeedsStore.getState().wash();
@@ -339,32 +333,10 @@ export function DesktopPet() {
     setReaction({ text: `${displayName} 洗得香喷喷的，清爽多啦～ 🧼`, expr: "bathe" });
   };
 
-  const reactComfort = () => {
-    doInteract("comfort");
-    setRequest(null);
-    setReaction({ text: `${displayName} 好喜欢你，蹭蹭你～ 💗`, expr: "love" });
-  };
-
   const reactPlay = () => {
     doInteract("play");
     setRequest(null);
     setReaction({ text: `${displayName} 玩得好开心！🎾`, expr: "play" });
-  };
-
-  const reactMoe = () => {
-    doInteract("comfort");
-    setRequest(null);
-    const expr: PetExpression = Math.random() < 0.5 ? "wink" : "shy";
-    setReaction({
-      text: expr === "wink" ? `${displayName} 对你眨了眨眼～ 😉` : `${displayName} 害羞地红了脸 ☺️`,
-      expr,
-    });
-  };
-
-  const reactRest = () => {
-    doInteract("rest");
-    setRequest(null);
-    setReaction({ text: `${displayName} 打了个盹，精神满满 😴`, expr: "sleep" });
   };
 
   const confirmRequest = () => {
@@ -467,7 +439,6 @@ export function DesktopPet() {
         ref={expandRef}
         type="button"
         onClick={backToPanel}
-        title="回到完整面板"
         aria-label="回到完整面板"
         className={`glass-chip absolute right-1.5 top-1.5 z-30 grid h-7 w-7 place-items-center rounded-full text-xs text-luma-ink/80 transition hover:text-luma-ink ${
           revealControls ? "opacity-100" : "pointer-events-none opacity-0"
@@ -498,7 +469,7 @@ export function DesktopPet() {
               key={item.label}
               type="button"
               onClick={item.run}
-              className="block w-full px-3 py-1.5 text-left transition hover:bg-white/[0.12]"
+              className="block w-full px-3 py-1.5 text-left transition hover:bg-white/60"
             >
               {item.label}
             </button>
@@ -510,11 +481,7 @@ export function DesktopPet() {
       {bubbleText && (
         <div
           ref={bubbleRef}
-          className={`relative z-10 mb-0.5 flex w-full shrink-0 flex-col text-center text-[11.5px] leading-relaxed text-luma-ink fade-up ${
-            showRequestActions
-              ? "px-1.5 py-1 rounded-2xl [text-shadow:0_1px_4px_rgba(0,0,0,0.95)]"
-              : "glass-bubble rounded-[18px] px-3 py-2"
-          }`}
+          className="glass-bubble relative z-10 mb-0.5 flex w-full shrink-0 flex-col rounded-[20px] px-3 py-2 text-center text-[12px] leading-relaxed text-luma-ink fade-up"
         >
           <div className="flex w-full items-start gap-1">
             <p
@@ -556,18 +523,18 @@ export function DesktopPet() {
             </div>
           </div>
           {showRequestActions && request && (
-            <div className="mt-1 flex w-full items-center justify-center gap-4">
+            <div className="mt-1.5 flex w-full items-center justify-center gap-2">
               <button
                 type="button"
                 onClick={confirmRequest}
-                className="text-[11px] font-bold text-luma-accent transition hover:underline [text-shadow:0_1px_2px_rgba(0,0,0,0.7)]"
+                className="glass-btn-primary rounded-full px-3.5 py-1.5 text-[11px] font-bold"
               >
                 {request.kind === "hungry" ? "喂它 🍖" : request.kind === "dirty" ? "帮它洗澡 🧼" : "陪它玩 🎾"}
               </button>
               <button
                 type="button"
                 onClick={dismissRequest}
-                className="text-[11px] text-luma-muted transition hover:text-luma-ink [text-shadow:0_1px_2px_rgba(0,0,0,0.7)]"
+                className="glass-chip rounded-full px-3 py-1.5 text-[11px] font-semibold text-luma-muted transition hover:text-luma-ink"
               >
                 等会儿
               </button>
@@ -582,7 +549,7 @@ export function DesktopPet() {
           onMouseDown={(e) => {
             if (e.button === 0) void startWindowDrag();
           }}
-          title="按住我拖动"
+          aria-label="按住拖动"
           className="relative cursor-grab active:cursor-grabbing"
           style={{ animation: useGhost3D ? "none" : petAnimation }}
         >
@@ -659,75 +626,50 @@ export function DesktopPet() {
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               placeholder={`问问 ${displayName}……`}
-              className="glass-input min-w-0 flex-1 rounded-full px-3 py-1.5 text-[11px] text-luma-ink outline-none"
+              className="glass-input min-w-0 flex-1 rounded-full px-3 py-1.5 text-[12px] text-luma-ink outline-none"
             />
             <button
               type="submit"
               disabled={sending || !draft.trim()}
-              className="glass-btn-primary shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold disabled:opacity-40"
+              className="glass-btn-primary shrink-0 rounded-full px-3 py-1.5 text-[12px] font-bold disabled:opacity-40"
             >
               发送
             </button>
           </form>
         )}
 
-        <div className="flex flex-col items-center gap-1.5">
-          <div className="flex items-center gap-2">
-            {(
-              [
-                { label: "喂食", emoji: "🍖", action: reactFeed, tint: "border-amber-300/60" },
-                { label: "喝水", emoji: "💧", action: reactDrink, tint: "border-sky-300/60" },
-                { label: "清洁", emoji: "🧼", action: reactClean, tint: "border-teal-300/60" },
-                { label: "玩耍", emoji: "🎾", action: reactPlay, tint: "border-lime-300/60" },
-              ] as const
-            ).map((b) => (
-              <button
-                key={b.label}
-                type="button"
-                onClick={b.action}
-                title={b.label}
-                className="group/btn flex flex-col items-center gap-1 transition active:scale-95"
+        <div className="flex items-center justify-center gap-1.5">
+          {(
+            [
+              { label: "喂食", emoji: "🍖", action: reactFeed, tint: "border-amber-300/70" },
+              { label: "清洁", emoji: "🧼", action: reactClean, tint: "border-teal-300/70" },
+              { label: "玩耍", emoji: "🎾", action: reactPlay, tint: "border-lime-300/70" },
+              {
+                label: "提问",
+                emoji: "💬",
+                action: () => setShowInput((v) => !v),
+                tint: "border-fuchsia-300/70",
+              },
+            ] as const
+          ).map((b) => (
+            <button
+              key={b.label}
+              type="button"
+              onClick={b.action}
+              aria-label={b.label}
+              className="group/btn flex w-[46px] flex-col items-center gap-1 transition active:scale-95"
+            >
+              <span
+                aria-hidden
+                className={`glass-orb grid h-10 w-10 place-items-center rounded-full border-2 text-xl leading-none transition group-hover/btn:scale-110 ${b.tint}`}
               >
-                <span
-                  aria-hidden
-                  className={`glass-orb grid h-8 w-8 place-items-center rounded-full border-2 text-[15px] leading-none transition group-hover/btn:scale-110 ${b.tint}`}
-                >
-                  {b.emoji}
-                </span>
-                <span className="glass-pill rounded-full px-1.5 py-[1px] text-[9px] font-semibold leading-tight transition group-hover/btn:text-white">
-                  {b.label}
-                </span>
-              </button>
-            ))}
-          </div>
-          <div className="flex items-center gap-2">
-            {(
-              [
-                { label: "贴贴", emoji: "🫂", action: reactComfort, tint: "border-pink-300/60" },
-                { label: "卖萌", emoji: "😊", action: reactMoe, tint: "border-yellow-300/60" },
-                { label: "休息", emoji: "😴", action: reactRest, tint: "border-indigo-300/60" },
-                { label: "提问", emoji: "💬", action: () => setShowInput((v) => !v), tint: "border-fuchsia-300/60" },
-              ] as const
-            ).map((b) => (
-              <button
-                key={b.label}
-                type="button"
-                onClick={b.action}
-                title={b.label}
-                className="group/btn flex flex-col items-center gap-1 transition active:scale-95"
-              >
-                <span
-                  aria-hidden
-                  className={`glass-orb grid h-8 w-8 place-items-center rounded-full border-2 text-[15px] leading-none transition group-hover/btn:scale-110 ${b.tint}`}
-                >
-                  {b.emoji}
-                </span>
-                <span className="glass-pill rounded-full px-1.5 py-[1px] text-[9px] font-semibold leading-tight transition group-hover/btn:text-white">
-                  {b.label}
-                </span>
-              </button>
-            ))}
-          </div>
+                {b.emoji}
+              </span>
+              <span className="glass-pill rounded-full px-2 py-0.5 text-[12px] font-bold leading-none tracking-wide transition group-hover/btn:text-luma-accent">
+                {b.label}
+              </span>
+            </button>
+          ))}
         </div>
       </div>
     </div>

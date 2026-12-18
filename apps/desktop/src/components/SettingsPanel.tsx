@@ -195,9 +195,9 @@ export function SettingsPanel() {
 
 const STATUS_LABEL: Record<string, { text: string; cls: string }> = {
   unknown: { text: "—", cls: "text-luma-muted" },
-  checking: { text: "检测中……", cls: "text-amber-200" },
-  online: { text: "● 已连接", cls: "text-emerald-300" },
-  offline: { text: "● 离线（使用简易模式）", cls: "text-orange-200" },
+  checking: { text: "检测中……", cls: "text-amber-600" },
+  online: { text: "● 已连接", cls: "text-emerald-600" },
+  offline: { text: "● 离线（使用简易模式）", cls: "text-orange-600" },
 };
 
 function AiSection() {
@@ -293,7 +293,7 @@ function AiSection() {
           </div>
 
           {/* Model Manager */}
-          <div className="mt-1 border-t border-white/10 pt-2">
+          <div className="mt-1 border-t border-[rgba(134,112,188,0.16)] pt-2">
             <p className="mb-1 text-[11px] text-luma-muted">
               模型（你的内存约 {ramGb} GB）。💡 {best.reason}
             </p>
@@ -313,7 +313,7 @@ function AiSection() {
                       <p className="truncate text-[12px] text-luma-ink">
                         {m.name}
                         {m.id === best.recommend && (
-                          <span className="ml-1 text-[9px] text-emerald-300">推荐</span>
+                          <span className="ml-1 text-[9px] font-semibold text-emerald-600">推荐</span>
                         )}
                       </p>
                       <p className="text-[9px] text-luma-muted">
@@ -321,7 +321,7 @@ function AiSection() {
                       </p>
                     </div>
                     {!m.fitsRam ? (
-                      <span className="shrink-0 text-[9px] text-orange-200">内存不够</span>
+                      <span className="shrink-0 text-[9px] text-orange-600">内存不够</span>
                     ) : m.installed ? (
                       active ? (
                         <span className="shrink-0 text-[10px] text-luma-accent">使用中</span>
@@ -431,7 +431,7 @@ function AiSection() {
             </p>
           )}
           {gatewayTest && (
-            <p className={`glass-chip rounded-lg px-2 py-1.5 text-[10px] leading-relaxed ${gatewayTest.startsWith("✓") ? "!border-emerald-300/40 text-emerald-100" : gatewayTest.startsWith("✗") ? "!border-red-400/40 text-red-100" : "text-luma-muted"}`}>
+            <p className={`glass-chip rounded-lg px-2 py-1.5 text-[10px] leading-relaxed ${gatewayTest.startsWith("✓") ? "!border-emerald-400/50 text-emerald-700" : gatewayTest.startsWith("✗") ? "!border-red-400/50 text-red-600" : "text-luma-muted"}`}>
               {gatewayTest}
             </p>
           )}
@@ -540,7 +540,7 @@ function MemorySection() {
                 onClick={() => remove(m.id)}
                 aria-label="删除这条记忆"
                 title="删除"
-                className="shrink-0 text-sm text-luma-muted transition hover:text-red-300"
+                className="shrink-0 text-sm text-luma-muted transition hover:text-red-500"
               >
                 ×
               </button>
@@ -558,7 +558,7 @@ function MemorySection() {
             <button
               type="button"
               onClick={() => setConfirmClear(true)}
-              className="text-[10px] text-luma-muted transition hover:text-red-300"
+              className="text-[10px] text-luma-muted transition hover:text-red-500"
             >
               清空摘要
             </button>
@@ -625,7 +625,7 @@ function StartupSection() {
           disabled={enabled === null}
           className={`shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-bold transition disabled:opacity-40 ${
             enabled
-              ? "border border-emerald-300/30 bg-emerald-400/15 text-emerald-200"
+              ? "glass-chip !border-emerald-400/40 text-emerald-700"
               : "glass-btn-primary"
           }`}
         >
@@ -686,10 +686,10 @@ const SYNC_MODES: { id: SyncMode; label: string; desc: string }[] = [
 
 const SYNC_STATUS: Record<string, string> = {
   idle: "text-luma-muted",
-  syncing: "text-amber-200",
-  ok: "text-emerald-300",
-  offline: "text-orange-200",
-  error: "text-red-300",
+  syncing: "text-amber-600",
+  ok: "text-emerald-600",
+  offline: "text-orange-600",
+  error: "text-red-500",
 };
 
 function SyncSection() {

@@ -13,7 +13,7 @@ export function ShopPanel() {
     <div className="flex h-full flex-col gap-2 overflow-y-auto pr-1">
       <div className="flex items-center justify-between px-1">
         <p className="text-[11px] text-luma-muted">装扮小饰品 🎀</p>
-        <span className="rounded-full border border-amber-300/20 bg-amber-400/10 px-2 py-0.5 text-[11px] text-amber-200">
+        <span className="glass-chip rounded-full px-2 py-0.5 text-[11px] font-semibold text-amber-700">
           ✨ {sparks}
         </span>
       </div>
@@ -50,7 +50,7 @@ export function ShopPanel() {
                 <button
                   type="button"
                   onClick={() => equip(null)}
-                  className="w-full rounded-xl border border-emerald-300/30 bg-emerald-400/15 px-2 py-1 text-[11px] font-medium text-emerald-200"
+                  className="glass-chip w-full rounded-xl px-2 py-1 text-[11px] font-semibold text-emerald-700"
                 >
                   ✓ 已装备
                 </button>

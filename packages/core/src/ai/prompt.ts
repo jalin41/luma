@@ -35,6 +35,15 @@ function memoriesBlock(ctx: PromptContext): string {
   return `你记得关于这个人的事：\n${items}`;
 }
 
+function summariesBlock(ctx: PromptContext): string {
+  if (!ctx.summaries.length) return "";
+  const items = ctx.summaries
+    .slice(-5)
+    .map((s) => `- ${s.summary}`)
+    .join("\n");
+  return `以前聊天的摘要：\n${items}`;
+}
+
 /** Monta o system prompt completo (persona + regras de segurança + contexto). */
 export function buildSystemPrompt(
   character: CharacterDef,
@@ -63,6 +72,7 @@ export function buildSystemPrompt(
     `${stagePhrase[stage]} 今天，${moodPhrase(ctx)}。${traitsPhrase(ctx)}`,
     ctx.toneHint ? `情绪观察（据此调整语气，但不要直接说出来）：${ctx.toneHint}。` : "",
     memoriesBlock(ctx),
+    summariesBlock(ctx),
   ]
     .filter(Boolean)
     .join("\n");

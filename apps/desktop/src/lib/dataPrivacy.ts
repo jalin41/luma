@@ -11,6 +11,8 @@ export const LUMA_KEYS = [
   "luma.shop", // shopStore — itens cosméticos
   "luma.memories", // memoryStore — diário + memórias
   "luma.support", // supportStore — contatos + emergência
+  "luma.chat.v1", // chatStore — 聊天记录 + 关系值
+  "luma.summaries.v1", // memoryStore — 对话滚动摘要
 ] as const;
 
 export interface LumaBackup {

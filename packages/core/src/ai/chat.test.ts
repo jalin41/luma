@@ -50,6 +50,18 @@ describe("buildSystemPrompt", () => {
     expect(p).toContain("难熬");
     expect(p).not.toMatch(/\bmood\b.*\d/);
   });
+
+  it("inclui resumos de conversas antigas", () => {
+    const ctx = {
+      ...baseCtx,
+      summaries: [
+        { id: "s1", summary: "用户之前提到喜欢喝美式咖啡", coversUntil: "2026-06-01T00:00:00Z" },
+      ],
+    };
+    const p = buildSystemPrompt(character, ctx);
+    expect(p).toContain("以前聊天的摘要");
+    expect(p).toContain("用户之前提到喜欢喝美式咖啡");
+  });
 });
 
 describe("talkToPet (fluxo com Safety)", () => {

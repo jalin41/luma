@@ -7,6 +7,8 @@ import { useProgressStore } from "../stores/progressStore";
 import { useAiStore } from "../stores/aiStore";
 import { useSyncStore } from "../stores/syncStore";
 import { useArtStore } from "../stores/artStore";
+import { useMemoryStore } from "../stores/memoryStore";
+import { useChatStore } from "../stores/chatStore";
 import type { SyncMode } from "@luma/shared";
 import { downloadBackup, importBackup, eraseAllData } from "../lib/dataPrivacy";
 
@@ -31,6 +33,15 @@ export function SettingsPanel() {
       if (ok) setTimeout(() => location.reload(), 900);
     };
     reader.readAsText(file);
+  };
+
+  const onClearChat = () => {
+    const ok = window.confirm(
+      "确定清空全部聊天记录吗？\n\n宠物、关系、长期记忆和日记不受影响，但模型会忘记最近聊过的上下文。",
+    );
+    if (!ok) return;
+    useChatStore.getState().clearHistory();
+    setMsg("聊天记录已清空 🧹");
   };
 
   const onErase = () => {
@@ -94,6 +105,9 @@ export function SettingsPanel() {
       {/* IA */}
       <AiSection />
 
+      {/* 长期记忆管理 */}
+      <MemorySection />
+
       {/* Sincronização */}
       <SyncSection />
 
@@ -122,6 +136,13 @@ export function SettingsPanel() {
             className="rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
           >
             📂 导入备份
+          </button>
+          <button
+            type="button"
+            onClick={onClearChat}
+            className="rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
+          >
+            🧹 清空聊天记录
           </button>
           <input
             ref={fileRef}
@@ -407,6 +428,133 @@ function AiSection() {
         <p className="mt-1.5 px-1 text-[11px] text-luma-muted">
           预设的温暖回复。不需要服务器，随时可用。
         </p>
+      )}
+    </section>
+  );
+}
+
+function MemorySection() {
+  const memories = useMemoryStore((s) => s.memories);
+  const summaries = useMemoryStore((s) => s.summaries);
+  const remove = useMemoryStore((s) => s.remove);
+  const addManual = useMemoryStore((s) => s.addManual);
+  const clearSummaries = useMemoryStore((s) => s.clearSummaries);
+  const [draft, setDraft] = useState("");
+  const [flash, setFlash] = useState<string | null>(null);
+  const list = [...memories].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
+  const submit = () => {
+    const text = draft.trim();
+    if (!text) return;
+    const mem = addManual(text);
+    if (mem) {
+      setFlash("已记住 ✓");
+      setDraft("");
+    } else {
+      setFlash("这条记忆已经存在了");
+    }
+  };
+
+  const sourceLabel = (source: string) => {
+    if (source === "manual") return "手动/日记";
+    if (source === "conversation") return "对话";
+    if (source === "habit") return "习惯";
+    if (source === "mood") return "心情";
+    return source;
+  };
+
+  return (
+    <section>
+      <h3 className="mb-1.5 px-1 text-xs font-semibold text-luma-ink">
+        长期记忆
+      </h3>
+      <p className="mb-2 px-1 text-[11px] leading-relaxed text-luma-muted">
+        这里保存着宠物记得的关于你的事（共 {memories.length} 条），聊天时会参考它们。你可以随时删除，或手动添加一条。
+      </p>
+      <div className="mb-2 flex gap-1.5">
+        <input
+          value={draft}
+          onChange={(e) => {
+            setDraft(e.target.value);
+            setFlash(null);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              submit();
+            }
+          }}
+          placeholder="手动添加一条记忆，例如：我喜欢喝美式咖啡"
+          className="min-w-0 flex-1 rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-xs text-luma-ink outline-none placeholder:text-luma-muted/60"
+        />
+        <button
+          type="button"
+          onClick={submit}
+          disabled={!draft.trim()}
+          className="shrink-0 rounded-lg bg-gradient-to-r from-luma-accent to-luma-accent2 px-3 py-1.5 text-xs font-bold text-luma-bg0 transition hover:brightness-110 disabled:opacity-40"
+        >
+          记住
+        </button>
+      </div>
+      {flash && <p className="mb-2 px-1 text-[10px] text-luma-muted">{flash}</p>}
+
+      <div className="flex max-h-64 flex-col gap-1.5 overflow-y-auto pr-1">
+        {list.length === 0 ? (
+          <p className="rounded-xl border border-white/10 bg-white/[0.04] p-3 text-center text-[11px] text-luma-muted">
+            还没有记忆。多和它聊聊，或者在上面手动添加一条。
+          </p>
+        ) : (
+          list.map((m) => (
+            <div
+              key={m.id}
+              className="flex items-start gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2"
+            >
+              <div className="min-w-0 flex-1">
+                <p className="whitespace-pre-wrap break-words text-[12px] leading-relaxed text-luma-ink">
+                  {m.content}
+                </p>
+                <p className="mt-0.5 text-[9px] text-luma-muted">
+                  {sourceLabel(m.source)} · {new Date(m.createdAt).toLocaleDateString("zh-CN")} · 重要度 {m.importance}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => remove(m.id)}
+                aria-label="删除这条记忆"
+                title="删除"
+                className="shrink-0 text-sm text-luma-muted transition hover:text-red-300"
+              >
+                ×
+              </button>
+            </div>
+          ))
+        )}
+      </div>
+
+      {summaries.length > 0 && (
+        <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
+          <div className="mb-1.5 flex items-center justify-between">
+            <p className="text-[11px] font-semibold text-luma-ink">
+              对话摘要（{summaries.length}）
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                if (window.confirm("清空全部对话摘要？")) clearSummaries();
+              }}
+              className="text-[10px] text-luma-muted transition hover:text-red-300"
+            >
+              清空摘要
+            </button>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            {summaries.map((s) => (
+              <p key={s.id} className="text-[11px] leading-relaxed text-luma-muted">
+                · {s.summary}
+              </p>
+            ))}
+          </div>
+        </div>
       )}
     </section>
   );

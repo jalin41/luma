@@ -175,7 +175,7 @@ function Home() {
   };
 
   return (
-    <div className="relative flex h-full w-full flex-col overflow-hidden bg-gradient-to-b from-luma-bg to-luma-bg0">
+    <div className="luma-app-shell relative flex h-full w-full flex-col overflow-hidden">
       <TitleBar title="LUMA" onPetMode={enterPetMode} />
       <Celebration />
 
@@ -191,17 +191,17 @@ function Home() {
           </p>
         </div>
         <div className="flex flex-col items-end gap-1">
-          <div className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[11px] text-luma-muted">
+          <div className="glass-chip flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] text-luma-muted">
             <span aria-hidden>{rel.emoji}</span>
             {rel.text}
           </div>
           <div className="flex items-center gap-1.5">
             {streak.current > 0 && (
-              <span className="flex items-center gap-1 rounded-full border border-orange-300/20 bg-orange-400/10 px-2 py-0.5 text-[10px] text-orange-200">
+              <span className="glass-chip flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] text-orange-100">
                 🔥 {streak.current}
               </span>
             )}
-            <span className="flex items-center gap-1 rounded-full border border-amber-300/20 bg-amber-400/10 px-2 py-0.5 text-[10px] text-amber-200">
+            <span className="glass-chip flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] text-amber-100">
               ✨ {sparks}
             </span>
           </div>
@@ -382,10 +382,8 @@ function TabButton({
       role="tab"
       aria-selected={active}
       onClick={onClick}
-      className={`flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[11px] font-semibold leading-tight transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-luma-accent ${
-        active
-          ? "bg-gradient-to-r from-luma-accent to-luma-accent2 text-luma-bg0 shadow-glow"
-          : "border border-white/10 bg-white/[0.05] text-luma-muted hover:bg-white/[0.1]"
+      className={`flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[11px] font-semibold leading-tight transition ${
+        active ? "liquid-tab-active" : "liquid-tab-idle"
       }`}
     >
       <span aria-hidden className="text-sm leading-none">{icon}</span>
@@ -410,15 +408,17 @@ export default function App() {
     });
   }, []);
 
-  // 引导/孵化阶段强制回到完整面板尺寸，避免桌宠小窗口装不下引导页
+  // 引导/孵化阶段强制回到完整面板尺寸；面板模式下也确保玻璃效果已应用
   useEffect(() => {
     if (phase !== "home" || !adoptedDefId || !hatched) {
       if (useWindowStore.getState().mode !== "panel") {
         useWindowStore.getState().setMode("panel");
       }
       void applyWindowMode("panel");
+    } else if (mode === "panel") {
+      void applyWindowMode("panel");
     }
-  }, [phase, adoptedDefId, hatched]);
+  }, [phase, adoptedDefId, hatched, mode]);
 
   if (phase === "onboarding") return <Onboarding />;
 

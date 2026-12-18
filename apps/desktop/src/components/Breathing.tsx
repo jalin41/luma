@@ -56,7 +56,7 @@ export function Breathing() {
           }}
         />
         <div
-          className="relative grid h-28 w-28 place-items-center rounded-full bg-gradient-to-br from-luma-accent to-luma-accent2 text-3xl shadow-glow transition-transform ease-in-out"
+          className="glass-btn-primary relative grid h-28 w-28 place-items-center rounded-full text-3xl shadow-glow transition-transform ease-in-out"
           style={{
             transform: `scale(${0.7 + scale * 0.3})`,
             transitionDuration: `${(step?.seconds ?? 1) * 1000}ms`,
@@ -74,7 +74,7 @@ export function Breathing() {
           <button
             type="button"
             onClick={start}
-            className="rounded-2xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-5 py-2.5 text-sm font-bold text-luma-bg0 shadow-glow transition hover:brightness-110"
+            className="rounded-2xl glass-btn-primary px-5 py-2.5 text-sm font-bold shadow-glow transition"
           >
             开始呼吸 🫧
           </button>
@@ -94,7 +94,7 @@ export function Breathing() {
           <button
             type="button"
             onClick={start}
-            className="rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
+            className="glass-btn rounded-2xl px-4 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
           >
             再来一次
           </button>

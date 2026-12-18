@@ -469,7 +469,7 @@ export function DesktopPet() {
         onClick={backToPanel}
         title="回到完整面板"
         aria-label="回到完整面板"
-        className={`absolute right-1.5 top-1.5 z-30 grid h-6 w-6 place-items-center rounded-lg border border-white/10 bg-luma-bg/80 text-xs text-luma-muted backdrop-blur transition hover:text-luma-ink ${
+        className={`glass-chip absolute right-1.5 top-1.5 z-30 grid h-7 w-7 place-items-center rounded-full text-xs text-luma-ink/80 transition hover:text-luma-ink ${
           revealControls ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
@@ -480,7 +480,7 @@ export function DesktopPet() {
       {menu && (
         <div
           ref={menuRef}
-          className="absolute z-50 w-[142px] overflow-hidden rounded-xl border border-white/10 bg-luma-bg/95 py-1 text-[11px] text-luma-ink backdrop-blur"
+          className="glass-strong absolute z-50 w-[150px] overflow-hidden rounded-2xl py-1.5 text-[11px] text-luma-ink"
           style={{ left: menu.x, top: menu.y }}
           onClick={(e) => e.stopPropagation()}
         >
@@ -498,7 +498,7 @@ export function DesktopPet() {
               key={item.label}
               type="button"
               onClick={item.run}
-              className="block w-full px-3 py-1.5 text-left transition hover:bg-white/10"
+              className="block w-full px-3 py-1.5 text-left transition hover:bg-white/[0.12]"
             >
               {item.label}
             </button>
@@ -512,8 +512,8 @@ export function DesktopPet() {
           ref={bubbleRef}
           className={`relative z-10 mb-0.5 flex w-full shrink-0 flex-col text-center text-[11.5px] leading-relaxed text-luma-ink fade-up ${
             showRequestActions
-              ? "px-1 py-0.5 [text-shadow:0_1px_3px_rgba(0,0,0,0.85)]"
-              : "rounded-2xl border border-white/10 bg-luma-bg/90 px-2.5 py-1.5 backdrop-blur"
+              ? "px-1.5 py-1 rounded-2xl [text-shadow:0_1px_4px_rgba(0,0,0,0.95)]"
+              : "glass-bubble rounded-[18px] px-3 py-2"
           }`}
         >
           <div className="flex w-full items-start gap-1">
@@ -587,7 +587,7 @@ export function DesktopPet() {
           style={{ animation: useGhost3D ? "none" : petAnimation }}
         >
           <div
-            className={`pointer-events-none transition-transform ${
+            className={`luma-pet-glow pointer-events-none transition-transform ${
               dragging ? "duration-150" : "duration-100"
             }`}
             style={{
@@ -659,12 +659,12 @@ export function DesktopPet() {
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               placeholder={`问问 ${displayName}……`}
-              className="min-w-0 flex-1 rounded-full border border-white/15 bg-luma-bg/90 px-3 py-1.5 text-[11px] text-luma-ink outline-none backdrop-blur placeholder:text-luma-muted/60 focus:border-luma-accent/60"
+              className="glass-input min-w-0 flex-1 rounded-full px-3 py-1.5 text-[11px] text-luma-ink outline-none"
             />
             <button
               type="submit"
               disabled={sending || !draft.trim()}
-              className="shrink-0 rounded-full bg-gradient-to-r from-luma-accent to-luma-accent2 px-3 py-1.5 text-[11px] font-bold text-luma-bg0 transition hover:brightness-110 disabled:opacity-40"
+              className="glass-btn-primary shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold disabled:opacity-40"
             >
               发送
             </button>
@@ -690,11 +690,11 @@ export function DesktopPet() {
               >
                 <span
                   aria-hidden
-                  className={`grid h-8 w-8 place-items-center rounded-full border-2 bg-luma-bg/85 text-[15px] leading-none backdrop-blur-md transition group-hover/btn:scale-110 group-hover/btn:bg-luma-bg ${b.tint}`}
+                  className={`glass-orb grid h-8 w-8 place-items-center rounded-full border-2 text-[15px] leading-none transition group-hover/btn:scale-110 ${b.tint}`}
                 >
                   {b.emoji}
                 </span>
-                <span className="rounded-full bg-luma-bg/85 px-1.5 py-[1px] text-[9px] font-semibold leading-tight text-luma-ink backdrop-blur-sm transition group-hover/btn:bg-luma-bg group-hover/btn:text-white">
+                <span className="glass-pill rounded-full px-1.5 py-[1px] text-[9px] font-semibold leading-tight transition group-hover/btn:text-white">
                   {b.label}
                 </span>
               </button>
@@ -718,11 +718,11 @@ export function DesktopPet() {
               >
                 <span
                   aria-hidden
-                  className={`grid h-8 w-8 place-items-center rounded-full border-2 bg-luma-bg/85 text-[15px] leading-none backdrop-blur-md transition group-hover/btn:scale-110 group-hover/btn:bg-luma-bg ${b.tint}`}
+                  className={`glass-orb grid h-8 w-8 place-items-center rounded-full border-2 text-[15px] leading-none transition group-hover/btn:scale-110 ${b.tint}`}
                 >
                   {b.emoji}
                 </span>
-                <span className="rounded-full bg-luma-bg/85 px-1.5 py-[1px] text-[9px] font-semibold leading-tight text-luma-ink backdrop-blur-sm transition group-hover/btn:bg-luma-bg group-hover/btn:text-white">
+                <span className="glass-pill rounded-full px-1.5 py-[1px] text-[9px] font-semibold leading-tight transition group-hover/btn:text-white">
                   {b.label}
                 </span>
               </button>

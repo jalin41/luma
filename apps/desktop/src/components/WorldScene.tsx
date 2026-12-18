@@ -71,8 +71,8 @@ export function WorldScene() {
 
   return (
     <div className="flex h-full flex-col gap-2">
-      <div className="relative min-h-0 flex-1 overflow-hidden rounded-[22px] border border-white/10 shadow-soft"
-        style={{ background: "linear-gradient(180deg,#1b2540 0%,#243a52 45%,#2a3a2e 100%)" }}>
+      <div className="liquid-scene relative min-h-0 flex-1 overflow-hidden rounded-[24px]"
+        style={{ background: "radial-gradient(90% 60% at 50% 0%, rgba(150,170,255,.18), transparent 65%), linear-gradient(180deg, rgba(27,37,64,.72) 0%, rgba(36,58,82,.72) 45%, rgba(42,58,46,.78) 100%)" }}>
         {/* céu/chão */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-green-950/60 to-transparent" />
 

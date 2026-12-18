@@ -18,8 +18,8 @@ export function BadgesPanel() {
             key={b.id}
             className={`flex items-center gap-2 rounded-2xl border p-2.5 transition ${
               has
-                ? "border-white/15 bg-white/[0.08]"
-                : "border-white/5 bg-white/[0.02] opacity-50"
+                ? "liquid-selected"
+                : "glass-chip opacity-50"
             }`}
           >
             <span

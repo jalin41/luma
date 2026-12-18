@@ -56,8 +56,8 @@ export function SettingsPanel() {
               onClick={() => setCountry(c.code)}
               className={`flex-1 rounded-xl border px-3 py-2 text-sm transition ${
                 country === c.code
-                  ? "border-luma-accent bg-luma-accent/15 text-luma-ink"
-                  : "border-white/10 bg-white/[0.05] text-luma-muted hover:bg-white/[0.1]"
+                  ? "liquid-selected text-luma-ink"
+                  : "glass-chip text-luma-muted hover:text-luma-ink"
               }`}
             >
               {c.label}
@@ -71,7 +71,7 @@ export function SettingsPanel() {
         <h3 className="mb-1.5 px-1 text-xs font-semibold text-luma-ink">
           成长（演示）
         </h3>
-        <div className="rounded-xl border border-white/10 bg-white/[0.05] p-3">
+        <div className="glass-card rounded-xl p-3">
           <p className="mb-2 text-[12px] text-luma-muted">
             当前阶段：{" "}
             <b className="text-luma-ink">{stageLabel(growth.stage)}</b>。点下面的按钮可以让宠物立即进化（正常使用时会随着时间与照顾慢慢成长）。
@@ -79,7 +79,7 @@ export function SettingsPanel() {
           <button
             type="button"
             onClick={() => demoGrow()}
-            className="w-full rounded-xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-3 py-2 text-sm font-bold text-luma-bg0 transition hover:brightness-110"
+            className="w-full rounded-xl glass-btn-primary px-3 py-2 text-sm font-bold transition"
           >
             ✨ 立即成长
           </button>
@@ -116,21 +116,21 @@ export function SettingsPanel() {
               downloadBackup();
               setMsg("备份已导出 💾");
             }}
-            className="rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
+            className="glass-btn rounded-xl px-3 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
           >
             💾 导出我的数据
           </button>
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
-            className="rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
+            className="glass-btn rounded-xl px-3 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
           >
             📂 导入备份
           </button>
           <button
             type="button"
             onClick={onClearChat}
-            className="rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
+            className="glass-btn rounded-xl px-3 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
           >
             🧹 清空聊天记录
           </button>
@@ -147,13 +147,13 @@ export function SettingsPanel() {
           <button
             type="button"
             onClick={onErase}
-            className="rounded-xl border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-200 transition hover:bg-red-500/20"
+            className="glass-danger rounded-xl px-3 py-2 text-sm transition"
           >
             🔄 从零开始（清除所有数据）
           </button>
         </div>
         {msg && (
-          <p className="mt-2 rounded-xl border border-luma-accent/20 bg-luma-accent/10 p-2 text-[12px] text-luma-ink fade-up">
+          <p className="mt-2 rounded-xl glass-card p-2 text-[12px] text-luma-ink fade-up">
             {msg}
           </p>
         )}
@@ -231,8 +231,8 @@ function AiSection() {
           onClick={() => setMode("mock")}
           className={`flex-1 rounded-xl border px-2 py-2 text-xs transition ${
             mode === "mock"
-              ? "border-luma-accent bg-luma-accent/15 text-luma-ink"
-              : "border-white/10 bg-white/[0.05] text-luma-muted hover:bg-white/[0.1]"
+              ? "liquid-selected text-luma-ink"
+              : "glass-chip text-luma-muted hover:text-luma-ink"
           }`}
         >
           🌙 简易（离线）
@@ -242,8 +242,8 @@ function AiSection() {
           onClick={() => setMode("ollama")}
           className={`flex-1 rounded-xl border px-2 py-2 text-xs transition ${
             mode === "ollama"
-              ? "border-luma-accent bg-luma-accent/15 text-luma-ink"
-              : "border-white/10 bg-white/[0.05] text-luma-muted hover:bg-white/[0.1]"
+              ? "liquid-selected text-luma-ink"
+              : "glass-chip text-luma-muted hover:text-luma-ink"
           }`}
         >
           🧠 本地 Ollama
@@ -253,8 +253,8 @@ function AiSection() {
           onClick={() => setMode("gateway")}
           className={`flex-1 rounded-xl border px-2 py-2 text-xs transition ${
             mode === "gateway"
-              ? "border-luma-accent bg-luma-accent/15 text-luma-ink"
-              : "border-white/10 bg-white/[0.05] text-luma-muted hover:bg-white/[0.1]"
+              ? "liquid-selected text-luma-ink"
+              : "glass-chip text-luma-muted hover:text-luma-ink"
           }`}
         >
           🌐 单位网关
@@ -262,7 +262,7 @@ function AiSection() {
       </div>
 
       {mode === "ollama" && (
-        <div className="mt-2 flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-3">
+        <div className="mt-2 flex flex-col gap-2 glass-card rounded-xl p-3">
           <p className="text-[11px] leading-relaxed text-luma-muted">
             100% 在你的电脑上运行。需要{" "}
             <b className="text-luma-ink">Ollama</b> 正在运行并已下载模型（例如：<code>ollama run phi3:mini</code>）。
@@ -272,21 +272,21 @@ function AiSection() {
             value={baseUrl}
             onChange={(e) => setBaseUrl(e.target.value)}
             placeholder="http://localhost:11434"
-            className="rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-sm text-luma-ink outline-none"
+            className="glass-input rounded-lg px-2.5 py-1.5 text-sm text-luma-ink outline-none"
           />
           <label className="text-[10px] text-luma-muted">模型</label>
           <input
             value={model}
             onChange={(e) => setModel(e.target.value)}
             placeholder="phi3:mini"
-            className="rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-sm text-luma-ink outline-none"
+            className="glass-input rounded-lg px-2.5 py-1.5 text-sm text-luma-ink outline-none"
           />
           <div className="flex items-center justify-between">
             <span className={`text-[11px] ${st.cls}`}>{st.text}</span>
             <button
               type="button"
               onClick={() => void checkOllama()}
-              className="rounded-lg border border-white/10 bg-white/[0.06] px-3 py-1 text-[11px] text-luma-ink transition hover:bg-white/[0.1]"
+              className="glass-btn rounded-lg px-3 py-1 text-[11px] text-luma-ink transition hover:bg-white/[0.1]"
             >
               测试连接
             </button>
@@ -305,8 +305,8 @@ function AiSection() {
                     key={m.id}
                     className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 ${
                       active
-                        ? "border-luma-accent/50 bg-luma-accent/10"
-                        : "border-white/10 bg-white/[0.03]"
+                        ? "liquid-selected"
+                        : "glass-chip"
                     }`}
                   >
                     <div className="min-w-0 flex-1">
@@ -329,7 +329,7 @@ function AiSection() {
                         <button
                           type="button"
                           onClick={() => setModel(m.id)}
-                          className="shrink-0 rounded-md bg-white/10 px-2 py-0.5 text-[10px] text-luma-ink hover:bg-white/20"
+                          className="glass-chip shrink-0 rounded-md px-2 py-0.5 text-[10px] text-luma-ink"
                         >
                           使用
                         </button>
@@ -354,7 +354,7 @@ function AiSection() {
       )}
 
       {mode === "gateway" && (
-        <div className="mt-2 flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-3">
+        <div className="mt-2 flex flex-col gap-2 glass-card rounded-xl p-3">
           <p className="text-[11px] leading-relaxed text-luma-muted">
             通过 OpenAI 兼容网关（如 New API）调用模型。对话请求会发送到网关服务器，
             <b className="text-luma-ink">请不要输入敏感信息</b>；长期记忆仍只保存在本机。
@@ -364,7 +364,7 @@ function AiSection() {
             value={gatewayUrl}
             onChange={(e) => setGatewayUrl(e.target.value)}
             placeholder="例如 http://192.168.1.10:3000 或 .../v1"
-            className="rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-sm text-luma-ink outline-none"
+            className="glass-input rounded-lg px-2.5 py-1.5 text-sm text-luma-ink outline-none"
           />
           <label className="text-[10px] text-luma-muted">API Key</label>
           <input
@@ -373,7 +373,7 @@ function AiSection() {
             onChange={(e) => setGatewayKey(e.target.value)}
             placeholder="粘贴你的网关令牌"
             autoComplete="off"
-            className="rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-sm text-luma-ink outline-none"
+            className="glass-input rounded-lg px-2.5 py-1.5 text-sm text-luma-ink outline-none"
           />
           <label className="text-[10px] text-luma-muted">模型（准确 id，可从下方列表点选）</label>
           <input
@@ -381,7 +381,7 @@ function AiSection() {
             value={gatewayModel}
             onChange={(e) => setGatewayModel(e.target.value)}
             placeholder="deepseek-v4.1-flash"
-            className="rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-sm text-luma-ink outline-none"
+            className="glass-input rounded-lg px-2.5 py-1.5 text-sm text-luma-ink outline-none"
           />
           <datalist id="luma-gateway-models">
             {gatewayModels.map((m) => (
@@ -397,8 +397,8 @@ function AiSection() {
                   onClick={() => setGatewayModel(m)}
                   className={`rounded-md px-2 py-0.5 text-[10px] transition ${
                     m === gatewayModel
-                      ? "bg-luma-accent/25 text-luma-ink"
-                      : "bg-white/[0.06] text-luma-muted hover:bg-white/[0.12]"
+                      ? "liquid-selected text-luma-ink"
+                      : "glass-chip text-luma-muted hover:brightness-110"
                   }`}
                 >
                   {m}
@@ -412,26 +412,26 @@ function AiSection() {
               <button
                 type="button"
                 onClick={() => void checkGateway()}
-                className="rounded-lg border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[10px] text-luma-ink transition hover:bg-white/[0.1]"
+                className="glass-btn rounded-lg px-2.5 py-1 text-[10px] text-luma-ink transition hover:bg-white/[0.1]"
               >
                 测试连接并获取模型
               </button>
               <button
                 type="button"
                 onClick={() => void testGatewayChat()}
-                className="rounded-lg border border-luma-accent/40 bg-luma-accent/15 px-2.5 py-1 text-[10px] text-luma-ink transition hover:bg-luma-accent/25"
+                className="liquid-selected rounded-lg border px-2.5 py-1 text-[10px] text-luma-ink transition"
               >
                 发一条测试对话
               </button>
             </div>
           </div>
           {gatewayNote && (
-            <p className="rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1.5 text-[10px] leading-relaxed text-luma-muted">
+            <p className="glass-chip rounded-lg px-2 py-1.5 text-[10px] leading-relaxed text-luma-muted">
               {gatewayNote}
             </p>
           )}
           {gatewayTest && (
-            <p className={`rounded-lg border px-2 py-1.5 text-[10px] leading-relaxed ${gatewayTest.startsWith("✓") ? "border-emerald-300/30 bg-emerald-400/10 text-emerald-100" : gatewayTest.startsWith("✗") ? "border-red-400/30 bg-red-500/10 text-red-100" : "border-white/10 bg-white/[0.04] text-luma-muted"}`}>
+            <p className={`glass-chip rounded-lg px-2 py-1.5 text-[10px] leading-relaxed ${gatewayTest.startsWith("✓") ? "!border-emerald-300/40 text-emerald-100" : gatewayTest.startsWith("✗") ? "!border-red-400/40 text-red-100" : "text-luma-muted"}`}>
               {gatewayTest}
             </p>
           )}
@@ -503,13 +503,13 @@ function MemorySection() {
             }
           }}
           placeholder="手动添加一条记忆，例如：我喜欢喝美式咖啡"
-          className="min-w-0 flex-1 rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-xs text-luma-ink outline-none placeholder:text-luma-muted/60"
+          className="glass-input min-w-0 flex-1 rounded-lg px-2.5 py-1.5 text-xs text-luma-ink outline-none"
         />
         <button
           type="button"
           onClick={submit}
           disabled={!draft.trim()}
-          className="shrink-0 rounded-lg bg-gradient-to-r from-luma-accent to-luma-accent2 px-3 py-1.5 text-xs font-bold text-luma-bg0 transition hover:brightness-110 disabled:opacity-40"
+          className="shrink-0 rounded-lg glass-btn-primary px-3 py-1.5 text-xs font-bold transition disabled:opacity-40"
         >
           记住
         </button>
@@ -518,14 +518,14 @@ function MemorySection() {
 
       <div className="flex max-h-64 flex-col gap-1.5 overflow-y-auto pr-1">
         {list.length === 0 ? (
-          <p className="rounded-xl border border-white/10 bg-white/[0.04] p-3 text-center text-[11px] text-luma-muted">
+          <p className="glass-card rounded-xl p-3 text-center text-[11px] text-luma-muted">
             还没有记忆。多和它聊聊，或者在上面手动添加一条。
           </p>
         ) : (
           list.map((m) => (
             <div
               key={m.id}
-              className="flex items-start gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2"
+              className="flex items-start gap-2 glass-card rounded-xl px-2.5 py-2"
             >
               <div className="min-w-0 flex-1">
                 <p className="whitespace-pre-wrap break-words text-[12px] leading-relaxed text-luma-ink">
@@ -550,7 +550,7 @@ function MemorySection() {
       </div>
 
       {summaries.length > 0 && (
-        <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
+        <div className="mt-3 glass-card rounded-xl p-2.5">
           <div className="mb-1.5 flex items-center justify-between">
             <p className="text-[11px] font-semibold text-luma-ink">
               对话摘要（{summaries.length}）
@@ -611,7 +611,7 @@ function StartupSection() {
   return (
     <section>
       <h3 className="mb-1.5 px-1 text-xs font-semibold text-luma-ink">开机自启</h3>
-      <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-3">
+      <div className="flex items-center justify-between gap-2 glass-card rounded-xl p-3">
         <div className="min-w-0">
           <p className="text-[12px] text-luma-ink">登录 Windows 后自动启动 LUMA</p>
           <p className="mt-0.5 text-[10px] leading-relaxed text-luma-muted">
@@ -626,7 +626,7 @@ function StartupSection() {
           className={`shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-bold transition disabled:opacity-40 ${
             enabled
               ? "border border-emerald-300/30 bg-emerald-400/15 text-emerald-200"
-              : "bg-gradient-to-r from-luma-accent to-luma-accent2 text-luma-bg0"
+              : "glass-btn-primary"
           }`}
         >
           {enabled ? "关闭" : "开启"}
@@ -662,8 +662,8 @@ function ArtSection() {
             aria-pressed={style === o.id}
             className={`flex-1 rounded-xl border px-3 py-2 text-left text-sm transition ${
               style === o.id
-                ? "border-luma-accent bg-luma-accent/15 text-luma-ink"
-                : "border-white/10 bg-white/[0.05] text-luma-muted hover:bg-white/[0.1]"
+                ? "liquid-selected text-luma-ink"
+                : "glass-chip text-luma-muted hover:text-luma-ink"
             }`}
           >
             <b className="block">{o.label}</b>
@@ -706,7 +706,7 @@ function SyncSection() {
         {SYNC_MODES.map((m) => (
           <label
             key={m.id}
-            className="flex cursor-pointer items-start gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-2.5 text-[12px]"
+            className="flex cursor-pointer items-start gap-2 glass-card rounded-xl p-2.5 text-[12px]"
           >
             <input
               type="radio"
@@ -724,13 +724,13 @@ function SyncSection() {
       </div>
 
       {mode !== "local" && (
-        <div className="mt-2 flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-3">
+        <div className="mt-2 flex flex-col gap-2 glass-card rounded-xl p-3">
           <label className="text-[10px] text-luma-muted">同步服务器</label>
           <input
             value={baseUrl}
             onChange={(e) => setBaseUrl(e.target.value)}
             placeholder="http://localhost:4000"
-            className="rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-sm text-luma-ink outline-none"
+            className="glass-input rounded-lg px-2.5 py-1.5 text-sm text-luma-ink outline-none"
           />
           <label className="text-[10px] text-luma-muted">访问令牌（可选，对应服务端 LUMA_SYNC_TOKEN）</label>
           <input
@@ -739,7 +739,7 @@ function SyncSection() {
             onChange={(e) => setToken(e.target.value)}
             placeholder="留空表示服务端未启用令牌"
             autoComplete="off"
-            className="rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-sm text-luma-ink outline-none"
+            className="glass-input rounded-lg px-2.5 py-1.5 text-sm text-luma-ink outline-none"
           />
           <div className="flex items-center justify-between">
             <span className={`text-[11px] ${SYNC_STATUS[status] ?? "text-luma-muted"}`}>
@@ -749,7 +749,7 @@ function SyncSection() {
               type="button"
               onClick={() => void syncNow()}
               disabled={status === "syncing"}
-              className="rounded-lg bg-gradient-to-r from-luma-accent to-luma-accent2 px-3 py-1 text-[11px] font-bold text-luma-bg0 transition hover:brightness-110 disabled:opacity-50"
+              className="rounded-lg glass-btn-primary px-3 py-1 text-[11px] font-bold transition disabled:opacity-50"
             >
               立即同步
             </button>

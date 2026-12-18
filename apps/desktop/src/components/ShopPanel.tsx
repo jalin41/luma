@@ -27,7 +27,7 @@ export function ShopPanel() {
           return (
             <div
               key={item.id}
-              className="flex flex-col items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.05] p-3"
+              className="flex flex-col items-center gap-1.5 glass-card rounded-2xl p-3"
             >
               <span
                 className="grid h-10 w-10 place-items-center rounded-full text-lg shadow-soft"
@@ -42,7 +42,7 @@ export function ShopPanel() {
                   type="button"
                   onClick={() => buy(item.id)}
                   disabled={!canAfford}
-                  className="w-full rounded-xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-2 py-1 text-[11px] font-bold text-luma-bg0 transition hover:brightness-110 disabled:opacity-40"
+                  className="w-full rounded-xl glass-btn-primary px-2 py-1 text-[11px] font-bold transition disabled:opacity-40"
                 >
                   ✨ {item.price} 星屑
                 </button>
@@ -58,7 +58,7 @@ export function ShopPanel() {
                 <button
                   type="button"
                   onClick={() => equip(item.id)}
-                  className="w-full rounded-xl border border-white/10 bg-white/[0.06] px-2 py-1 text-[11px] text-luma-ink transition hover:bg-white/[0.1]"
+                  className="w-full glass-btn rounded-xl px-2 py-1 text-[11px] text-luma-ink transition hover:bg-white/[0.1]"
                 >
                   装备
                 </button>

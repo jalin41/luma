@@ -19,7 +19,7 @@ export function Celebration() {
 
   return (
     <div className="pointer-events-none absolute inset-x-0 top-14 z-50 flex justify-center">
-      <div className="pop flex items-center gap-2 rounded-2xl border border-white/15 bg-luma-bg/90 px-4 py-2 shadow-glow backdrop-blur">
+      <div className="pop flex items-center gap-2 glass-strong rounded-2xl px-4 py-2 shadow-glow">
         <span className="text-xl">{badge.emoji}</span>
         <div>
           <p className="text-[10px] uppercase tracking-wide text-luma-accent">

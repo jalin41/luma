@@ -4,15 +4,18 @@ import type { SensorySignals } from "@luma/shared";
 import type { ReactNode } from "react";
 
 const PALETTE_BG: Record<SensorySignals["palette"], string> = {
-  warm: "linear-gradient(180deg,#3a2f4e 0%,#2a2138 55%,#1c1b29 100%)",
-  neutral: "linear-gradient(180deg,#2b2a45 0%,#222138 55%,#16151f 100%)",
-  cool: "linear-gradient(180deg,#243a52 0%,#1d2a3d 55%,#141b27 100%)",
+  warm:
+    "radial-gradient(90% 70% at 50% 0%, rgba(255,158,199,.18), transparent 65%), linear-gradient(180deg, rgba(74,55,96,.7) 0%, rgba(44,34,66,.76) 55%, rgba(24,22,40,.84) 100%)",
+  neutral:
+    "radial-gradient(90% 70% at 50% 0%, rgba(182,156,255,.18), transparent 65%), linear-gradient(180deg, rgba(50,46,84,.68) 0%, rgba(34,32,60,.76) 55%, rgba(19,18,34,.84) 100%)",
+  cool:
+    "radial-gradient(90% 70% at 50% 0%, rgba(112,196,255,.18), transparent 65%), linear-gradient(180deg, rgba(38,62,88,.68) 0%, rgba(27,42,64,.76) 55%, rgba(16,22,38,.84) 100%)",
 };
 
 function Ground() {
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20">
-      <div className="absolute inset-x-0 bottom-0 h-20 rounded-b-[22px] bg-gradient-to-t from-black/30 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-20 rounded-b-[24px] bg-gradient-to-t from-black/30 to-transparent" />
       <div className="absolute inset-x-6 bottom-5 h-3 rounded-full bg-black/30 blur-md" />
     </div>
   );
@@ -83,7 +86,7 @@ export function Scene({ signals, children }: SceneProps) {
   const night = signals.palette !== "warm";
   return (
     <div
-      className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[22px] border border-white/10 shadow-soft transition-all duration-700"
+      className="liquid-scene relative flex h-full w-full items-center justify-center overflow-hidden rounded-[24px] transition-all duration-700"
       style={{ background: PALETTE_BG[signals.palette] }}
     >
       {night && <Stars />}

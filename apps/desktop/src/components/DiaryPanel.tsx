@@ -37,13 +37,13 @@ export function DiaryPanel() {
   return (
     <div className="flex h-full flex-col gap-2">
       {/* escrever */}
-      <div className="flex flex-col gap-2 rounded-2xl border border-white/10 bg-white/[0.04] p-3">
+      <div className="flex flex-col gap-2 glass-card rounded-2xl p-3">
         <textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="今天有什么让你有所感触？慢慢写……"
           rows={3}
-          className="resize-none rounded-xl bg-white/[0.06] px-3 py-2 text-sm text-luma-ink outline-none transition focus:bg-white/[0.09] placeholder:text-luma-muted/60"
+          className="glass-input resize-none rounded-xl px-3 py-2 text-sm text-luma-ink outline-none"
         />
         <div className="flex items-center justify-between gap-2">
           <div className="flex gap-1">
@@ -66,7 +66,7 @@ export function DiaryPanel() {
             type="button"
             onClick={save}
             disabled={!text.trim()}
-            className="rounded-xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-4 py-2 text-sm font-bold text-luma-bg0 transition hover:brightness-110 disabled:opacity-40"
+            className="rounded-xl glass-btn-primary px-4 py-2 text-sm font-bold transition disabled:opacity-40"
           >
             保存 ⭐
           </button>
@@ -83,7 +83,7 @@ export function DiaryPanel() {
           entries.map((e) => (
             <div
               key={e.id}
-              className="group flex items-start gap-2 rounded-2xl border border-white/10 bg-white/[0.05] p-3"
+              className="group flex items-start gap-2 glass-card rounded-2xl p-3"
             >
               <span className="text-base">
                 {MOODS.find((m) => m.id === e.emotion)?.emoji ?? "⭐"}

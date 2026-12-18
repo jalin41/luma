@@ -38,17 +38,17 @@ export function Chat({ character, petName, onEmotion }: ChatProps) {
 
   return (
     <div className="flex h-full flex-col gap-2">
-      <div className="min-h-0 flex-1 space-y-2.5 overflow-auto rounded-[22px] border border-white/10 bg-white/[0.03] p-3">
+      <div className="glass-card min-h-0 flex-1 space-y-2.5 overflow-auto rounded-[24px] p-3">
         {messages.map((m, i) => (
           <div
             key={i}
             className={`flex fade-up ${m.role === "user" ? "justify-end" : "justify-start"}`}
           >
             <div
-              className={`max-w-[82%] whitespace-pre-wrap rounded-2xl px-3.5 py-2 text-sm leading-relaxed shadow-soft ${
+              className={`max-w-[82%] whitespace-pre-wrap rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${
                 m.role === "user"
-                  ? "rounded-br-md bg-gradient-to-br from-luma-accent to-luma-accent2 text-luma-bg0"
-                  : "rounded-bl-md border border-white/10 bg-white/[0.07] text-luma-ink"
+                  ? "liquid-user-bubble rounded-br-md"
+                  : "glass-card rounded-bl-md text-luma-ink"
               }`}
             >
               {m.role === "pet" && (
@@ -63,14 +63,14 @@ export function Chat({ character, petName, onEmotion }: ChatProps) {
         {sending && (
           <div className="flex justify-start">
             {streamingText ? (
-              <div className="max-w-[82%] whitespace-pre-wrap rounded-2xl rounded-bl-md border border-white/10 bg-white/[0.07] px-3.5 py-2 text-sm leading-relaxed text-luma-ink">
+              <div className="glass-card max-w-[82%] whitespace-pre-wrap rounded-2xl rounded-bl-md px-3.5 py-2 text-sm leading-relaxed text-luma-ink">
                 <span className="mb-0.5 block text-[10px] font-semibold text-luma-accent">
                   {petName}
                 </span>
                 {streamingText}
               </div>
             ) : (
-              <div className="flex items-center gap-1 rounded-2xl rounded-bl-md border border-white/10 bg-white/[0.07] px-3.5 py-2.5">
+              <div className="glass-card flex items-center gap-1 rounded-2xl rounded-bl-md px-3.5 py-2.5">
                 <Dot delay={0} />
                 <Dot delay={150} />
                 <Dot delay={300} />
@@ -82,14 +82,14 @@ export function Chat({ character, petName, onEmotion }: ChatProps) {
       </div>
 
       {lastError && (
-        <div className="shrink-0 rounded-2xl border border-orange-300/30 bg-orange-400/10 px-3 py-2 text-[11px] leading-relaxed text-orange-100 fade-up">
+        <div className="glass-warning shrink-0 rounded-2xl px-3 py-2 text-[11px] leading-relaxed text-orange-100 fade-up">
           {lastError}
         </div>
       )}
 
       {/* Safety Layer detectou sinal sensível → oferece recursos reais (não-clínico) */}
       {offeredResources && (
-        <div className="space-y-1.5 rounded-2xl border border-luma-accent/30 bg-luma-accent/10 p-3 fade-up">
+        <div className="glass-card space-y-1.5 rounded-2xl p-3 fade-up">
           <p className="text-[12px] font-medium text-luma-ink">
             你不是一个人。如果想现在找人聊聊：
           </p>
@@ -120,13 +120,13 @@ export function Chat({ character, petName, onEmotion }: ChatProps) {
             }
           }}
           placeholder={`和 ${petName} 聊天……`}
-          className="flex-1 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-sm text-luma-ink outline-none transition focus:border-luma-accent/60 placeholder:text-luma-muted/60"
+          className="glass-input flex-1 rounded-2xl px-4 py-2.5 text-sm text-luma-ink outline-none"
         />
         <button
           type="button"
           onClick={() => void handleSend()}
           disabled={sending || !text.trim()}
-          className="rounded-2xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-4 py-2.5 text-sm font-bold text-luma-bg0 transition hover:brightness-110 disabled:opacity-40"
+          className="glass-btn-primary rounded-2xl px-4 py-2.5 text-sm font-bold disabled:opacity-40"
         >
           发送
         </button>
@@ -138,7 +138,7 @@ export function Chat({ character, petName, onEmotion }: ChatProps) {
 function Dot({ delay }: { delay: number }) {
   return (
     <span
-      className="block h-2 w-2 rounded-full bg-luma-muted"
+      className="block h-2 w-2 rounded-full bg-luma-ink/60"
       style={{ animation: `luma-bounce 1s ${delay}ms infinite ease-in-out` }}
     >
       <style>{`@keyframes luma-bounce{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-4px);opacity:1}}`}</style>

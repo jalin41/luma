@@ -23,8 +23,8 @@ export function NarrativePanel() {
               key={c.id}
               className={`rounded-2xl border p-3 ${
                 isCurrent
-                  ? "border-luma-accent/40 bg-luma-accent/10"
-                  : "border-white/10 bg-white/[0.05]"
+                  ? "liquid-selected"
+                  : "glass-card"
               }`}
             >
               <div className="mb-1 flex items-center gap-2">

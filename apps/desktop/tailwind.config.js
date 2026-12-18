@@ -5,11 +5,11 @@ export default {
     extend: {
       colors: {
         luma: {
-          bg0: "#14131f",
-          bg: "#1c1b29",
-          card: "rgba(255,255,255,0.06)",
-          ink: "#f3efff",
-          muted: "#a79fce",
+          bg0: "#0e0d1b",
+          bg: "#19172c",
+          card: "rgba(255,255,255,0.07)",
+          ink: "#f7f4ff",
+          muted: "#b9b2dc",
           accent: "#ff9ec7",
           accent2: "#b69cff",
         },
@@ -25,8 +25,8 @@ export default {
         ],
       },
       boxShadow: {
-        soft: "0 10px 40px rgba(0,0,0,0.35)",
-        glow: "0 0 40px rgba(255,158,199,0.25)",
+        soft: "0 14px 44px rgba(4,3,15,0.36)",
+        glow: "0 0 40px rgba(255,158,199,0.28), inset 0 1px 0 rgba(255,255,255,0.28)",
       },
     },
   },

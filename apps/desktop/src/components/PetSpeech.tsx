@@ -39,7 +39,7 @@ export function PetSpeech() {
   if (!line || dismissed) return null;
 
   return (
-    <div className="fade-up mx-auto flex max-w-xs items-start gap-2 rounded-2xl border border-white/10 bg-white/[0.06] px-3 py-2 backdrop-blur">
+    <div className="glass-bubble fade-up mx-auto flex max-w-xs items-start gap-2 rounded-2xl px-3 py-2">
       <p className="flex-1 text-center text-[12px] leading-relaxed text-luma-ink/90">
         <span className="mb-0.5 block text-[10px] font-semibold text-luma-accent">
           {petName}

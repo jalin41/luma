@@ -31,11 +31,11 @@ export function HabitsPanel() {
           disabled={p.doneToday}
           className={`flex items-center gap-3 rounded-2xl border p-3 text-left transition ${
             p.doneToday
-              ? "border-emerald-300/20 bg-emerald-400/10"
-              : "border-white/10 bg-white/[0.05] hover:bg-white/[0.1]"
+              ? "glass-card !border-emerald-300/30"
+              : "glass-chip hover:brightness-110"
           } ${pulse === p.def.id ? "pop" : ""}`}
         >
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/[0.06] text-lg">
+          <span className="glass-chip grid h-9 w-9 shrink-0 place-items-center rounded-xl text-lg">
             {p.def.emoji}
           </span>
           <div className="min-w-0 flex-1">

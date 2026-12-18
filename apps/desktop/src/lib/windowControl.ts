@@ -19,6 +19,9 @@ type TauriWindowApi = {
 
 interface TauriGlobal {
   __TAURI__?: {
+    core?: {
+      invoke?: (cmd: string, args?: Record<string, unknown>) => Promise<unknown>;
+    };
     window?: {
       getCurrentWindow?: () => TauriWindowApi;
       cursorPosition?: () => Promise<TauriPos>;
@@ -63,6 +66,15 @@ export function isTauriEnv(): boolean {
   return Boolean(tauri()?.window?.getCurrentWindow);
 }
 
+/** 完整面板模式启用系统 Acrylic 模糊；桌宠模式关闭（保持透明穿透） */
+export async function setWindowGlass(enabled: boolean): Promise<void> {
+  try {
+    await tauri()?.core?.invoke?.("set_window_glass", { enabled });
+  } catch (e) {
+    console.warn("切换窗口玻璃效果失败", e);
+  }
+}
+
 /** 切换窗口尺寸、置顶与居中，使其适配完整面板或桌宠模式 */
 export async function applyWindowMode(mode: AppWindowMode): Promise<void> {
   const t = tauri();
@@ -74,6 +86,7 @@ export async function applyWindowMode(mode: AppWindowMode): Promise<void> {
   const previousMode = lastAppliedMode;
   try {
     if (mode === "pet") {
+      await setWindowGlass(false);
       await win.setIgnoreCursorEvents(false).catch(() => undefined);
       await win.setAlwaysOnTop(true);
       if (LogicalSize) {
@@ -89,6 +102,7 @@ export async function applyWindowMode(mode: AppWindowMode): Promise<void> {
       scaleCache = { value: 1, at: 0 };
       lastAppliedMode = "pet";
     } else {
+      await setWindowGlass(true);
       // 离开桌宠模式前记住它当前的位置（用户可能拖到了屏幕某处）
       if (previousMode === "pet") {
         const [factor, pos] = await Promise.all([

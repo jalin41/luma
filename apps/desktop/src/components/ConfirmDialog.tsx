@@ -36,12 +36,12 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-5 backdrop-blur-sm fade-up"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 p-5 backdrop-blur-md fade-up"
       onClick={onCancel}
       role="presentation"
     >
       <div
-        className="w-full max-w-[330px] rounded-2xl border border-white/10 bg-luma-bg p-4 text-luma-ink"
+        className="glass-strong pop w-full max-w-[330px] rounded-[24px] p-4 text-luma-ink"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -55,7 +55,7 @@ export function ConfirmDialog({
           <button
             type="button"
             onClick={onCancel}
-            className="flex-1 rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2 text-xs text-luma-ink transition hover:bg-white/[0.12]"
+            className="glass-btn flex-1 rounded-xl px-3 py-2 text-xs text-luma-ink"
           >
             {cancelLabel}
           </button>
@@ -63,9 +63,7 @@ export function ConfirmDialog({
             type="button"
             onClick={onConfirm}
             className={`flex-1 rounded-xl px-3 py-2 text-xs font-bold transition ${
-              danger
-                ? "bg-red-500/80 text-white hover:bg-red-500"
-                : "bg-gradient-to-r from-luma-accent to-luma-accent2 text-luma-bg0 hover:brightness-110"
+              danger ? "glass-danger" : "glass-btn-primary"
             }`}
           >
             {confirmLabel}

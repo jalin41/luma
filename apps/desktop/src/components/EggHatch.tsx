@@ -28,7 +28,7 @@ export function EggHatch({ character, petName, onHatched }: EggHatchProps) {
   const cracks = ["🥚", "🥚", "🐣", "🐣"][Math.min(taps, 3)];
 
   return (
-    <div className="absolute inset-0 z-40 flex flex-col items-center justify-center gap-5 bg-gradient-to-b from-luma-bg to-luma-bg0 px-6 text-center">
+    <div className="luma-app-shell absolute inset-0 z-40 flex flex-col items-center justify-center gap-5 px-6 text-center">
       <div className="aura opacity-60" />
 
       {!born ? (
@@ -79,7 +79,7 @@ export function EggHatch({ character, petName, onHatched }: EggHatchProps) {
           <button
             type="button"
             onClick={onHatched}
-            className="rounded-2xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-6 py-2.5 text-sm font-bold text-luma-bg0 shadow-glow transition hover:brightness-110"
+            className="glass-btn-primary rounded-2xl px-6 py-2.5 text-sm font-bold transition"
           >
             认识 {petName} 💗
           </button>

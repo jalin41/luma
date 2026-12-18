@@ -64,7 +64,7 @@ export function SupportPanel() {
   return (
     <div className="flex h-full flex-col gap-3 overflow-y-auto pr-1">
       {/* aviso */}
-      <p className="rounded-2xl border border-white/10 bg-white/[0.04] p-2.5 text-[11px] leading-relaxed text-luma-muted">
+      <p className="glass-card rounded-2xl p-2.5 text-[11px] leading-relaxed text-luma-muted">
         LUMA 是陪伴与关怀，不能替代专业帮助。这里是通往真实支持的<b>可选</b>桥梁，
         未经你允许不会发送任何内容。
       </p>
@@ -74,7 +74,7 @@ export function SupportPanel() {
         <button
           type="button"
           onClick={() => handleAlert("talk")}
-          className="rounded-2xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-3 py-2.5 text-sm font-bold text-luma-bg0 transition hover:brightness-110"
+          className="rounded-2xl glass-btn-primary px-3 py-2.5 text-sm font-bold transition"
         >
           💬 我想找人说说话
         </button>
@@ -82,14 +82,14 @@ export function SupportPanel() {
           <button
             type="button"
             onClick={() => handleAlert("help")}
-            className="flex-1 rounded-2xl border border-white/10 bg-white/[0.06] px-3 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
+            className="flex-1 glass-btn rounded-2xl px-3 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
           >
             🆘 我需要帮助
           </button>
           <button
             type="button"
             onClick={() => handleAlert("show_plan")}
-            className="flex-1 rounded-2xl border border-white/10 bg-white/[0.06] px-3 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
+            className="flex-1 glass-btn rounded-2xl px-3 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
           >
             📋 我的支持计划
           </button>
@@ -97,7 +97,7 @@ export function SupportPanel() {
       </div>
 
       {feedback && (
-        <p className="rounded-2xl border border-luma-accent/20 bg-luma-accent/10 p-2.5 text-[12px] text-luma-ink fade-up">
+        <p className="rounded-2xl glass-card p-2.5 text-[12px] text-luma-ink fade-up">
           {feedback}
         </p>
       )}
@@ -111,7 +111,7 @@ export function SupportPanel() {
           {provider.resources.map((r) => (
             <div
               key={r.id}
-              className="rounded-2xl border border-white/10 bg-white/[0.05] p-2.5"
+              className="glass-card rounded-2xl p-2.5"
             >
               <div className="flex items-center justify-between gap-2">
                 <p className="text-sm font-medium text-luma-ink">{r.name}</p>
@@ -157,7 +157,7 @@ export function SupportPanel() {
             contacts.map((c) => (
               <div
                 key={c.id}
-                className="group flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] p-2"
+                className="group flex items-center gap-2 glass-card rounded-xl p-2"
               >
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm text-luma-ink">{c.name}</p>
@@ -189,7 +189,7 @@ export function SupportPanel() {
           {(Object.keys(MODE_LABEL) as EmergencyMode[]).map((mode) => (
             <label
               key={mode}
-              className="flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-2 text-[12px] text-luma-ink"
+              className="flex cursor-pointer items-center gap-2 glass-card rounded-xl p-2 text-[12px] text-luma-ink"
             >
               <input
                 type="radio"
@@ -247,24 +247,24 @@ function ContactForm({
   const [relation, setRelation] = useState<ContactRelation>("friend");
 
   return (
-    <div className="mb-2 flex flex-col gap-2 rounded-2xl border border-white/10 bg-white/[0.04] p-2.5">
+    <div className="mb-2 flex flex-col gap-2 glass-card rounded-2xl p-2.5">
       <input
         value={name}
         onChange={(e) => setName(e.target.value)}
         placeholder="名字"
-        className="rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-sm text-luma-ink outline-none placeholder:text-luma-muted/60"
+        className="glass-input rounded-lg px-2.5 py-1.5 text-sm text-luma-ink outline-none"
       />
       <input
         value={phone}
         onChange={(e) => setPhone(e.target.value)}
         placeholder="电话（可选）"
-        className="rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-sm text-luma-ink outline-none placeholder:text-luma-muted/60"
+        className="glass-input rounded-lg px-2.5 py-1.5 text-sm text-luma-ink outline-none"
       />
       <div className="flex gap-2">
         <select
           value={relation}
           onChange={(e) => setRelation(e.target.value as ContactRelation)}
-          className="flex-1 rounded-lg bg-white/[0.06] px-2 py-1.5 text-sm text-luma-ink outline-none"
+          className="glass-input flex-1 rounded-lg px-2 py-1.5 text-sm text-luma-ink outline-none"
         >
           {(Object.keys(RELATION_LABEL) as ContactRelation[]).map((r) => (
             <option key={r} value={r} className="bg-luma-bg">
@@ -278,7 +278,7 @@ function ContactForm({
             if (!name.trim()) return;
             onAdd({ name: name.trim(), phone: phone.trim() || undefined, relation, priority: 2 });
           }}
-          className="rounded-lg bg-gradient-to-r from-luma-accent to-luma-accent2 px-3 py-1.5 text-sm font-bold text-luma-bg0"
+          className="rounded-lg glass-btn-primary px-3 py-1.5 text-sm font-bold"
         >
           保存
         </button>

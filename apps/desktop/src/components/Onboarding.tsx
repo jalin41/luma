@@ -48,7 +48,7 @@ export function Onboarding() {
   };
 
   return (
-    <div className="flex h-full w-full flex-col bg-gradient-to-b from-luma-bg to-luma-bg0 text-luma-ink">
+    <div className="luma-app-shell flex h-full w-full flex-col overflow-hidden text-luma-ink">
       <TitleBar title="LUMA" />
 
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto px-4 pb-4">
@@ -64,7 +64,7 @@ export function Onboarding() {
         {/* palco do escolhido */}
         <div
           key={selected.id}
-          className="pop relative flex flex-col items-center gap-1 rounded-[22px] border border-white/10 bg-gradient-to-b from-white/[0.07] to-transparent py-4 shadow-soft"
+          className="glass-card pop relative flex flex-col items-center gap-1 overflow-hidden rounded-[24px] py-4"
         >
           <div className="aura opacity-70" />
           <PetView character={selected} signals={idleSignals} size={120} />
@@ -88,8 +88,8 @@ export function Onboarding() {
               onClick={() => pickCategory(c)}
               className={`flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] transition ${
                 category === c
-                  ? "bg-gradient-to-r from-luma-accent to-luma-accent2 text-luma-bg0"
-                  : "border border-white/10 bg-white/[0.05] text-luma-muted hover:bg-white/[0.1]"
+                  ? "liquid-tab-active"
+                  : "glass-chip text-luma-muted hover:text-luma-ink"
               }`}
             >
               <span aria-hidden>{CATEGORY_LABEL[c].emoji}</span>
@@ -109,8 +109,8 @@ export function Onboarding() {
               title={c.name}
               className={`flex flex-col items-center rounded-2xl p-1 transition ${
                 c.id === selectedId
-                  ? "scale-105 bg-white/10 ring-2 ring-luma-accent"
-                  : "bg-white/[0.04] hover:bg-white/[0.08]"
+                  ? "liquid-selected scale-105"
+                  : "glass-chip hover:brightness-110"
               }`}
             >
               <PetView character={c} signals={idleSignals} size={40} />
@@ -128,12 +128,12 @@ export function Onboarding() {
             onChange={(e) => setName(e.target.value)}
             placeholder={`给 ${selected.name} 起个名字吧？`}
             maxLength={20}
-            className="rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-sm text-luma-ink outline-none transition focus:border-luma-accent/60 placeholder:text-luma-muted/60"
+            className="glass-input rounded-2xl px-4 py-2.5 text-sm text-luma-ink outline-none"
           />
           <button
             type="button"
             onClick={handleAdopt}
-            className="rounded-2xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-4 py-2.5 text-sm font-bold text-luma-bg0 shadow-glow transition hover:brightness-110 active:scale-[0.99]"
+            className="glass-btn-primary rounded-2xl px-4 py-2.5 text-sm font-bold transition active:scale-[0.99]"
           >
             领养 {name.trim() || selected.name} 💗
           </button>

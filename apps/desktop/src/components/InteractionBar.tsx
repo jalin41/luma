@@ -26,12 +26,12 @@ export function InteractionBar({
           key={a.kind}
           type="button"
           onClick={() => onAction(a.kind)}
-          className="group flex flex-col items-center gap-0.5 rounded-2xl border border-white/10 bg-white/[0.06] px-3 py-2 text-luma-ink backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/[0.12] active:translate-y-0"
+          className="glass-btn group flex flex-col items-center gap-0.5 rounded-2xl px-3 py-2 text-luma-ink transition hover:-translate-y-0.5 active:translate-y-0"
         >
           <span aria-hidden className="text-lg transition group-hover:scale-110">
             {a.emoji}
           </span>
-          <span className="text-[11px] text-luma-muted">{a.label}</span>
+          <span className="text-[11px] text-luma-ink/75">{a.label}</span>
         </button>
       ))}
     </div>

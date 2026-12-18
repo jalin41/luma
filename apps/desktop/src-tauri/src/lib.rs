@@ -3,6 +3,7 @@
 use tauri::{
     menu::{Menu, MenuItem},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
+    window::{Effect, EffectsBuilder},
     Emitter, Manager,
 };
 use tauri_plugin_sql::{Builder as SqlBuilder, Migration, MigrationKind};
@@ -58,6 +59,23 @@ fn build_tray(app: &tauri::App) -> tauri::Result<()> {
     }
     builder.build(app)?;
     Ok(())
+}
+
+/// 液态玻璃窗口效果：完整面板模式启用系统 Acrylic 模糊 + 圆角阴影；
+/// 桌宠模式清除效果，保持窗口完全透明（不遮挡也不影响背后窗口）。
+#[tauri::command]
+fn set_window_glass(window: tauri::WebviewWindow, enabled: bool) -> Result<(), String> {
+    if enabled {
+        let _ = window.set_shadow(true);
+        window
+            .set_effects(EffectsBuilder::new().effect(Effect::Acrylic).build())
+            .map_err(|e| format!("无法启用窗口玻璃效果：{e}"))
+    } else {
+        let none: Option<tauri::utils::config::WindowEffectsConfig> = None;
+        let _ = window.set_effects(none);
+        let _ = window.set_shadow(false);
+        Ok(())
+    }
 }
 
 /// 开机自启（Windows：HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run 下的 LUMA 值）
@@ -158,7 +176,11 @@ pub fn run() {
             build_tray(app)?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![get_autostart, set_autostart])
+        .invoke_handler(tauri::generate_handler![
+            get_autostart,
+            set_autostart,
+            set_window_glass
+        ])
         .run(tauri::generate_context!())
         .expect("erro ao iniciar o LUMA");
 }

@@ -34,7 +34,7 @@ export function TitleBar({
   return (
     <div
       data-tauri-drag-region
-      className="flex items-center justify-between px-3 py-2"
+      className="luma-titlebar flex shrink-0 items-center justify-between px-3 py-2"
     >
       <div className="flex items-center gap-2" data-tauri-drag-region>
         <span className="text-base">🌙</span>

@@ -48,7 +48,10 @@ function persist(p: Persisted) {
   kvSet(LS_KEY, JSON.stringify(p));
 }
 
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
 
 interface ProgressStore extends Persisted {
   /** evento recém-desbloqueado para celebrar na UI (badge id) */

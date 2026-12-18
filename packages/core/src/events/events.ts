@@ -17,16 +17,16 @@ interface FixedEvent {
 
 // Eventos de data fixa (BR). Hemisfério sul para estações.
 const FIXED: FixedEvent[] = [
-  { id: "new_year", name: "Ano Novo", emoji: "🎆", greeting: "Feliz Ano Novo! Que ano lindo pela frente, juntos.", weatherHint: "stars", month: 1, day: 1, window: 1 },
-  { id: "valentine_br", name: "Dia dos Namorados", emoji: "💗", greeting: "Dia de celebrar quem a gente ama — inclusive você mesmo.", month: 6, day: 12, window: 0 },
-  { id: "halloween", name: "Halloween", emoji: "🎃", greeting: "Buu! Brincadeira… tô fantasiado só de fofura hoje.", weatherHint: "stars", month: 10, day: 31, window: 1 },
-  { id: "christmas", name: "Natal", emoji: "🎄", greeting: "Feliz Natal! Meu presente favorito é a sua companhia.", weatherHint: "stars", month: 12, day: 25, window: 2 },
+  { id: "new_year", name: "元旦", emoji: "🎆", greeting: "新年快乐！愿新的一年我们一起闪闪发光。", weatherHint: "stars", month: 1, day: 1, window: 1 },
+  { id: "valentine_br", name: "情人节", emoji: "💗", greeting: "今天要好好爱值得爱的人——也包括你自己。", month: 6, day: 12, window: 0 },
+  { id: "halloween", name: "万圣节", emoji: "🎃", greeting: "嘘！开玩笑的……今天我只是可爱地变了个装。", weatherHint: "stars", month: 10, day: 31, window: 1 },
+  { id: "christmas", name: "圣诞节", emoji: "🎄", greeting: "圣诞快乐！我最喜欢的礼物就是你的陪伴。", weatherHint: "stars", month: 12, day: 25, window: 2 },
 ];
 
 // Estações (hemisfério sul, aproximado) — janelas amplas, baixa prioridade.
 const SEASONS: FixedEvent[] = [
-  { id: "winter", name: "Inverno", emoji: "❄️", greeting: "Friozinho chegando… que tal um chá e um aconchego?", weatherHint: "soft_rain", month: 6, day: 21, window: 10 },
-  { id: "spring", name: "Primavera", emoji: "🌸", greeting: "A primavera chegou! Sinto cheiro de flores novas.", weatherHint: "sunny", month: 9, day: 23, window: 10 },
+  { id: "winter", name: "冬天", emoji: "❄️", greeting: "天冷了……要不要来杯热茶，暖暖地靠在一起？", weatherHint: "soft_rain", month: 6, day: 21, window: 10 },
+  { id: "spring", name: "春天", emoji: "🌸", greeting: "春天来啦！我闻到了新花的香味。", weatherHint: "sunny", month: 9, day: 23, window: 10 },
 ];
 
 function within(now: Date, e: FixedEvent): boolean {
@@ -70,18 +70,18 @@ export function activeEvent(
   if (birthdays.userBirthday === today) {
     return {
       id: "user_birthday",
-      name: "Seu aniversário",
+      name: "你的生日",
       emoji: "🎂",
-      greeting: "Feliz aniversário! Que sorte a minha de te ter por perto. 🎉",
+      greeting: "生日快乐！能有你在身边，是我的幸运。🎉",
       weatherHint: "sunny",
     };
   }
   if (birthdays.petBirthday === today) {
     return {
       id: "pet_birthday",
-      name: "Aniversário do pet",
+      name: "宠物的生日",
       emoji: "🥳",
-      greeting: "Hoje faz tempo que a gente se encontrou — obrigado por cuidar de mim!",
+      greeting: "今天是我们相遇的纪念日——谢谢你一直照顾我！",
       weatherHint: "stars",
     };
   }

@@ -9,9 +9,9 @@ export function NarrativePanel() {
   const current = currentChapter(relationship);
 
   return (
-    <div className="flex h-full flex-col gap-2 overflow-auto pr-1">
+    <div className="flex h-full flex-col gap-2 overflow-y-auto pr-1">
       <p className="px-1 text-[11px] text-luma-muted">
-        Nossa história ({chapters.length}/{TOTAL_CHAPTERS}) — cresce conforme nosso vínculo. 📖
+        我们的故事（{chapters.length}/{TOTAL_CHAPTERS}）—— 随着我们的羁绊慢慢展开。📖
       </p>
       {chapters
         .slice()
@@ -31,7 +31,7 @@ export function NarrativePanel() {
                 <span className="text-sm font-semibold text-luma-ink">{c.title}</span>
                 {isCurrent && (
                   <span className="rounded-full bg-luma-accent/20 px-2 py-0.5 text-[10px] text-luma-accent">
-                    agora
+                    当前
                   </span>
                 )}
               </div>

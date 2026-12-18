@@ -41,8 +41,8 @@ export function TitleBar({ title }: { title: string }) {
             type="button"
             onClick={act((w) => w.minimize())}
             className="grid h-7 w-7 place-items-center rounded-lg text-luma-muted transition hover:bg-white/10"
-            aria-label="Minimizar"
-            title="Minimizar"
+            aria-label="最小化"
+            title="最小化"
           >
             –
           </button>
@@ -50,8 +50,8 @@ export function TitleBar({ title }: { title: string }) {
             type="button"
             onClick={act((w) => w.toggleMaximize())}
             className="grid h-7 w-7 place-items-center rounded-lg text-luma-muted transition hover:bg-white/10"
-            aria-label="Maximizar"
-            title="Maximizar / restaurar"
+            aria-label="最大化"
+            title="最大化 / 还原"
           >
             ▢
           </button>
@@ -59,8 +59,8 @@ export function TitleBar({ title }: { title: string }) {
             type="button"
             onClick={act((w) => w.close())}
             className="grid h-7 w-7 place-items-center rounded-lg text-luma-muted transition hover:bg-red-400/40 hover:text-white"
-            aria-label="Fechar"
-            title="Fechar"
+            aria-label="关闭"
+            title="关闭"
           >
             ×
           </button>

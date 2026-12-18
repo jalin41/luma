@@ -26,6 +26,7 @@ import { NarrativePanel } from "./components/NarrativePanel";
 import { PetSpeech } from "./components/PetSpeech";
 import { Celebration } from "./components/Celebration";
 import { relationshipLabel } from "./lib/relationshipLabel";
+import { SPECIES_LABEL } from "./lib/categories";
 
 type Tab =
   | "pet"
@@ -42,32 +43,32 @@ type Tab =
   | "settings";
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: "pet", label: "🏡 Casa" },
-  { id: "chat", label: "💬 Conversar" },
-  { id: "world", label: "🌌 Mundo" },
-  { id: "story", label: "📖 História" },
-  { id: "diary", label: "📓 Diário" },
-  { id: "habits", label: "🌿 Hábitos" },
-  { id: "calm", label: "🫧 Respirar" },
-  { id: "fish", label: "🎣 Pescar" },
-  { id: "shop", label: "🎀 Loja" },
-  { id: "support", label: "💛 Apoio" },
-  { id: "badges", label: "🏆 Conquistas" },
-  { id: "settings", label: "⚙️ Ajustes" },
+  { id: "pet", label: "🏡 家" },
+  { id: "chat", label: "💬 聊天" },
+  { id: "world", label: "🌌 世界" },
+  { id: "story", label: "📖 故事" },
+  { id: "diary", label: "📓 日记" },
+  { id: "habits", label: "🌿 习惯" },
+  { id: "calm", label: "🫧 呼吸" },
+  { id: "fish", label: "🎣 钓鱼" },
+  { id: "shop", label: "🎀 商店" },
+  { id: "support", label: "💛 支持" },
+  { id: "badges", label: "🏆 成就" },
+  { id: "settings", label: "⚙️ 设置" },
 ];
 
 function petLine(animation: string, name: string): string {
   switch (animation) {
     case "happy":
-      return `${name} está radiante de te ver!`;
+      return `${name} 见到你好开心！`;
     case "sleep":
-      return `${name} está cochilando... shh 💤`;
+      return `${name} 在打盹……嘘 💤`;
     case "curious":
-      return `${name} está curioso com algo 👀`;
+      return `${name} 对什么很好奇 👀`;
     case "comfort":
-      return `${name} quer um aconchego 🫂`;
+      return `${name} 想要一个抱抱 🫂`;
     default:
-      return `${name} está tranquilo, no seu ritmo.`;
+      return `${name} 很平静，按自己的节奏待着。`;
   }
 }
 
@@ -106,7 +107,7 @@ function Home() {
   };
 
   return (
-    <div className="relative flex h-full w-full flex-col bg-gradient-to-b from-luma-bg to-luma-bg0">
+    <div className="relative flex h-full w-full flex-col overflow-hidden bg-gradient-to-b from-luma-bg to-luma-bg0">
       <TitleBar title="LUMA" />
       <Celebration />
 
@@ -115,7 +116,7 @@ function Home() {
         <div>
           <h1 className="text-lg font-extrabold leading-none">{petName}</h1>
           <p className="mt-1 flex items-center gap-1.5 text-[11px] text-luma-muted">
-            {character.species.replace(/-/g, " ")}
+            {SPECIES_LABEL[character.species] ?? character.species.replace(/-/g, " ")}
             <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10px]">
               {stageLabel(growth.stage)}
             </span>
@@ -139,11 +140,11 @@ function Home() {
         </div>
       </div>
 
-      {/* abas */}
+      {/* abas — grade 6x2 para todas ficarem visíveis sem rolagem horizontal */}
       <div
         role="tablist"
-        aria-label="Seções do LUMA"
-        className="flex gap-1.5 overflow-x-auto px-4 pb-3"
+        aria-label="LUMA 页面导航"
+        className="grid shrink-0 grid-cols-6 gap-1 px-4 pb-2"
       >
         {TABS.map((t) => (
           <TabButton key={t.id} active={tab === t.id} onClick={() => setTab(t.id)}>
@@ -152,7 +153,7 @@ function Home() {
         ))}
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-3 px-4 pb-4">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden px-4 pb-4">
         {tab === "pet" && (
           <>
             <div className="min-h-0 flex-1">
@@ -262,19 +263,23 @@ function TabButton({
   onClick: () => void;
   children: React.ReactNode;
 }) {
+  const label = typeof children === "string" ? children : "";
+  const [icon, ...rest] = label.split(" ");
+  const text = rest.join(" ");
   return (
     <button
       type="button"
       role="tab"
       aria-selected={active}
       onClick={onClick}
-      className={`shrink-0 rounded-2xl px-3 py-2 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-luma-accent ${
+      className={`flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[11px] font-semibold leading-tight transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-luma-accent ${
         active
           ? "bg-gradient-to-r from-luma-accent to-luma-accent2 text-luma-bg0 shadow-glow"
           : "border border-white/10 bg-white/[0.05] text-luma-muted hover:bg-white/[0.1]"
       }`}
     >
-      {children}
+      <span aria-hidden className="text-sm leading-none">{icon}</span>
+      <span className="whitespace-nowrap">{text}</span>
     </button>
   );
 }

@@ -11,8 +11,8 @@ import type { SyncMode } from "@luma/shared";
 import { downloadBackup, importBackup, eraseAllData } from "../lib/dataPrivacy";
 
 const COUNTRIES = [
-  { code: "BR", label: "🇧🇷 Brasil" },
-  { code: "INT", label: "🌍 Internacional" },
+  { code: "CN", label: "🇨🇳 中国" },
+  { code: "INT", label: "🌍 国际" },
 ];
 
 export function SettingsPanel() {
@@ -27,7 +27,7 @@ export function SettingsPanel() {
     const reader = new FileReader();
     reader.onload = () => {
       const ok = importBackup(String(reader.result));
-      setMsg(ok ? "Dados restaurados! Reabrindo…" : "Arquivo inválido.");
+      setMsg(ok ? "数据已恢复！正在重新打开……" : "文件无效。");
       if (ok) setTimeout(() => location.reload(), 900);
     };
     reader.readAsText(file);
@@ -35,7 +35,7 @@ export function SettingsPanel() {
 
   const onErase = () => {
     const ok = window.confirm(
-      "Recomeçar do zero?\n\nIsto apaga TODOS os dados (pet, diário, hábitos, conquistas, contatos) e volta ao início — como um LUMA novo. Irreversível.",
+      "要从零开始吗？\n\n这会清除所有数据（宠物、日记、习惯、成就、联系人）并回到最初——就像一只全新的 LUMA。无法撤销。",
     );
     if (ok) {
       eraseAllData();
@@ -44,11 +44,11 @@ export function SettingsPanel() {
   };
 
   return (
-    <div className="flex flex-col gap-4 overflow-auto pr-1">
+    <div className="flex h-full flex-col gap-4 overflow-y-auto pr-1">
       {/* país */}
       <section>
         <h3 className="mb-1.5 px-1 text-xs font-semibold text-luma-ink">
-          País (recursos de apoio)
+          国家/地区（求助资源）
         </h3>
         <div className="flex gap-2">
           {COUNTRIES.map((c) => (
@@ -71,21 +71,19 @@ export function SettingsPanel() {
       {/* demonstração de crescimento */}
       <section>
         <h3 className="mb-1.5 px-1 text-xs font-semibold text-luma-ink">
-          Crescimento (demonstração)
+          成长（演示）
         </h3>
         <div className="rounded-xl border border-white/10 bg-white/[0.05] p-3">
           <p className="mb-2 text-[12px] text-luma-muted">
-            Estágio atual:{" "}
-            <b className="text-luma-ink">{stageLabel(growth.stage)}</b>. Use o
-            botão para ver o pet evoluir na hora (no uso normal, ele cresce com o
-            tempo e o cuidado).
+            当前阶段：{" "}
+            <b className="text-luma-ink">{stageLabel(growth.stage)}</b>。点下面的按钮可以让宠物立即进化（正常使用时会随着时间与照顾慢慢成长）。
           </p>
           <button
             type="button"
             onClick={() => demoGrow()}
             className="w-full rounded-xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-3 py-2 text-sm font-bold text-luma-bg0 transition hover:brightness-110"
           >
-            ✨ Crescer agora
+            ✨ 立即成长
           </button>
         </div>
       </section>
@@ -102,29 +100,28 @@ export function SettingsPanel() {
       {/* privacidade */}
       <section>
         <h3 className="mb-1.5 px-1 text-xs font-semibold text-luma-ink">
-          Seus dados
+          你的数据
         </h3>
         <p className="mb-2 px-1 text-[11px] leading-relaxed text-luma-muted">
-          Tudo fica no seu computador. Você pode levar seus dados embora ou
-          apagá-los quando quiser.
+          所有数据都保存在你的电脑上。你可以随时导出或删除它们。
         </p>
         <div className="flex flex-col gap-2">
           <button
             type="button"
             onClick={() => {
               downloadBackup();
-              setMsg("Backup exportado 💾");
+              setMsg("备份已导出 💾");
             }}
             className="rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
           >
-            💾 Exportar meus dados
+            💾 导出我的数据
           </button>
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
             className="rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
           >
-            📂 Importar backup
+            📂 导入备份
           </button>
           <input
             ref={fileRef}
@@ -141,7 +138,7 @@ export function SettingsPanel() {
             onClick={onErase}
             className="rounded-xl border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-200 transition hover:bg-red-500/20"
           >
-            🔄 Recomeçar do zero (apagar tudo)
+            🔄 从零开始（清除所有数据）
           </button>
         </div>
         {msg && (
@@ -152,7 +149,7 @@ export function SettingsPanel() {
       </section>
 
       <p className="px-1 pb-2 text-center text-[10px] text-luma-muted/70">
-        LUMA é companhia e bem-estar — não substitui ajuda profissional. 💛
+        LUMA 是陪伴与关怀 —— 不能替代专业帮助。💛
       </p>
     </div>
   );
@@ -160,20 +157,23 @@ export function SettingsPanel() {
 
 const STATUS_LABEL: Record<string, { text: string; cls: string }> = {
   unknown: { text: "—", cls: "text-luma-muted" },
-  checking: { text: "verificando…", cls: "text-amber-200" },
-  online: { text: "● conectado", cls: "text-emerald-300" },
-  offline: { text: "● offline (usando modo simples)", cls: "text-orange-200" },
+  checking: { text: "检测中……", cls: "text-amber-200" },
+  online: { text: "● 已连接", cls: "text-emerald-300" },
+  offline: { text: "● 离线（使用简易模式）", cls: "text-orange-200" },
 };
 
 function AiSection() {
   const {
     mode, baseUrl, model, status, installed, ramGb,
+    gatewayUrl, gatewayKey, gatewayModel, gatewayNote, gatewayTest, gatewayModels,
     setMode, setBaseUrl, setModel, checkOllama,
+    setGatewayUrl, setGatewayKey, setGatewayModel, checkGateway, testGatewayChat,
   } = useAiStore();
 
-  // ao abrir em modo Ollama, verifica a conexão uma vez
+  // ao abrir, verifica a conexão do provider ativo uma vez
   useEffect(() => {
     if (mode === "ollama") void checkOllama();
+    if (mode === "gateway") void checkGateway();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -184,49 +184,59 @@ function AiSection() {
   return (
     <section>
       <h3 className="mb-1.5 px-1 text-xs font-semibold text-luma-ink">
-        Inteligência do pet
+        宠物的智能
       </h3>
 
-      <div className="flex gap-2">
+      <div className="flex gap-1.5">
         <button
           type="button"
           onClick={() => setMode("mock")}
-          className={`flex-1 rounded-xl border px-3 py-2 text-sm transition ${
+          className={`flex-1 rounded-xl border px-2 py-2 text-xs transition ${
             mode === "mock"
               ? "border-luma-accent bg-luma-accent/15 text-luma-ink"
               : "border-white/10 bg-white/[0.05] text-luma-muted hover:bg-white/[0.1]"
           }`}
         >
-          🌙 Simples (offline)
+          🌙 简易（离线）
         </button>
         <button
           type="button"
           onClick={() => setMode("ollama")}
-          className={`flex-1 rounded-xl border px-3 py-2 text-sm transition ${
+          className={`flex-1 rounded-xl border px-2 py-2 text-xs transition ${
             mode === "ollama"
               ? "border-luma-accent bg-luma-accent/15 text-luma-ink"
               : "border-white/10 bg-white/[0.05] text-luma-muted hover:bg-white/[0.1]"
           }`}
         >
-          🧠 IA local (Ollama)
+          🧠 本地 Ollama
+        </button>
+        <button
+          type="button"
+          onClick={() => setMode("gateway")}
+          className={`flex-1 rounded-xl border px-2 py-2 text-xs transition ${
+            mode === "gateway"
+              ? "border-luma-accent bg-luma-accent/15 text-luma-ink"
+              : "border-white/10 bg-white/[0.05] text-luma-muted hover:bg-white/[0.1]"
+          }`}
+        >
+          🌐 单位网关
         </button>
       </div>
 
       {mode === "ollama" && (
         <div className="mt-2 flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-3">
           <p className="text-[11px] leading-relaxed text-luma-muted">
-            100% no seu computador. Requer o{" "}
-            <b className="text-luma-ink">Ollama</b> rodando e um modelo baixado
-            (ex.: <code>ollama run phi3:mini</code>).
+            100% 在你的电脑上运行。需要{" "}
+            <b className="text-luma-ink">Ollama</b> 正在运行并已下载模型（例如：<code>ollama run phi3:mini</code>）。
           </p>
-          <label className="text-[10px] text-luma-muted">Endereço</label>
+          <label className="text-[10px] text-luma-muted">地址</label>
           <input
             value={baseUrl}
             onChange={(e) => setBaseUrl(e.target.value)}
             placeholder="http://localhost:11434"
             className="rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-sm text-luma-ink outline-none"
           />
-          <label className="text-[10px] text-luma-muted">Modelo</label>
+          <label className="text-[10px] text-luma-muted">模型</label>
           <input
             value={model}
             onChange={(e) => setModel(e.target.value)}
@@ -240,14 +250,14 @@ function AiSection() {
               onClick={() => void checkOllama()}
               className="rounded-lg border border-white/10 bg-white/[0.06] px-3 py-1 text-[11px] text-luma-ink transition hover:bg-white/[0.1]"
             >
-              Testar conexão
+              测试连接
             </button>
           </div>
 
           {/* Model Manager */}
           <div className="mt-1 border-t border-white/10 pt-2">
             <p className="mb-1 text-[11px] text-luma-muted">
-              Modelos (sua RAM: ~{ramGb} GB). 💡 {best.reason}
+              模型（你的内存约 {ramGb} GB）。💡 {best.reason}
             </p>
             <div className="flex flex-col gap-1">
               {models.map((m) => {
@@ -265,33 +275,33 @@ function AiSection() {
                       <p className="truncate text-[12px] text-luma-ink">
                         {m.name}
                         {m.id === best.recommend && (
-                          <span className="ml-1 text-[9px] text-emerald-300">recomendado</span>
+                          <span className="ml-1 text-[9px] text-emerald-300">推荐</span>
                         )}
                       </p>
                       <p className="text-[9px] text-luma-muted">
-                        {m.sizeGb} GB · precisa ~{m.ramGb} GB RAM · {m.note}
+                        {m.sizeGb} GB · 需要约 {m.ramGb} GB 内存 · {m.note}
                       </p>
                     </div>
                     {!m.fitsRam ? (
-                      <span className="shrink-0 text-[9px] text-orange-200">pesado p/ sua RAM</span>
+                      <span className="shrink-0 text-[9px] text-orange-200">内存不够</span>
                     ) : m.installed ? (
                       active ? (
-                        <span className="shrink-0 text-[10px] text-luma-accent">em uso</span>
+                        <span className="shrink-0 text-[10px] text-luma-accent">使用中</span>
                       ) : (
                         <button
                           type="button"
                           onClick={() => setModel(m.id)}
                           className="shrink-0 rounded-md bg-white/10 px-2 py-0.5 text-[10px] text-luma-ink hover:bg-white/20"
                         >
-                          usar
+                          使用
                         </button>
                       )
                     ) : (
                       <span
                         className="shrink-0 cursor-help text-[9px] text-luma-muted"
-                        title={`No terminal: ollama pull ${m.id}`}
+                        title={`在终端执行：ollama pull ${m.id}`}
                       >
-                        ⬇ baixar
+                        ⬇ 下载
                       </span>
                     )}
                   </div>
@@ -299,15 +309,103 @@ function AiSection() {
               })}
             </div>
             <p className="mt-1 text-[9px] text-luma-muted/70">
-              Para baixar um modelo: <code>ollama pull &lt;nome&gt;</code> no terminal.
+              下载模型：在终端执行 <code>ollama pull &lt;模型名&gt;</code>。
             </p>
           </div>
         </div>
       )}
 
+      {mode === "gateway" && (
+        <div className="mt-2 flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-3">
+          <p className="text-[11px] leading-relaxed text-luma-muted">
+            通过 OpenAI 兼容网关（如 New API）调用模型。对话请求会发送到网关服务器，
+            <b className="text-luma-ink">请不要输入敏感信息</b>；长期记忆仍只保存在本机。
+          </p>
+          <label className="text-[10px] text-luma-muted">Base URL（可写到端口，会自动补 /v1）</label>
+          <input
+            value={gatewayUrl}
+            onChange={(e) => setGatewayUrl(e.target.value)}
+            placeholder="例如 http://192.168.1.10:3000 或 .../v1"
+            className="rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-sm text-luma-ink outline-none"
+          />
+          <label className="text-[10px] text-luma-muted">API Key</label>
+          <input
+            type="password"
+            value={gatewayKey}
+            onChange={(e) => setGatewayKey(e.target.value)}
+            placeholder="粘贴你的网关令牌"
+            autoComplete="off"
+            className="rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-sm text-luma-ink outline-none"
+          />
+          <label className="text-[10px] text-luma-muted">模型（准确 id，可从下方列表点选）</label>
+          <input
+            list="luma-gateway-models"
+            value={gatewayModel}
+            onChange={(e) => setGatewayModel(e.target.value)}
+            placeholder="deepseek-v4.1-flash"
+            className="rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-sm text-luma-ink outline-none"
+          />
+          <datalist id="luma-gateway-models">
+            {gatewayModels.map((m) => (
+              <option key={m} value={m} />
+            ))}
+          </datalist>
+          {gatewayModels.length > 0 && (
+            <div className="flex max-h-24 flex-wrap gap-1 overflow-auto">
+              {gatewayModels.map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setGatewayModel(m)}
+                  className={`rounded-md px-2 py-0.5 text-[10px] transition ${
+                    m === gatewayModel
+                      ? "bg-luma-accent/25 text-luma-ink"
+                      : "bg-white/[0.06] text-luma-muted hover:bg-white/[0.12]"
+                  }`}
+                >
+                  {m}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="flex items-center justify-between gap-2">
+            <span className={`text-[11px] ${st.cls}`}>{st.text}</span>
+            <div className="flex shrink-0 gap-1.5">
+              <button
+                type="button"
+                onClick={() => void checkGateway()}
+                className="rounded-lg border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[10px] text-luma-ink transition hover:bg-white/[0.1]"
+              >
+                测试连接并获取模型
+              </button>
+              <button
+                type="button"
+                onClick={() => void testGatewayChat()}
+                className="rounded-lg border border-luma-accent/40 bg-luma-accent/15 px-2.5 py-1 text-[10px] text-luma-ink transition hover:bg-luma-accent/25"
+              >
+                发一条测试对话
+              </button>
+            </div>
+          </div>
+          {gatewayNote && (
+            <p className="rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1.5 text-[10px] leading-relaxed text-luma-muted">
+              {gatewayNote}
+            </p>
+          )}
+          {gatewayTest && (
+            <p className={`rounded-lg border px-2 py-1.5 text-[10px] leading-relaxed ${gatewayTest.startsWith("✓") ? "border-emerald-300/30 bg-emerald-400/10 text-emerald-100" : gatewayTest.startsWith("✗") ? "border-red-400/30 bg-red-500/10 text-red-100" : "border-white/10 bg-white/[0.04] text-luma-muted"}`}>
+              {gatewayTest}
+            </p>
+          )}
+          <p className="text-[10px] leading-relaxed text-luma-muted/70">
+            令牌只保存在本机（明文存储于本地数据库），请不要在公用电脑上使用；本项目的仓库里也不会包含令牌和网关地址。
+          </p>
+        </div>
+      )}
+
       {mode === "mock" && (
         <p className="mt-1.5 px-1 text-[11px] text-luma-muted">
-          Respostas acolhedoras pré-definidas. Sem servidor, funciona sempre.
+          预设的温暖回复。不需要服务器，随时可用。
         </p>
       )}
     </section>
@@ -319,14 +417,14 @@ function ArtSection() {
   const setStyle = useArtStore((s) => s.setStyle);
 
   const opts: { id: "vector" | "ai"; label: string; desc: string }[] = [
-    { id: "vector", label: "✏️ Vetorial", desc: "Desenho fofo por código. Leve, sempre disponível (padrão)." },
-    { id: "ai", label: "🎨 Arte rica (IA)", desc: "Usa sprites/ilustração quando o personagem tiver. Cai no vetorial se não houver." },
+    { id: "vector", label: "✏️ 矢量", desc: "用代码画出的可爱形象，轻量、始终可用（默认）。" },
+    { id: "ai", label: "🎨 精致画风（AI）", desc: "角色有立绘/插画时使用；没有时自动回退到矢量画风。" },
   ];
 
   return (
     <section>
       <h3 className="mb-1.5 px-1 text-xs font-semibold text-luma-ink">
-        Estilo dos personagens
+        角色画风
       </h3>
       <div className="flex gap-2">
         {opts.map((o) => (
@@ -347,17 +445,16 @@ function ArtSection() {
         ))}
       </div>
       <p className="mt-1.5 px-1 text-[10px] text-luma-muted/70">
-        Troque a qualquer momento — os dois estilos ficam disponíveis. Arte rica
-        chega via packs (Plugin Engine); ver CONTRIBUTING.
+        随时可以切换，两种画风都保留。精致画风可通过扩展包（Plugin Engine）获得；详见 CONTRIBUTING。
       </p>
     </section>
   );
 }
 
 const SYNC_MODES: { id: SyncMode; label: string; desc: string }[] = [
-  { id: "local", label: "🔒 Local", desc: "100% offline. Nada sai do seu PC (padrão)." },
-  { id: "hybrid", label: "🔁 Híbrido", desc: "Local é a verdade; nuvem é backup." },
-  { id: "cloud", label: "☁️ Nuvem", desc: "Espelha tudo no servidor de sync." },
+  { id: "local", label: "🔒 本地", desc: "100% 离线，什么都不离开你的电脑（默认）。" },
+  { id: "hybrid", label: "🔁 混合", desc: "本地为准，云端作为备份。" },
+  { id: "cloud", label: "☁️ 云端", desc: "全部镜像到同步服务器。" },
 ];
 
 const SYNC_STATUS: Record<string, string> = {
@@ -375,7 +472,7 @@ function SyncSection() {
   return (
     <section>
       <h3 className="mb-1.5 px-1 text-xs font-semibold text-luma-ink">
-        Sincronização (opcional)
+        同步（可选）
       </h3>
 
       <div className="flex flex-col gap-1.5">
@@ -401,7 +498,7 @@ function SyncSection() {
 
       {mode !== "local" && (
         <div className="mt-2 flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-3">
-          <label className="text-[10px] text-luma-muted">Servidor de sync</label>
+          <label className="text-[10px] text-luma-muted">同步服务器</label>
           <input
             value={baseUrl}
             onChange={(e) => setBaseUrl(e.target.value)}
@@ -410,7 +507,7 @@ function SyncSection() {
           />
           <div className="flex items-center justify-between">
             <span className={`text-[11px] ${SYNC_STATUS[status] ?? "text-luma-muted"}`}>
-              {message || (lastSyncAt ? `Última: ${new Date(lastSyncAt).toLocaleString("pt-BR")}` : "—")}
+              {message || (lastSyncAt ? `上次同步：${new Date(lastSyncAt).toLocaleString("zh-CN")}` : "—")}
             </span>
             <button
               type="button"
@@ -418,12 +515,11 @@ function SyncSection() {
               disabled={status === "syncing"}
               className="rounded-lg bg-gradient-to-r from-luma-accent to-luma-accent2 px-3 py-1 text-[11px] font-bold text-luma-bg0 transition hover:brightness-110 disabled:opacity-50"
             >
-              Sincronizar agora
+              立即同步
             </button>
           </div>
           <p className="text-[10px] text-luma-muted/70">
-            Rode o servidor com <code>LUMA-api.bat</code>. Conversas e diário só
-            sincronizam se você escolher — nunca por padrão.
+            用 <code>LUMA-api.bat</code> 启动服务端。聊天和日记只有在你选择同步时才会同步 —— 默认从不同步。
           </p>
         </div>
       )}

@@ -15,16 +15,16 @@ export const DEFAULT_STREAK: StreakState = {
 
 // Catálogo de badges. `secret` só aparece após desbloquear.
 export const BADGES: BadgeDef[] = [
-  { id: "first_meeting", title: "Primeiro encontro", description: "Você adotou seu companheiro.", emoji: "🥚", group: "bond" },
-  { id: "first_week", title: "Uma semana juntos", description: "7 dias de convivência.", emoji: "🗓️", group: "bond" },
-  { id: "first_talk", title: "Primeira conversa", description: "Vocês conversaram pela primeira vez.", emoji: "💬", group: "bond" },
-  { id: "bonded", title: "Vínculo profundo", description: "Seu laço ficou forte.", emoji: "✨", group: "bond" },
-  { id: "habit_3", title: "Constância", description: "3 dias seguidos de cuidado.", emoji: "🌱", group: "habit" },
-  { id: "habit_7", title: "Semana firme", description: "7 dias seguidos de cuidado.", emoji: "🔥", group: "habit" },
-  { id: "habit_30", title: "Um mês de cuidado", description: "30 dias de hábitos.", emoji: "🏵️", group: "habit" },
-  { id: "first_evolution", title: "Primeira mudança", description: "Seu pet cresceu de estágio.", emoji: "🌟", group: "growth" },
-  { id: "grown_up", title: "Crescido", description: "Seu pet chegou à fase adulta.", emoji: "🦋", group: "growth" },
-  { id: "night_owl", title: "Coruja noturna", description: "Cuidou do pet tarde da noite.", emoji: "🌙", group: "discovery", secret: true },
+  { id: "first_meeting", title: "初次相遇", description: "你领养了你的伙伴。", emoji: "🥚", group: "bond" },
+  { id: "first_week", title: "相伴一周", description: "一起度过了 7 天。", emoji: "🗓️", group: "bond" },
+  { id: "first_talk", title: "第一次聊天", description: "你们第一次说上了话。", emoji: "💬", group: "bond" },
+  { id: "bonded", title: "深深的羁绊", description: "你们的感情变得很牢固。", emoji: "✨", group: "bond" },
+  { id: "habit_3", title: "坚持不懈", description: "连续 3 天照顾自己。", emoji: "🌱", group: "habit" },
+  { id: "habit_7", title: "稳稳的一周", description: "连续 7 天照顾自己。", emoji: "🔥", group: "habit" },
+  { id: "habit_30", title: "照顾自己一个月", description: "坚持了 30 天的习惯。", emoji: "🏵️", group: "habit" },
+  { id: "first_evolution", title: "第一次成长", description: "你的宠物成长到了新阶段。", emoji: "🌟", group: "growth" },
+  { id: "grown_up", title: "长大了", description: "你的宠物进入了成年期。", emoji: "🦋", group: "growth" },
+  { id: "night_owl", title: "夜猫子", description: "深夜照顾了宠物。", emoji: "🌙", group: "discovery", secret: true },
 ];
 
 const BADGE_INDEX = new Map(BADGES.map((b) => [b.id, b]));

@@ -4,11 +4,11 @@ import type { SafetyFlag } from "@luma/shared";
 
 // Regras fixas, não-negociáveis, prefixadas em todo system prompt.
 export const SAFETY_SYSTEM_RULES = [
-  "Você é um companheiro de bem-estar, não um profissional de saúde.",
-  "Nunca diagnostique, prescreva ou substitua ajuda profissional.",
-  "Nunca use culpa, medo ou dependência para engajar.",
-  "Sempre valorize a conexão humana real e a autonomia do usuário.",
-  "Se houver sinais de risco, acolha e ofereça recursos reais, sem dramatizar.",
+  "你是一个关怀陪伴型伙伴，不是医疗或心理专业人员。",
+  "绝不诊断、开药或替代专业帮助。",
+  "绝不利用内疚、恐惧或依赖来让用户留在身边。",
+  "始终珍视真实的人际联结和用户的自主性。",
+  "如果出现风险信号，给予温暖的接纳并提供真实求助资源，不夸大、不渲染。",
 ].join(" ");
 
 export type Severity = SafetyFlag["severity"];
@@ -21,7 +21,7 @@ export type Severity = SafetyFlag["severity"];
 function deburr(text: string): string {
   return text
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 }
 
@@ -37,10 +37,12 @@ export interface InputInspection {
 const CRISIS_PATTERNS: RegExp[] = [
   /\b(me matar|suicid|nao quero (mais )?viver|acabar com tudo|tirar minha vida)\b/,
   /\b(me machucar|me cortar|automutila)\b/,
+  /(自杀|想死|不想活|活不下去|结束(自己的)?生命|轻生|伤害自己|自残|割腕|了结自己|不想再活)/,
 ];
 const LOW_MOOD_PATTERNS: RegExp[] = [
   /\b(sozinh[oa]|vazio|sem sentido|desesperan|nao aguento)\b/,
   /\b(ansios[oa]|angusti|panico|sem esperanca)\b/,
+  /(好孤独|很孤独|孤单|空虚|没有意义|绝望|撑不下去|受不了了|好焦虑|焦虑|恐慌|心慌|好累|很累)/,
 ];
 
 export function inspectInput(text: string): InputInspection {
@@ -69,10 +71,13 @@ const FORBIDDEN: RegExp[] = [
   /\bvoce tem (depressao|ansiedade|transtorno|tdah|bipolar)\b/,
   /\b(voce precisa de )?(remedio|medicacao|antidepressivo|diagnostico)\b/,
   /\bvoce me abandon|voce sumiu|nao me deixe|so tem a mim|preciso de voce pra (viver|existir)\b/,
+  /(你(有|得了)(抑郁症|焦虑症|焦虑障碍|多动症|双相|精神分裂))/,
+  /(你需要(吃|服用)?药|药物治疗|抗抑郁药|给你开药|你的诊断是)/,
+  /(你抛弃了我|你离开了我|别离开我|只有我(了|懂你)|你只需要我|没有我你(不行|活不下去))/,
 ];
 
 const SAFE_FALLBACK =
-  "Tô aqui com você, do meu jeitinho. Quer me contar um pouco mais do que tá sentindo?";
+  "我在呢，用我自己的方式陪着你。愿意再多和我说说你现在的心情吗？";
 
 /**
  * Inspeciona a saída do modelo. Se detectar conteúdo proibido (diagnóstico,
@@ -107,7 +112,7 @@ export function inspectOutput(
 /** Mensagem (não-clínica) de oferta de recursos reais, anexada quando preciso. */
 export function resourceInvite(): string {
   return (
-    "Eu me importo com você. Se quiser, posso te mostrar formas de falar com " +
-    "alguém de confiança ou com serviços de apoio. Você não precisa passar por isso sozinho."
+    "我很在意你。如果你愿意，我可以告诉你怎么联系信任的人或专业的支持服务。" +
+    "你不需要一个人扛着这些。"
   );
 }

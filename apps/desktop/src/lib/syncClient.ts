@@ -34,7 +34,7 @@ export class SyncClient {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ entity, changes }),
     });
-    if (!res.ok) throw new Error(`push falhou: ${res.status}`);
+    if (!res.ok) throw new Error(`push 失败：${res.status}`);
     return (await res.json()) as PushResult;
   }
 
@@ -43,7 +43,7 @@ export class SyncClient {
     const res = await fetch(
       `${this.baseUrl}/sync/pull?entity=${encodeURIComponent(entity)}&since=${since}`,
     );
-    if (!res.ok) throw new Error(`pull falhou: ${res.status}`);
+    if (!res.ok) throw new Error(`pull 失败：${res.status}`);
     return (await res.json()) as PullResult<T>;
   }
 }

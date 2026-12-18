@@ -69,14 +69,14 @@ export function Breathing() {
       {status === "idle" && (
         <>
           <p className="max-w-xs text-sm text-luma-muted">
-            Um momento só seu. Respire junto comigo por alguns ciclos.
+            留一点只属于你的时间，和我一起呼吸几个循环。
           </p>
           <button
             type="button"
             onClick={start}
             className="rounded-2xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-5 py-2.5 text-sm font-bold text-luma-bg0 shadow-glow transition hover:brightness-110"
           >
-            Começar a respirar 🫧
+            开始呼吸 🫧
           </button>
         </>
       )}
@@ -87,16 +87,16 @@ export function Breathing() {
 
       {status === "done" && (
         <>
-          <p className="text-sm text-luma-ink">Que bom respirar com você. 💗</p>
+          <p className="text-sm text-luma-ink">能和你一起呼吸真好。💗</p>
           <p className="text-[11px] text-luma-muted">
-            +{session.current.reward} fagulhas ✨
+            +{session.current.reward} 星屑 ✨
           </p>
           <button
             type="button"
             onClick={start}
             className="rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
           >
-            De novo
+            再来一次
           </button>
         </>
       )}

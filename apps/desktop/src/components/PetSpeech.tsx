@@ -49,7 +49,7 @@ export function PetSpeech() {
       <button
         type="button"
         onClick={() => setDismissed(true)}
-        aria-label="Dispensar"
+        aria-label="关闭"
         className="text-luma-muted transition hover:text-luma-ink"
       >
         ×

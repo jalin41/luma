@@ -7,7 +7,7 @@ import { useAppStore } from "../stores/appStore";
 import { useProgressStore } from "../stores/progressStore";
 import { PetView } from "./PetView";
 import { TitleBar } from "./TitleBar";
-import { CATEGORY_LABEL, RARITY_STYLE } from "../lib/categories";
+import { CATEGORY_LABEL, RARITY_STYLE, SPECIES_LABEL, ARCHETYPE_LABEL, RARITY_LABEL } from "../lib/categories";
 import { toSensorySignals, DEFAULT_STATE } from "@luma/core";
 
 const idleSignals = toSensorySignals(DEFAULT_STATE);
@@ -54,10 +54,10 @@ export function Onboarding() {
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto px-4 pb-4">
         <header className="text-center fade-up">
           <h1 className="bg-gradient-to-r from-luma-accent to-luma-accent2 bg-clip-text text-xl font-extrabold text-transparent">
-            Encontre seu companheiro
+            找到你的伙伴
           </h1>
           <p className="mt-0.5 text-xs text-luma-muted">
-            {catalog.length} criaturas esperando — escolha um tipo e conheça.
+            {catalog.length} 只小生物在等你 —— 选一个类型认识它
           </p>
         </header>
 
@@ -70,12 +70,12 @@ export function Onboarding() {
           <PetView character={selected} signals={idleSignals} size={120} />
           <p className="text-base font-bold">{selected.name}</p>
           <p className="max-w-[16rem] text-center text-[11px] text-luma-muted">
-            {selected.species.replace(/-/g, " ")} · {selected.archetype}
+            {SPECIES_LABEL[selected.species] ?? selected.species.replace(/-/g, " ")} · {ARCHETYPE_LABEL[selected.archetype] ?? selected.archetype}
           </p>
           <span
             className={`text-[10px] font-semibold uppercase tracking-wide ${RARITY_STYLE[selected.rarity] ?? ""}`}
           >
-            {selected.rarity}
+            {RARITY_LABEL[selected.rarity] ?? selected.rarity}
           </span>
         </div>
 
@@ -126,7 +126,7 @@ export function Onboarding() {
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder={`Que nome combina com ${selected.name}?`}
+            placeholder={`给 ${selected.name} 起个名字吧？`}
             maxLength={20}
             className="rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-sm text-luma-ink outline-none transition focus:border-luma-accent/60 placeholder:text-luma-muted/60"
           />
@@ -135,7 +135,7 @@ export function Onboarding() {
             onClick={handleAdopt}
             className="rounded-2xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-4 py-2.5 text-sm font-bold text-luma-bg0 shadow-glow transition hover:brightness-110 active:scale-[0.99]"
           >
-            Adotar {name.trim() || selected.name} 💗
+            领养 {name.trim() || selected.name} 💗
           </button>
         </div>
       </div>

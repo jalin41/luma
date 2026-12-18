@@ -13,7 +13,7 @@ interface ChatProps {
 }
 
 export function Chat({ character, petName, onEmotion }: ChatProps) {
-  const { messages, sending, send, greet, offeredResources } = useChatStore();
+  const { messages, sending, send, greet, offeredResources, lastError } = useChatStore();
   const award = useProgressStore((s) => s.award);
   const country = useSupportStore((s) => s.country);
   const [text, setText] = useState("");
@@ -72,11 +72,17 @@ export function Chat({ character, petName, onEmotion }: ChatProps) {
         <div ref={endRef} />
       </div>
 
+      {lastError && (
+        <div className="shrink-0 rounded-2xl border border-orange-300/30 bg-orange-400/10 px-3 py-2 text-[11px] leading-relaxed text-orange-100 fade-up">
+          {lastError}
+        </div>
+      )}
+
       {/* Safety Layer detectou sinal sensível → oferece recursos reais (não-clínico) */}
       {offeredResources && (
         <div className="space-y-1.5 rounded-2xl border border-luma-accent/30 bg-luma-accent/10 p-3 fade-up">
           <p className="text-[12px] font-medium text-luma-ink">
-            Você não está sozinho. Se quiser falar com alguém agora:
+            你不是一个人。如果想现在找人聊聊：
           </p>
           {crisisResources(country).map((r) => (
             <div key={r.id} className="flex items-center justify-between gap-2">
@@ -104,7 +110,7 @@ export function Chat({ character, petName, onEmotion }: ChatProps) {
               void handleSend();
             }
           }}
-          placeholder={`Conversar com ${petName}…`}
+          placeholder={`和 ${petName} 聊天……`}
           className="flex-1 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-sm text-luma-ink outline-none transition focus:border-luma-accent/60 placeholder:text-luma-muted/60"
         />
         <button
@@ -113,7 +119,7 @@ export function Chat({ character, petName, onEmotion }: ChatProps) {
           disabled={sending || !text.trim()}
           className="rounded-2xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-4 py-2.5 text-sm font-bold text-luma-bg0 transition hover:brightness-110 disabled:opacity-40"
         >
-          Enviar
+          发送
         </button>
       </div>
     </div>

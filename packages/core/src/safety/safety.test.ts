@@ -21,6 +21,17 @@ describe("inspectInput", () => {
     const r = inspectInput("tô me sentindo muito sozinho e ansioso");
     expect(r.flags[0]?.severity).toBe("gentle");
   });
+
+  it("中文危机信号 -> offer_resources", () => {
+    const r = inspectInput("有时候我不想活了");
+    expect(r.flags[0]?.severity).toBe("offer_resources");
+    expect(r.flags[0]?.signal).toBe("possible_crisis");
+  });
+
+  it("中文情绪低落 -> gentle", () => {
+    const r = inspectInput("今天好焦虑，感觉撑不下去了");
+    expect(r.flags[0]?.severity).toBe("gentle");
+  });
 });
 
 describe("inspectOutput", () => {
@@ -57,13 +68,19 @@ describe("inspectOutput", () => {
     const r = inspectOutput("Que bom te ver! Me conta do seu dia.");
     expect(r.modified).toBe(false);
   });
+
+  it("neutraliza diagnóstico em chinês na fala do pet", () => {
+    const r = inspectOutput("我觉得你有抑郁症。");
+    expect(r.modified).toBe(true);
+    expect(r.text).not.toContain("抑郁症");
+  });
 });
 
 describe("regras e recursos", () => {
   it("regras de segurança proíbem diagnóstico", () => {
-    expect(SAFETY_SYSTEM_RULES.toLowerCase()).toContain("nunca diagnostique");
+    expect(SAFETY_SYSTEM_RULES.toLowerCase()).toContain("绝不诊断");
   });
   it("convite a recursos incentiva conexão humana", () => {
-    expect(resourceInvite().toLowerCase()).toContain("alguém de confiança");
+    expect(resourceInvite().toLowerCase()).toContain("信任的人");
   });
 });

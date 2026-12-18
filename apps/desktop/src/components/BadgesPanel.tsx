@@ -10,7 +10,7 @@ export function BadgesPanel() {
   const visible = BADGES.filter((b) => !b.secret || unlocked.has(b.id));
 
   return (
-    <div className="grid grid-cols-2 gap-2 overflow-auto pr-1">
+    <div className="grid h-full grid-cols-2 content-start gap-2 overflow-y-auto pr-1">
       {visible.map((b) => {
         const has = unlocked.has(b.id);
         return (

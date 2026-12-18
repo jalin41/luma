@@ -27,6 +27,11 @@ const HIGH_WORDS =
 const SOCIAL_WORDS =
   /\b(sozinh|saudade|ningu[eé]m|isolad|queria conversar|sem amigos)/;
 
+// Palavras (em chinês) que sugerem TOM — mesma heurística leve, jamais diagnóstico.
+const LOW_WORDS_ZH = /(难过|伤心|不开心|好累|累了|疲惫|焦虑|紧张|害怕|担心|压力|难受|好烦|崩溃|低落|想哭)/;
+const HIGH_WORDS_ZH = /(开心|高兴|快乐|太棒|很好|兴奋|感激|骄傲|幸福|轻松|满足|太好了)/;
+const SOCIAL_WORDS_ZH = /(孤单|孤独|想找人|没人陪|没有朋友|好寂寞|想聊聊|想有人陪)/;
+
 function deburr(s: string): string {
   return s
     .normalize("NFD")
@@ -45,9 +50,9 @@ export function inferEmotion(signals: EmotionalSignals): EmotionalContext {
   const bond = clamp01(signals.friendship / 100);
 
   const text = signals.lastUserText ? deburr(signals.lastUserText) : "";
-  const lowHit = text && LOW_WORDS.test(text) ? 1 : 0;
-  const highHit = text && HIGH_WORDS.test(text) ? 1 : 0;
-  const socialHit = text && SOCIAL_WORDS.test(text) ? 1 : 0;
+  const lowHit = text && (LOW_WORDS.test(text) || LOW_WORDS_ZH.test(text)) ? 1 : 0;
+  const highHit = text && (HIGH_WORDS.test(text) || HIGH_WORDS_ZH.test(text)) ? 1 : 0;
+  const socialHit = text && (SOCIAL_WORDS.test(text) || SOCIAL_WORDS_ZH.test(text)) ? 1 : 0;
 
   // positividade: humor + texto
   const positivity = clamp01(valence * 0.8 + highHit * 0.2 - lowHit * 0.3);
@@ -83,14 +88,14 @@ export function inferEmotion(signals: EmotionalSignals): EmotionalContext {
  */
 export function emotionToToneHint(ctx: EmotionalContext): string {
   const hints: string[] = [];
-  if (ctx.stress > 0.6) hints.push("a pessoa parece tensa — seja calmo e acolhedor");
-  if (ctx.energy < 0.35) hints.push("a energia parece baixa — vá devagar, sem cobrar");
-  if (ctx.positivity > 0.7) hints.push("o clima está leve — celebre junto, com leveza");
+  if (ctx.stress > 0.6) hints.push("对方似乎有些紧张 —— 保持平静、温和包容");
+  if (ctx.energy < 0.35) hints.push("精力似乎不高 —— 放慢节奏，不要催促");
+  if (ctx.positivity > 0.7) hints.push("气氛轻松 —— 一起轻快地庆祝");
   if (ctx.socialNeed > 0.6)
-    hints.push("valorize a conexão humana real, sem substituí-la");
-  if (ctx.motivation > 0.7) hints.push("há disposição — incentive um pequeno passo");
-  if (ctx.confidence < 0.35) hints.push("reforce gentilmente o que ela já conquistou");
-  if (!hints.length) return "tom acolhedor e tranquilo, no ritmo da pessoa";
+    hints.push("珍视真实的人际联结，但不要取代它");
+  if (ctx.motivation > 0.7) hints.push("状态积极 —— 鼓励迈出一小步");
+  if (ctx.confidence < 0.35) hints.push("温柔地肯定对方已经做到的事");
+  if (!hints.length) return "温和、平静的语气，跟随对方的节奏";
   return hints.join("; ");
 }
 

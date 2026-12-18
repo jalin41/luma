@@ -92,11 +92,11 @@ export function buildWorld(j: JourneyInput, seed = 7): WorldElement[] {
 /** Resumo gentil do mundo (texto, sem números) para a UI. */
 export function describeWorld(j: JourneyInput): string {
   const parts: string[] = [];
-  if (j.positiveDays > 0) parts.push("flores de dias bons");
-  if (j.friendship >= 12) parts.push("árvores da nossa amizade");
-  if (j.memories > 0) parts.push("estrelas de memórias");
-  if (j.conversations > 0) parts.push("vaga-lumes das conversas");
-  if (j.milestones > 0) parts.push("pontes das suas conquistas");
-  if (!parts.length) return "Seu mundo está só começando. Vamos cultivá-lo juntos. 🌱";
-  return `Seu mundo tem ${parts.join(", ")}.`;
+  if (j.positiveDays > 0) parts.push("好日子开出的花");
+  if (j.friendship >= 12) parts.push("我们友谊长成的树");
+  if (j.memories > 0) parts.push("回忆化作的星星");
+  if (j.conversations > 0) parts.push("聊天点亮的萤火虫");
+  if (j.milestones > 0) parts.push("成就搭起的桥");
+  if (!parts.length) return "你的世界才刚刚开始，我们一起慢慢耕耘吧。🌱";
+  return `你的世界里有${parts.join("、")}。`;
 }

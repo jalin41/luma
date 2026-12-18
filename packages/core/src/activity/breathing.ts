@@ -14,10 +14,10 @@ export interface BreathStep {
 
 /** Um ciclo de respiração (inspira-segura-expira-descansa). */
 export const BREATH_CYCLE: BreathStep[] = [
-  { phase: "inhale", seconds: 4, label: "Inspire devagar…" },
-  { phase: "hold", seconds: 4, label: "Segure com calma…" },
-  { phase: "exhale", seconds: 6, label: "Expire soltando…" },
-  { phase: "rest", seconds: 2, label: "Descanse…" },
+  { phase: "inhale", seconds: 4, label: "慢慢吸气……" },
+  { phase: "hold", seconds: 4, label: "轻轻屏住……" },
+  { phase: "exhale", seconds: 6, label: "缓缓呼气……" },
+  { phase: "rest", seconds: 2, label: "放松休息……" },
 ];
 
 export interface BreathingSession {

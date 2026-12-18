@@ -84,7 +84,7 @@ export function PetView({ character, signals, size = 200, scale = 1, skinColors,
     <button
       type="button"
       onClick={onPet}
-      aria-label={`Fazer carinho em ${character.name}`}
+      aria-label={`摸摸 ${character.name}`}
       className="bg-transparent border-0 cursor-pointer p-0"
       style={{ transform: `translateY(${(1 - signals.closeness) * 8}px)` }}
     >

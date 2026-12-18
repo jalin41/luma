@@ -12,19 +12,19 @@ import type { ContactRelation, EmergencyMode } from "@luma/shared";
 import { useSupportStore } from "../stores/supportStore";
 
 const RELATION_LABEL: Record<ContactRelation, string> = {
-  family: "Família",
-  friend: "Amigo(a)",
-  partner: "Parceiro(a)",
-  therapist: "Terapeuta",
-  mentor: "Mentor(a)",
-  other: "Outro",
+  family: "家人",
+  friend: "朋友",
+  partner: "伴侣",
+  therapist: "心理咨询师",
+  mentor: "导师",
+  other: "其他",
 };
 
 const MODE_LABEL: Record<EmergencyMode, string> = {
-  never: "Nunca enviar alertas",
-  suggest_only: "Apenas sugerir ajuda",
-  ask_first: "Perguntar antes de enviar",
-  allow_selected: "Permitir p/ contatos escolhidos",
+  never: "从不发送提醒",
+  suggest_only: "只提示我寻求帮助",
+  ask_first: "发送前先问我",
+  allow_selected: "允许发给选定联系人",
 };
 
 export function SupportPanel() {
@@ -39,36 +39,36 @@ export function SupportPanel() {
     if (kind === "show_plan") {
       setFeedback(
         contacts.length
-          ? "Seu plano de apoio: " + contacts.map((c) => c.name).join(", ") + "."
-          : "Você ainda não cadastrou contatos de confiança.",
+          ? "你的支持计划：" + contacts.map((c) => c.name).join("、") + "。"
+          : "你还没有添加可信任的联系人。",
       );
       return;
     }
     if (decision.action === "suggest") {
       setFeedback(
-        "Que tal falar com alguém de confiança ou com um dos recursos abaixo? Você não está sozinho. 💛",
+        "要不要和信任的人聊聊，或者看看下面的求助资源？你不是一个人。💛",
       );
       return;
     }
     if (decision.action === "confirm") {
-      const names = decision.contacts.map((c) => c.name).join(", ");
+      const names = decision.contacts.map((c) => c.name).join("、");
       const ok = window.confirm(
-        `Enviar a mensagem "${buildAlert(kind, decision.contacts).message}" para: ${names}?\n\n(Nenhuma conversa ou diário é compartilhado.)`,
+        `发送消息“${buildAlert(kind, decision.contacts).message}”给：${names}？\n\n（不会分享任何聊天记录或日记。）`,
       );
       setFeedback(
         ok
-          ? `Tudo bem. Quando quiser, fale com ${names}. 💛`
-          : "Sem problemas, nada foi enviado.",
+          ? `好的。需要的时候，随时联系 ${names}。💛`
+          : "没关系，什么都没有发送。",
       );
     }
   };
 
   return (
-    <div className="flex h-full flex-col gap-3 overflow-auto pr-1">
+    <div className="flex h-full flex-col gap-3 overflow-y-auto pr-1">
       {/* aviso */}
       <p className="rounded-2xl border border-white/10 bg-white/[0.04] p-2.5 text-[11px] leading-relaxed text-luma-muted">
-        O LUMA é companhia e bem-estar — não substitui ajuda profissional. Aqui é
-        uma ponte <b>opcional</b> para apoio real. Nada é enviado sem você permitir.
+        LUMA 是陪伴与关怀，不能替代专业帮助。这里是通往真实支持的<b>可选</b>桥梁，
+        未经你允许不会发送任何内容。
       </p>
 
       {/* botões de apoio */}
@@ -78,7 +78,7 @@ export function SupportPanel() {
           onClick={() => handleAlert("talk")}
           className="rounded-2xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-3 py-2.5 text-sm font-bold text-luma-bg0 transition hover:brightness-110"
         >
-          💬 Preciso conversar com alguém
+          💬 我想找人说说话
         </button>
         <div className="flex gap-2">
           <button
@@ -86,14 +86,14 @@ export function SupportPanel() {
             onClick={() => handleAlert("help")}
             className="flex-1 rounded-2xl border border-white/10 bg-white/[0.06] px-3 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
           >
-            🆘 Preciso de ajuda
+            🆘 我需要帮助
           </button>
           <button
             type="button"
             onClick={() => handleAlert("show_plan")}
             className="flex-1 rounded-2xl border border-white/10 bg-white/[0.06] px-3 py-2 text-sm text-luma-ink transition hover:bg-white/[0.1]"
           >
-            📋 Meu plano
+            📋 我的支持计划
           </button>
         </div>
       </div>
@@ -107,7 +107,7 @@ export function SupportPanel() {
       {/* recursos do país */}
       <div>
         <h3 className="mb-1.5 px-1 text-xs font-semibold text-luma-ink">
-          Recursos em {provider.countryName}
+          {provider.countryName}的求助资源
         </h3>
         <div className="space-y-2">
           {provider.resources.map((r) => (
@@ -138,13 +138,13 @@ export function SupportPanel() {
       {/* rede de apoio */}
       <div>
         <div className="mb-1.5 flex items-center justify-between px-1">
-          <h3 className="text-xs font-semibold text-luma-ink">Contatos de confiança</h3>
+          <h3 className="text-xs font-semibold text-luma-ink">可信任的联系人</h3>
           <button
             type="button"
             onClick={() => setShowForm((v) => !v)}
             className="text-xs text-luma-accent"
           >
-            {showForm ? "fechar" : "+ adicionar"}
+            {showForm ? "收起" : "+ 添加"}
           </button>
         </div>
 
@@ -153,7 +153,7 @@ export function SupportPanel() {
         <div className="space-y-1.5">
           {contacts.length === 0 ? (
             <p className="px-1 text-[11px] text-luma-muted">
-              Opcional: pessoas em quem você confia, para ter por perto.
+              可选：把你信任的人放在这里，随时能找到。
             </p>
           ) : (
             contacts.map((c) => (
@@ -172,7 +172,7 @@ export function SupportPanel() {
                   type="button"
                   onClick={() => removeContact(c.id)}
                   className="opacity-0 transition group-hover:opacity-100 text-luma-muted hover:text-red-300"
-                  aria-label="Remover contato"
+                  aria-label="移除联系人"
                 >
                   ×
                 </button>
@@ -185,7 +185,7 @@ export function SupportPanel() {
       {/* preferências de emergência */}
       <div>
         <h3 className="mb-1.5 px-1 text-xs font-semibold text-luma-ink">
-          Quando eu pedir ajuda…
+          当我求助时……
         </h3>
         <div className="space-y-1">
           {(Object.keys(MODE_LABEL) as EmergencyMode[]).map((mode) => (
@@ -223,13 +223,13 @@ function ContactForm({
       <input
         value={name}
         onChange={(e) => setName(e.target.value)}
-        placeholder="Nome"
+        placeholder="名字"
         className="rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-sm text-luma-ink outline-none placeholder:text-luma-muted/60"
       />
       <input
         value={phone}
         onChange={(e) => setPhone(e.target.value)}
-        placeholder="Telefone (opcional)"
+        placeholder="电话（可选）"
         className="rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-sm text-luma-ink outline-none placeholder:text-luma-muted/60"
       />
       <div className="flex gap-2">
@@ -252,7 +252,7 @@ function ContactForm({
           }}
           className="rounded-lg bg-gradient-to-r from-luma-accent to-luma-accent2 px-3 py-1.5 text-sm font-bold text-luma-bg0"
         >
-          Salvar
+          保存
         </button>
       </div>
     </div>

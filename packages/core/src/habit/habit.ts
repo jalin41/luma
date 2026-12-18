@@ -5,13 +5,13 @@ import type { HabitDef, HabitLogEntry, HabitProgress } from "@luma/shared";
 
 // Hábitos-semente (curtos, gentis — inspirados no briefing).
 export const SEED_HABITS: HabitDef[] = [
-  { id: "water", title: "Beber água", emoji: "💧", type: "habit", reward: 5 },
-  { id: "breathe", title: "Respirar fundo", emoji: "🫁", type: "habit", reward: 5 },
-  { id: "walk", title: "Dar uma caminhada", emoji: "🚶", type: "habit", reward: 8 },
-  { id: "window", title: "Abrir a janela", emoji: "🪟", type: "habit", reward: 4 },
-  { id: "tidy", title: "Organizar algo", emoji: "🧹", type: "habit", reward: 6 },
-  { id: "write", title: "Escrever uma frase", emoji: "✍️", type: "habit", reward: 6 },
-  { id: "reach_out", title: "Mandar mensagem a alguém", emoji: "💌", type: "mission", reward: 10 },
+  { id: "water", title: "喝水", emoji: "💧", type: "habit", reward: 5 },
+  { id: "breathe", title: "深呼吸", emoji: "🫁", type: "habit", reward: 5 },
+  { id: "walk", title: "散散步", emoji: "🚶", type: "habit", reward: 8 },
+  { id: "window", title: "开窗通风", emoji: "🪟", type: "habit", reward: 4 },
+  { id: "tidy", title: "整理一点东西", emoji: "🧹", type: "habit", reward: 6 },
+  { id: "write", title: "写一句话", emoji: "✍️", type: "habit", reward: 6 },
+  { id: "reach_out", title: "给某人发条消息", emoji: "💌", type: "mission", reward: 10 },
 ];
 
 const habitIndex = new Map(SEED_HABITS.map((h) => [h.id, h]));

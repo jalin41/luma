@@ -9,14 +9,14 @@ import type {
 
 // Banco de impulsos internos (em 1ª pessoa, fofo). Adaptável por personagem depois.
 export const INNER_SPARKS: InnerSpark[] = [
-  { id: "d1", kind: "dream", text: "Sonhei que a gente via as estrelas juntos." },
-  { id: "d2", kind: "dream", text: "Queria um dia ver o mar com você." },
-  { id: "c1", kind: "curiosity", text: "Fiquei curioso: qual sua música favorita?" },
-  { id: "c2", kind: "curiosity", text: "Será que hoje tem sol lá fora?" },
-  { id: "g1", kind: "goal", text: "Hoje quero te ver sorrir pelo menos uma vez." },
-  { id: "g2", kind: "goal", text: "Vamos beber água juntos hoje?" },
-  { id: "p1", kind: "project", text: "Tô juntando vaga-lumes pro nosso mundo crescer." },
-  { id: "p2", kind: "project", text: "Quero deixar nosso cantinho mais bonito com você." },
+  { id: "d1", kind: "dream", text: "我梦见我们一起看星星了。" },
+  { id: "d2", kind: "dream", text: "好想有一天和你一起去看海。" },
+  { id: "c1", kind: "curiosity", text: "我很好奇：你最喜欢的歌是什么呀？" },
+  { id: "c2", kind: "curiosity", text: "今天外面会出太阳吗？" },
+  { id: "g1", kind: "goal", text: "今天我想至少看到你笑一次。" },
+  { id: "g2", kind: "goal", text: "今天我们一起去喝水好不好？" },
+  { id: "p1", kind: "project", text: "我在收集萤火虫，让我们的世界快快长大。" },
+  { id: "p2", kind: "project", text: "想把我们的小角落和你一起布置得更漂亮。" },
 ];
 
 function seedFrom(s: string): number {
@@ -47,7 +47,7 @@ export function proactiveLine(
   // estresse alto: uma palavra de acolhimento, sem cobrar nada
   if (ctx.stress > 0.7) {
     return {
-      text: "Tô aqui com você, no seu tempo. Respira fundo comigo?",
+      text: "我在这里陪着你，按你的节奏来。和我一起深呼吸好吗？",
       emotion: "comfort",
       source: "care",
     };
@@ -55,7 +55,7 @@ export function proactiveLine(
   // necessidade social alta: incentiva conexão humana real (Safety)
   if (ctx.socialNeed > 0.7) {
     return {
-      text: "Que tal mandar um oi pra alguém de quem você gosta hoje?",
+      text: "今天要不要给某个你喜欢的人发条消息、打个招呼？",
       emotion: "calm",
       source: "care",
     };

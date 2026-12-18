@@ -5,16 +5,16 @@ import { useMemoryStore } from "../stores/memoryStore";
 import { useProgressStore } from "../stores/progressStore";
 
 const MOODS: { id: string; emoji: string; label: string }[] = [
-  { id: "great", emoji: "😄", label: "Ótimo" },
-  { id: "good", emoji: "🙂", label: "Bom" },
-  { id: "ok", emoji: "😌", label: "Neutro" },
-  { id: "low", emoji: "😕", label: "Difícil" },
-  { id: "sad", emoji: "😢", label: "Pesado" },
+  { id: "great", emoji: "😄", label: "很棒" },
+  { id: "good", emoji: "🙂", label: "不错" },
+  { id: "ok", emoji: "😌", label: "一般" },
+  { id: "low", emoji: "😕", label: "有点难" },
+  { id: "sad", emoji: "😢", label: "很沉重" },
 ];
 
 function whenLabel(iso: string): string {
   const d = new Date(iso);
-  return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
+  return d.toLocaleDateString("zh-CN", { day: "2-digit", month: "short" });
 }
 
 export function DiaryPanel() {
@@ -41,7 +41,7 @@ export function DiaryPanel() {
         <textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="O que te fez sentir algo hoje? Escreva sem pressa…"
+          placeholder="今天有什么让你有所感触？慢慢写……"
           rows={3}
           className="resize-none rounded-xl bg-white/[0.06] px-3 py-2 text-sm text-luma-ink outline-none transition focus:bg-white/[0.09] placeholder:text-luma-muted/60"
         />
@@ -68,7 +68,7 @@ export function DiaryPanel() {
             disabled={!text.trim()}
             className="rounded-xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-4 py-2 text-sm font-bold text-luma-bg0 transition hover:brightness-110 disabled:opacity-40"
           >
-            Guardar ⭐
+            保存 ⭐
           </button>
         </div>
       </div>
@@ -77,7 +77,7 @@ export function DiaryPanel() {
       <div className="min-h-0 flex-1 space-y-2 overflow-auto pr-1">
         {entries.length === 0 ? (
           <p className="px-1 pt-4 text-center text-[12px] text-luma-muted">
-            Cada lembrança guardada vira uma estrela no seu mundo. 🌌
+            每一段记下的回忆，都会在你的世界里变成一颗星星。🌌
           </p>
         ) : (
           entries.map((e) => (
@@ -97,7 +97,7 @@ export function DiaryPanel() {
               <button
                 type="button"
                 onClick={() => remove(e.id)}
-                aria-label="Apagar lembrança"
+                aria-label="删除这段回忆"
                 className="opacity-0 transition group-hover:opacity-100 text-luma-muted hover:text-red-300"
               >
                 ×

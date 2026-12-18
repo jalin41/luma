@@ -82,14 +82,14 @@ export const useSyncStore = create<SyncStore>((set, get) => ({
   syncNow: async () => {
     const { mode, baseUrl, cursors } = get();
     if (mode === "local") {
-      set({ status: "idle", message: "Modo local — sincronização desligada." });
+      set({ status: "idle", message: "本地模式 —— 同步已关闭。" });
       return;
     }
-    set({ status: "syncing", message: "Sincronizando…" });
+    set({ status: "syncing", message: "同步中……" });
     const client = new SyncClient(baseUrl);
 
     if (!(await client.health())) {
-      set({ status: "offline", message: "Servidor de sync indisponível. Tudo segue salvo localmente." });
+      set({ status: "offline", message: "同步服务器不可用，所有数据仍保存在本地。" });
       return;
     }
 
@@ -113,12 +113,12 @@ export const useSyncStore = create<SyncStore>((set, get) => ({
       persist({ ...get(), cursors: newCursors, lastSyncAt });
       set({
         status: "ok",
-        message: "Sincronizado com sucesso. ✨",
+        message: "同步成功。✨",
         cursors: newCursors,
         lastSyncAt,
       });
     } catch (e) {
-      set({ status: "error", message: `Falha ao sincronizar: ${(e as Error).message}` });
+      set({ status: "error", message: `同步失败：${(e as Error).message}` });
     }
   },
 }));

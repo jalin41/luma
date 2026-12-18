@@ -21,6 +21,8 @@ export interface ChatResult {
   flags: { signal: string; severity: string }[];
   /** se ofereceu recursos reais (Help Hub / rede de apoio) */
   offeredResources: boolean;
+  /** erro do provider, quando a geração falhou e caiu no fallback */
+  error?: string;
 }
 
 export interface TalkOptions {
@@ -48,6 +50,7 @@ export async function talkToPet(opts: TalkOptions): Promise<ChatResult> {
   // 3. Gera (provider pode ser Mock/Ollama/...)
   let rawText = "";
   let emotion = "calm";
+  let error: string | undefined;
   try {
     const res = await provider.generate({
       system,
@@ -57,8 +60,9 @@ export async function talkToPet(opts: TalkOptions): Promise<ChatResult> {
     });
     rawText = res.text;
     if (res.emotion) emotion = res.emotion;
-  } catch {
-    rawText = "Tô com a cabeça um pouco lenta agora, mas continuo aqui com você.";
+  } catch (e) {
+    rawText = "我现在脑子有点慢，但我还在这里陪着你。";
+    error = e instanceof Error ? e.message : String(e);
   }
 
   // 4. Safety na saída
@@ -73,5 +77,6 @@ export async function talkToPet(opts: TalkOptions): Promise<ChatResult> {
     emotion,
     flags: input.flags,
     offeredResources: output.appendResources,
+    ...(error ? { error } : {}),
   };
 }

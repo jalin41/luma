@@ -19,7 +19,7 @@ export function sortByPriority(contacts: SupportContact[]): SupportContact[] {
 
 /** Mensagem fixa e neutra do alerta. JAMAIS inclui conversa/diário/memórias. */
 export const ALERT_MESSAGE =
-  "O usuário solicitou apoio e gostaria de ser contatado.";
+  "用户请求了支持，希望有人联系他/她。";
 
 export type AlertKind = "talk" | "help" | "show_plan";
 

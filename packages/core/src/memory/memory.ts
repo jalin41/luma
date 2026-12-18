@@ -17,6 +17,11 @@ const PERSONAL_FACT = [
   /\b(eu )?(gosto|amo|adoro|odeio|detesto)\s+(de\s+)?([\p{L} ]{2,40})/iu,
   /\b(meu|minha)\s+(anivers[áa]rio|trabalho|fam[íi]lia|amig[oa]|cachorro|gato|filh[oa])\b/iu,
   /\b(consegui|terminei|comecei|passei|me formei|fui promovid)\b/iu,
+  // 中文 personal facts
+  /(我叫|我的名字(是|叫))/,
+  /我(很|最|特别|超|挺)?(喜欢|爱|讨厌|不喜欢|爱吃|爱喝)/,
+  /我的?(生日|工作|职业|家人|朋友|爸爸|妈妈|宠物|猫|狗|孩子)/,
+  /我(养了|完成了|开始了|考上了|毕业了|升职了|搬到了|住在)/,
 ];
 
 /**

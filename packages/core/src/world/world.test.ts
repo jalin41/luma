@@ -56,10 +56,10 @@ describe("buildWorld", () => {
 
 describe("describeWorld", () => {
   it("mundo vazio tem mensagem de começo", () => {
-    expect(describeWorld(empty)).toContain("começando");
+    expect(describeWorld(empty)).toContain("刚刚开始");
   });
   it("descreve elementos presentes", () => {
-    expect(describeWorld(rich)).toContain("flores");
+    expect(describeWorld(rich)).toContain("花");
   });
 });
 

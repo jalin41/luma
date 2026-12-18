@@ -53,36 +53,36 @@ export function Fishing() {
 
       {phase === "idle" && (
         <>
-          <p className="max-w-xs text-sm text-luma-muted">Um momento calmo à beira d'água. Lance a linha…</p>
+          <p className="max-w-xs text-sm text-luma-muted">水边片刻的宁静，抛竿吧……</p>
           <button type="button" onClick={cast} className="rounded-2xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-5 py-2.5 text-sm font-bold text-luma-bg0 shadow-glow transition hover:brightness-110">
-            Lançar a linha 🎣
+            抛竿 🎣
           </button>
         </>
       )}
 
       {phase === "waiting" && (
         <>
-          <p className="text-sm text-luma-ink">Esperando fisgar… fique de olho!</p>
+          <p className="text-sm text-luma-ink">等待鱼儿上钩……留意哦！</p>
           <button type="button" onClick={pull} className="rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-2.5 text-sm text-luma-muted">
-            Puxar
+            收竿
           </button>
         </>
       )}
 
       {phase === "bite" && (
         <button type="button" onClick={pull} className="rounded-2xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-6 py-3 text-base font-bold text-luma-bg0 shadow-glow animate-pulse">
-          PUXAR AGORA! ❗
+          快收竿！❗
         </button>
       )}
 
       {phase === "done" && result && (
         <>
           <p className="text-sm text-luma-ink">
-            Você pescou: <b>{result.label}</b> {result.emoji}
+            你钓到了：<b>{result.label}</b> {result.emoji}
           </p>
-          <p className="text-[11px] text-luma-muted">+{result.reward} fagulhas ✨</p>
+          <p className="text-[11px] text-luma-muted">+{result.reward} 星屑 ✨</p>
           <button type="button" onClick={cast} className="rounded-2xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-5 py-2.5 text-sm font-bold text-luma-bg0 transition hover:brightness-110">
-            Pescar de novo
+            再钓一次
           </button>
         </>
       )}

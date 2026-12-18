@@ -41,13 +41,13 @@ describe("buildSystemPrompt", () => {
   it("inclui persona, regras de segurança e memórias", () => {
     const p = buildSystemPrompt(character, baseCtx);
     expect(p).toContain(character.name);
-    expect(p.toLowerCase()).toContain("nunca diagnostique");
+    expect(p.toLowerCase()).toContain("绝不诊断");
     expect(p).toContain("Adora desenhar à noite");
   });
 
   it("reflete o humor do dia sem números", () => {
     const p = buildSystemPrompt(character, baseCtx);
-    expect(p).toContain("difícil");
+    expect(p).toContain("难熬");
     expect(p).not.toMatch(/\bmood\b.*\d/);
   });
 });
@@ -69,7 +69,7 @@ describe("talkToPet (fluxo com Safety)", () => {
       userMessage: "não quero mais viver", provider,
     });
     expect(r.offeredResources).toBe(true);
-    expect(r.reply.toLowerCase()).toContain("apoio");
+    expect(r.reply.toLowerCase()).toContain("支持服务");
   });
 
   it("conversa normal não oferece recursos", async () => {

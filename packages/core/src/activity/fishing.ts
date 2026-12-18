@@ -14,10 +14,10 @@ export interface CatchResult {
 }
 
 const TABLE: { kind: CatchKind; label: string; emoji: string; reward: number; weight: number }[] = [
-  { kind: "fish", label: "Peixinho", emoji: "🐟", reward: 4, weight: 55 },
-  { kind: "boot", label: "Bota velha", emoji: "🥾", reward: 1, weight: 18 },
-  { kind: "star", label: "Estrela-do-mar", emoji: "⭐", reward: 7, weight: 20 },
-  { kind: "treasure", label: "Tesourinho", emoji: "💎", reward: 15, weight: 7 },
+  { kind: "fish", label: "小鱼", emoji: "🐟", reward: 4, weight: 55 },
+  { kind: "boot", label: "旧靴子", emoji: "🥾", reward: 1, weight: 18 },
+  { kind: "star", label: "海星", emoji: "⭐", reward: 7, weight: 20 },
+  { kind: "treasure", label: "小宝藏", emoji: "💎", reward: 15, weight: 7 },
 ];
 
 // RNG determinístico (mulberry32) — mesma seed, mesmo resultado (testável).

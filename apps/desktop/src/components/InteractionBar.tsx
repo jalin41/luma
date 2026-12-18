@@ -2,11 +2,11 @@
 import type { InteractionKind } from "@luma/core";
 
 const ACTIONS: { kind: InteractionKind; label: string; emoji: string }[] = [
-  { kind: "talk", label: "Conversar", emoji: "💬" },
-  { kind: "play", label: "Brincar", emoji: "🎾" },
-  { kind: "comfort", label: "Aconchego", emoji: "🫂" },
-  { kind: "rest", label: "Descansar", emoji: "😴" },
-  { kind: "checkin", label: "Check-in", emoji: "✅" },
+  { kind: "talk", label: "聊天", emoji: "💬" },
+  { kind: "play", label: "玩耍", emoji: "🎾" },
+  { kind: "comfort", label: "贴贴", emoji: "🫂" },
+  { kind: "rest", label: "休息", emoji: "😴" },
+  { kind: "checkin", label: "签到", emoji: "✅" },
 ];
 
 export function InteractionBar({

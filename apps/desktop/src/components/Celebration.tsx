@@ -23,7 +23,7 @@ export function Celebration() {
         <span className="text-xl">{badge.emoji}</span>
         <div>
           <p className="text-[10px] uppercase tracking-wide text-luma-accent">
-            Nova conquista
+            解锁新成就
           </p>
           <p className="text-sm font-semibold text-luma-ink">{badge.title}</p>
         </div>

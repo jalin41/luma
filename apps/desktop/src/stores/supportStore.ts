@@ -20,7 +20,7 @@ function load(): Persisted {
   } catch {
     /* ignore */
   }
-  return { contacts: [], prefs: DEFAULT_EMERGENCY_PREFS, country: "BR" };
+  return { contacts: [], prefs: DEFAULT_EMERGENCY_PREFS, country: "CN" };
 }
 
 function persist(p: Persisted) {

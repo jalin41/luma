@@ -10,9 +10,9 @@ export function ShopPanel() {
   const sparks = useHabitsStore((s) => s.sparks);
 
   return (
-    <div className="flex flex-col gap-2 overflow-auto pr-1">
+    <div className="flex h-full flex-col gap-2 overflow-y-auto pr-1">
       <div className="flex items-center justify-between px-1">
-        <p className="text-[11px] text-luma-muted">Enfeites cosméticos 🎀</p>
+        <p className="text-[11px] text-luma-muted">装扮小饰品 🎀</p>
         <span className="rounded-full border border-amber-300/20 bg-amber-400/10 px-2 py-0.5 text-[11px] text-amber-200">
           ✨ {sparks}
         </span>
@@ -44,7 +44,7 @@ export function ShopPanel() {
                   disabled={!canAfford}
                   className="w-full rounded-xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-2 py-1 text-[11px] font-bold text-luma-bg0 transition hover:brightness-110 disabled:opacity-40"
                 >
-                  ✨ {item.price}
+                  ✨ {item.price} 星屑
                 </button>
               ) : isEquipped ? (
                 <button
@@ -52,7 +52,7 @@ export function ShopPanel() {
                   onClick={() => equip(null)}
                   className="w-full rounded-xl border border-emerald-300/30 bg-emerald-400/15 px-2 py-1 text-[11px] font-medium text-emerald-200"
                 >
-                  ✓ Equipado
+                  ✓ 已装备
                 </button>
               ) : (
                 <button
@@ -60,7 +60,7 @@ export function ShopPanel() {
                   onClick={() => equip(item.id)}
                   className="w-full rounded-xl border border-white/10 bg-white/[0.06] px-2 py-1 text-[11px] text-luma-ink transition hover:bg-white/[0.1]"
                 >
-                  Equipar
+                  装备
                 </button>
               )}
             </div>

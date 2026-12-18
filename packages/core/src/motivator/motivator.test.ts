@@ -26,7 +26,7 @@ describe("proactiveLine", () => {
 
   it("necessidade social alta -> incentiva conexão humana", () => {
     const line = proactiveLine({ ...neutral, socialNeed: 0.8 }, "2026-05-31");
-    expect(line?.text.toLowerCase()).toMatch(/oi|alguém|alguem/);
+    expect(line?.text.toLowerCase()).toMatch(/发条消息|打个招呼/);
   });
 
   it("contexto neutro -> partilha vida interior (spark)", () => {

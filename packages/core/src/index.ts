@@ -5,6 +5,7 @@ export * from "./safety/safety.js";
 export * from "./ai/prompt.js";
 export * from "./ai/mockProvider.js";
 export * from "./ai/ollamaProvider.js";
+export * from "./ai/openaiProvider.js";
 export * from "./ai/chatService.js";
 export * from "./ai/orchestrator.js";
 export * from "./relationship/relationship.js";

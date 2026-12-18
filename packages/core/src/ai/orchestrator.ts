@@ -5,12 +5,12 @@ import type { ModelInfo, ModelStatus } from "@luma/shared";
 
 /** Modelos locais recomendados (todos rodam via Ollama, offline). */
 export const MODEL_CATALOG: ModelInfo[] = [
-  { id: "tinyllama", name: "TinyLlama", ramGb: 2, sizeGb: 0.6, quality: "basic", note: "Bem leve — roda em quase tudo." },
-  { id: "gemma2:2b", name: "Gemma 2 (2B)", ramGb: 4, sizeGb: 1.6, quality: "good", note: "Leve e simpático." },
-  { id: "phi3:mini", name: "Phi-3 Mini", ramGb: 4, sizeGb: 2.3, quality: "good", note: "Ótimo equilíbrio (padrão)." },
-  { id: "llama3.2:3b", name: "Llama 3.2 (3B)", ramGb: 6, sizeGb: 2.0, quality: "good", note: "Conversa natural." },
-  { id: "qwen2.5:3b", name: "Qwen 2.5 (3B)", ramGb: 6, sizeGb: 1.9, quality: "good", note: "Bom em português." },
-  { id: "mistral", name: "Mistral 7B", ramGb: 8, sizeGb: 4.1, quality: "great", note: "Mais rico — pede mais RAM." },
+  { id: "tinyllama", name: "TinyLlama", ramGb: 2, sizeGb: 0.6, quality: "basic", note: "很轻量 —— 几乎什么电脑都能跑。" },
+  { id: "gemma2:2b", name: "Gemma 2 (2B)", ramGb: 4, sizeGb: 1.6, quality: "good", note: "轻巧又可爱。" },
+  { id: "phi3:mini", name: "Phi-3 Mini", ramGb: 4, sizeGb: 2.3, quality: "good", note: "平衡感很好（默认推荐）。" },
+  { id: "llama3.2:3b", name: "Llama 3.2 (3B)", ramGb: 6, sizeGb: 2.0, quality: "good", note: "对话自然。" },
+  { id: "qwen2.5:3b", name: "Qwen 2.5 (3B)", ramGb: 6, sizeGb: 1.9, quality: "good", note: "中文表现不错。" },
+  { id: "mistral", name: "Mistral 7B", ramGb: 8, sizeGb: 4.1, quality: "great", note: "能力更强 —— 需要更多内存。" },
 ];
 
 const byId = new Map(MODEL_CATALOG.map((m) => [m.id, m]));
@@ -70,10 +70,10 @@ export function pickBestModel(input: OrchestratorInput = {}): {
   const use = installedFit.length ? best(installedFit).id : null;
 
   const reason = !fits.length
-    ? "Pouca RAM detectada — sugerindo o modelo mais leve."
+    ? "检测到的内存较少 —— 推荐最轻量的模型。"
     : use
-      ? "Usando o melhor modelo instalado que cabe na sua RAM."
-      : `Recomendo baixar ${recommend.name} para a sua RAM.`;
+      ? "正在使用已安装且适合你内存的最佳模型。"
+      : `推荐下载 ${recommend.name}，适合你的内存。`;
 
   return { use, recommend: recommend.id, reason };
 }

@@ -21,19 +21,19 @@ const ID_RE = /^[a-z0-9][a-z0-9-]*$/;
 export function validateManifest(input: unknown): ValidationResult {
   const errors: string[] = [];
   const m = input as Partial<PluginManifest> | null;
-  if (!m || typeof m !== "object") return { ok: false, errors: ["manifesto vazio"] };
-  if (typeof m.id !== "string" || !ID_RE.test(m.id)) errors.push("id inválido (use kebab-case)");
-  if (typeof m.name !== "string" || !m.name) errors.push("name obrigatório");
-  if (typeof m.version !== "string" || !m.version) errors.push("version obrigatório");
-  if (!m.kind || !KINDS.includes(m.kind)) errors.push("kind inválido");
-  if (m.data === undefined) errors.push("data ausente");
+  if (!m || typeof m !== "object") return { ok: false, errors: ["清单为空"] };
+  if (typeof m.id !== "string" || !ID_RE.test(m.id)) errors.push("id 无效（请使用 kebab-case）");
+  if (typeof m.name !== "string" || !m.name) errors.push("缺少必填字段 name");
+  if (typeof m.version !== "string" || !m.version) errors.push("缺少必填字段 version");
+  if (!m.kind || !KINDS.includes(m.kind)) errors.push("kind 无效");
+  if (m.data === undefined) errors.push("缺少 data");
   // sprite-pack exige conteúdo coerente + licença (arte de terceiros → NOTICE)
   if (m.kind === "sprite-pack") {
     const d = m.data as Partial<SpritePackData> | undefined;
     if (!d || !Array.isArray(d.sprites) || d.sprites.length === 0) {
-      errors.push("sprite-pack precisa de data.sprites não vazio");
+      errors.push("sprite-pack 需要非空的 data.sprites");
     }
-    if (!m.license) errors.push("sprite-pack precisa declarar license");
+    if (!m.license) errors.push("sprite-pack 需要声明 license");
   }
   return { ok: errors.length === 0, errors };
 }

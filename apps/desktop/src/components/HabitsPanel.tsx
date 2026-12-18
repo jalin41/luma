@@ -19,9 +19,9 @@ export function HabitsPanel() {
   };
 
   return (
-    <div className="flex flex-col gap-2 overflow-auto pr-1">
+    <div className="flex h-full flex-col gap-2 overflow-y-auto pr-1">
       <p className="px-1 text-[11px] text-luma-muted">
-        Pequenos cuidados de hoje. Sem pressa, sem cobrança. 🌿
+        今天的一点点小照顾。不着急，不勉强。🌿
       </p>
       {progress.map((p) => (
         <button
@@ -43,12 +43,12 @@ export function HabitsPanel() {
               {p.def.title}
             </p>
             {p.streak > 0 && (
-              <p className="text-[10px] text-orange-200">🔥 {p.streak} dias</p>
+              <p className="text-[10px] text-orange-200">🔥 连续 {p.streak} 天</p>
             )}
           </div>
           <span className="shrink-0 text-sm">
             {p.doneToday ? (
-              <span className="text-emerald-300">✓ feito</span>
+              <span className="text-emerald-300">✓ 已完成</span>
             ) : (
               <span className="text-luma-muted">✨ {p.def.reward}</span>
             )}

@@ -34,12 +34,12 @@ export function EggHatch({ character, petName, onHatched }: EggHatchProps) {
       {!born ? (
         <>
           <h2 className="text-lg font-extrabold text-luma-ink">
-            Algo está chegando…
+            有什么正在靠近……
           </h2>
           <button
             type="button"
             onClick={crack}
-            aria-label="Chocar o ovo"
+            aria-label="孵化蛋"
             className="relative grid h-44 w-44 place-items-center rounded-full"
           >
             <span
@@ -53,9 +53,9 @@ export function EggHatch({ character, petName, onHatched }: EggHatchProps) {
             </span>
           </button>
           <p className="text-sm text-luma-muted">
-            {taps === 0 && "Toque no ovo com carinho…"}
-            {taps === 1 && "Está se mexendo! Continue…"}
-            {taps === 2 && "Quase lá… mais um toque!"}
+            {taps === 0 && "轻轻点一点蛋……"}
+            {taps === 1 && "它动了！继续点……"}
+            {taps === 2 && "快了……再点一下！"}
           </p>
           <style>{`
             @keyframes luma-wobble {
@@ -71,17 +71,17 @@ export function EggHatch({ character, petName, onHatched }: EggHatchProps) {
         <div className="pop flex flex-col items-center gap-3">
           <PetView character={character} signals={idleSignals} size={150} />
           <h2 className="text-xl font-extrabold text-luma-ink">
-            {petName} nasceu! ✨
+            {petName} 出生啦！✨
           </h2>
           <p className="max-w-xs text-sm text-luma-muted">
-            Cuide bem e ele(a) vai crescer com você — do seu jeitinho.
+            好好照顾它，它会按自己的方式陪你一起长大。
           </p>
           <button
             type="button"
             onClick={onHatched}
             className="rounded-2xl bg-gradient-to-r from-luma-accent to-luma-accent2 px-6 py-2.5 text-sm font-bold text-luma-bg0 shadow-glow transition hover:brightness-110"
           >
-            Conhecer {petName} 💗
+            认识 {petName} 💗
           </button>
         </div>
       )}

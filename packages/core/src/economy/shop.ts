@@ -4,12 +4,12 @@ import type { ShopItem, OwnedItems } from "@luma/shared";
 
 // Catálogo da loja (cosmético). Skins trazem par de cores [claro, escuro].
 export const SHOP_ITEMS: ShopItem[] = [
-  { id: "skin_rose", name: "Rosé", emoji: "🌸", kind: "skin", price: 30, value: "#ffd4e8,#ff9ec7" },
-  { id: "skin_mint", name: "Menta", emoji: "🌿", kind: "skin", price: 30, value: "#c8f5dd,#5fd6a0" },
-  { id: "skin_sky", name: "Céu", emoji: "💙", kind: "skin", price: 30, value: "#cfe6ff,#6aa3e0" },
-  { id: "skin_gold", name: "Dourado", emoji: "⭐", kind: "skin", price: 60, value: "#fff3b0,#ffcf5c" },
-  { id: "skin_violet", name: "Violeta", emoji: "💜", kind: "skin", price: 60, value: "#e9d4ff,#b69cff" },
-  { id: "skin_aurora", name: "Aurora", emoji: "🌌", kind: "skin", price: 120, value: "#c8f5dd,#b69cff" },
+  { id: "skin_rose", name: "玫瑰粉", emoji: "🌸", kind: "skin", price: 30, value: "#ffd4e8,#ff9ec7" },
+  { id: "skin_mint", name: "薄荷绿", emoji: "🌿", kind: "skin", price: 30, value: "#c8f5dd,#5fd6a0" },
+  { id: "skin_sky", name: "天空蓝", emoji: "💙", kind: "skin", price: 30, value: "#cfe6ff,#6aa3e0" },
+  { id: "skin_gold", name: "流光金", emoji: "⭐", kind: "skin", price: 60, value: "#fff3b0,#ffcf5c" },
+  { id: "skin_violet", name: "紫罗兰", emoji: "💜", kind: "skin", price: 60, value: "#e9d4ff,#b69cff" },
+  { id: "skin_aurora", name: "极光", emoji: "🌌", kind: "skin", price: 120, value: "#c8f5dd,#b69cff" },
 ];
 
 const itemIndex = new Map(SHOP_ITEMS.map((i) => [i.id, i]));

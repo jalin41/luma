@@ -127,12 +127,12 @@ export function stageScale(stage: LifeStage): number {
 /** Rótulo amigável do estágio (para a UI, sem números). */
 export function stageLabel(stage: LifeStage): string {
   const label: Record<LifeStage, string> = {
-    egg: "Ovo",
-    baby: "Bebê",
-    child: "Filhote",
-    teen: "Jovem",
-    adult: "Adulto",
-    elder: "Sábio",
+    egg: "蛋",
+    baby: "宝宝",
+    child: "幼崽",
+    teen: "少年",
+    adult: "成年",
+    elder: "睿智",
   };
   return label[stage];
 }

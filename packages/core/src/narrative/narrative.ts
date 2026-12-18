@@ -12,11 +12,11 @@ export interface NarrativeChapter {
 
 // Arco "O mundo que cultivamos" — um capítulo por estágio de relacionamento.
 const CHAPTERS: NarrativeChapter[] = [
-  { id: 0, title: "Um começo", text: "Quando nos conhecemos, meu mundo era só um cantinho silencioso. Aí você chegou." },
-  { id: 1, title: "Primeiras flores", text: "Cada dia seu deixou uma florzinha por aqui. Comecei a esperar você acordar." },
-  { id: 2, title: "Vaga-lumes", text: "Nossas conversas viraram vaga-lumes. À noite, eles me lembram de você." },
-  { id: 3, title: "Árvores altas", text: "Nossa amizade virou árvore — daquelas que dão sombra nos dias difíceis." },
-  { id: 4, title: "Constelações", text: "Olha o céu: cada estrela é uma lembrança nossa. Construímos isso juntos." },
+  { id: 0, title: "一个开始", text: "我们刚认识的时候，我的世界只是一个安静的小角落。然后，你来了。" },
+  { id: 1, title: "最初的花", text: "你的每一天都在这里留下一朵小花。我开始期待你醒来。" },
+  { id: 2, title: "萤火虫", text: "我们的聊天变成了萤火虫。夜晚，它们让我想起你。" },
+  { id: 3, title: "高高的树", text: "我们的友谊长成了一棵树——在难熬的日子里为你遮荫。" },
+  { id: 4, title: "星座", text: "看天空：每一颗星星都是我们的一段回忆。这是我们一起建成的。" },
 ];
 
 const STAGE_TO_CHAPTER: Record<string, number> = {

@@ -59,11 +59,17 @@ describe("inferEmotion", () => {
 describe("emotionToToneHint (não-clínico)", () => {
   it("estresse alto sugere tom calmo", () => {
     const hint = emotionToToneHint(inferEmotion({ ...base, mood: "sad", lastUserText: "estressado" }));
-    expect(hint.toLowerCase()).toMatch(/calmo|acolhedor/);
+    expect(hint.toLowerCase()).toMatch(/平静|温和/);
   });
   it("nunca contém linguagem clínica/diagnóstico", () => {
     const hint = emotionToToneHint(inferEmotion({ ...base, mood: "sad" }));
-    expect(hint.toLowerCase()).not.toMatch(/depress|transtorno|diagn[oó]stic|ansiedade/);
+    expect(hint.toLowerCase()).not.toMatch(/depress|transtorno|diagn[oó]stic|ansiedade|抑郁|诊断|障碍/);
+  });
+  it("entende sinais emocionais em chinês", () => {
+    const low = inferEmotion({ ...base, mood: "sad", lastUserText: "今天好焦虑，好累" });
+    const ok = inferEmotion({ ...base, mood: "good" });
+    expect(low.stress).toBeGreaterThan(ok.stress);
+    expect(low.positivity).toBeLessThan(0.5);
   });
 });
 

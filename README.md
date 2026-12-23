@@ -263,7 +263,7 @@ luma/
 
 ## 📜 许可证与声明
 
-代码基于 **MIT License**，见 [LICENSE](LICENSE)。第三方内容与署名见 [NOTICE](NOTICE)。
+代码基于 **MIT License**，英文原文见 [LICENSE](LICENSE)，中文参考翻译见 [LICENSE.zh-CN.md](LICENSE.zh-CN.md)（以英文原文为准）。第三方内容与署名见 [NOTICE](NOTICE)。
 
 <div align="center">
 

@@ -39,9 +39,13 @@
 ## 🎬 20 秒先看效果
 
 <p align="center">
-  <img src="docs/media/cover.png" width="270" alt="LUMA 20 秒演示封面" />
+  <a href="docs/media/LUMA-short-1080x1920.mp4">
+    <img src="docs/media/cover.png" width="270" alt="点击播放 LUMA 20 秒演示视频" />
+  </a>
   <br/>
-  <sub>20 秒功能演示 · 1080×1920 竖屏</sub>
+  <a href="docs/media/LUMA-short-1080x1920.mp4"><b>▶ 点击播放 20 秒演示视频（1080×1920）</b></a>
+  <br/>
+  <sub>点击封面或上方链接即可观看 · 竖屏演示</sub>
 </p>
 
 ---

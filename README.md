@@ -2,30 +2,31 @@
 
 <img src="docs/art/logo.svg" alt="LUMA" width="460" />
 
-### Um ser vivo digital que mora no seu computador e cresce com você. 🌙
+### 一只住在你电脑里、会记得你的 AI 电子宠物 🌙
 
-Companhia • bem-estar • autocuidado • memória viva — **offline-first, local e seu**
-(IA local Ollama ou gateway OpenAI-compatible opcional).
-
-<br/>
-
-<!-- Badge do projeto -->
-![LUMA](https://img.shields.io/badge/LUMA-um%20companheiro%20digital-ff9ec7?style=for-the-badge&labelColor=1c1b29)
-![Status](https://img.shields.io/badge/status-MVP%20em%20evolução-b69cff?style=for-the-badge&labelColor=1c1b29)
-![Offline first](https://img.shields.io/badge/offline-first-5fd6a0?style=for-the-badge&labelColor=1c1b29)
-![Licença](https://img.shields.io/badge/licença-MIT-eef0f5?style=for-the-badge&labelColor=1c1b29)
+**桌宠陪伴 • 长期记忆 • AI 学习搭子 • 温柔自律 • 本地隐私**
 
 <br/>
 
-**Stack**
+![LUMA](https://img.shields.io/badge/LUMA-AI%20Desktop%20Pet-ff9ec7?style=for-the-badge&labelColor=1c1b29)
+![Status](https://img.shields.io/badge/status-MVP%20%E6%8C%81%E7%BB%AD%E6%BC%94%E8%BF%9B-b69cff?style=for-the-badge&labelColor=1c1b29)
+![Offline First](https://img.shields.io/badge/offline-first-5fd6a0?style=for-the-badge&labelColor=1c1b29)
+![License](https://img.shields.io/badge/license-MIT-eef0f5?style=for-the-badge&labelColor=1c1b29)
+![Tests](https://img.shields.io/badge/tests-262%20passed-38c98a?style=for-the-badge&labelColor=1c1b29)
+![Stars](https://img.shields.io/github/stars/jalin41/luma?style=for-the-badge&color=ffb3d1&labelColor=1c1b29)
 
-![Tauri](https://img.shields.io/badge/Tauri-24C8DB?style=flat-square&logo=tauri&logoColor=white)
+<br/>
+
+**技术栈**
+
+![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square&logo=tauri&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![React](https://img.shields.io/badge/React-18-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Zustand](https://img.shields.io/badge/Zustand-2d2d2d?style=flat-square)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=three.js&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
 ![Ollama](https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)
@@ -35,191 +36,242 @@ Companhia • bem-estar • autocuidado • memória viva — **offline-first, l
 
 ---
 
-## ✨ O que é o LUMA
+## 🎬 20 秒先看效果
 
-O **LUMA** é um companheiro digital que vive na sua área de trabalho. Você adota
-uma criatura, ela **nasce de um ovo**, cresce conforme você cuida de si mesmo, e
-constrói com você um **mundo vivo** que reflete a sua jornada — sem números, sem
-cobrança, sem julgamento.
+<p align="center">
+  <img src="docs/media/cover.png" width="270" alt="LUMA 20 秒演示封面" />
+  <br/>
+  <sub>20 秒功能演示 · 1080×1920 竖屏</sub>
+</p>
 
-É a mistura de **Tamagotchi + Finch + Replika + Animal Crossing**, mas com uma
-combinação que ninguém mais junta:
+---
 
-> 🪄 **Ser vivo no desktop + IA 100% local + memória persistente + mundo espelho +
-> ética no núcleo.** Tudo offline, privado e seu.
+## ✨ LUMA 是什么
+
+**LUMA** 是一个 **开源、离线优先的桌面 AI 电子宠物**。
+
+你从 100 只小生物里领养一只，它从一颗蛋开始孵化，随着你的陪伴和照顾慢慢长大。它可以变成透明的小桌宠待在桌面角落，也可以打开完整面板，和你一起聊天、学习、记录心情、养成习惯，经营一个只属于你的镜像小世界。
+
+它是 **Tamagotchi + Finch + Replika + Animal Crossing** 的结合体，但把几个关键体验放在了一起：
+
+> 🪄 **原生桌面伴侣 + 本地/自建 AI + 长期记忆 + 治愈系自律世界 + 隐私优先 + 安全层**
 
 <div align="center">
 <br/>
 <table>
 <tr>
-<td align="center" width="33%">🥚<br/><b>Nasce e cresce</b><br/><sub>ovo → bebê → adulto, conforme o cuidado</sub></td>
-<td align="center" width="33%">🧠<br/><b>Lembra de você</b><br/><sub>memória viva + IA local (Ollama)</sub></td>
-<td align="center" width="33%">🌌<br/><b>Mundo espelho</b><br/><sub>sua jornada vira paisagem</sub></td>
+<td align="center" width="33%">🥚<br/><b>孵化与成长</b><br/><sub>蛋 → 宝宝 → 成年，慢慢长大</sub></td>
+<td align="center" width="33%">🧠<br/><b>记得你的 AI</b><br/><sub>长期记忆 + 话题召回 + 学习问答</sub></td>
+<td align="center" width="33%">🐾<br/><b>透明桌宠</b><br/><sub>桌面悬浮 / 可拖动 / 悬停互动</sub></td>
 </tr>
 <tr>
-<td align="center">🌿<br/><b>Autocuidado gentil</b><br/><sub>hábitos, respiração, diário</sub></td>
-<td align="center">💛<br/><b>Ponte para ajuda real</b><br/><sub>rede de apoio + CVV/CAPS/SAMU</sub></td>
-<td align="center">🔒<br/><b>Privacidade radical</b><br/><sub>tudo local, exportável, apagável</sub></td>
+<td align="center">🌌<br/><b>镜像世界</b><br/><sub>你的记录变成星星和花园</sub></td>
+<td align="center">🌿<br/><b>温柔自律</b><br/><sub>习惯打卡、日记、呼吸、钓鱼</sub></td>
+<td align="center">🔒<br/><b>隐私优先</b><br/><sub>本地存储，可导出、可清除</sub></td>
 </tr>
 </table>
 </div>
 
-### O que o LUMA **não** é
-Terapia, diagnóstico ou tratamento médico — e nunca substitui um profissional de
-saúde, um psicólogo ou um amigo. Ele é **companhia e bem-estar**, e sempre incentiva
-a conexão humana real. A camada de segurança ([Safety Layer](docs/07-SAFETY-LAYER.md))
-é obrigatória em toda interação com a IA.
+### LUMA **不是**什么
+
+LUMA 是 **陪伴与生活支持工具**，不是心理治疗、医疗诊断或专业咨询的替代品，也不能替代真实世界中的人际连接。如遇紧急情况，请联系当地专业机构或急救服务。Safety Layer 包裹全部 AI 输入输出，详见 [docs/07-SAFETY-LAYER.md](docs/07-SAFETY-LAYER.md)。
 
 ---
 
-## 🖼️ Visual
+## 🖼️ 界面预览与视觉
 
-> Personagens em estilo **kawaii vetorial** (corpo inteiro, traços por espécie,
-> cor única por personagem). Abra as galerias no navegador:
+<p align="center">
+  <img src="docs/art/screenshot-pet.png" width="230" alt="桌宠模式" />
+  <img src="docs/art/screenshot-home.png" width="230" alt="主面板" />
+  <img src="docs/art/screenshot-chat.png" width="230" alt="AI 聊天与学习问答" />
+</p>
+<p align="center">
+  <sub>桌宠模式 · 主面板 · AI 陪伴与学习问答</sub>
+</p>
 
-| Galeria | Arquivo |
-|---------|---------|
-| 🐾 100 personagens | [`docs/art/catalog-gallery.html`](docs/art/catalog-gallery.html) |
-| 🎬 Pet animado (5 estados) | [`docs/art/pet-animated-demo.html`](docs/art/pet-animated-demo.html) |
-| 🎨 Estilos de arte | [`docs/art/style-preview.html`](docs/art/style-preview.html) |
+<p align="center">
+  <img src="docs/art/screenshot-world.png" width="230" alt="镜像世界" />
+</p>
 
-<sub>A direção de arte é **híbrida**: vetorial por padrão (escala para 100+), com
-caminho para sprites/ilustração ricos via Plugin Engine — ver
-[docs/15-ARTE-PIPELINE-HIBRIDO.md](docs/15-ARTE-PIPELINE-HIBRIDO.md).</sub>
+> 角色采用 **kawaii 矢量风**（轻量、可无限缩放）；幽灵类别额外提供 **Three.js 3D 体积版**。在浏览器中打开图鉴和动画演示：
+
+| 素材 | 文件 |
+|------|------|
+| 🐾 100 只角色图鉴 | [`docs/art/catalog-gallery.html`](docs/art/catalog-gallery.html) |
+| 🎬 宠物动画演示 | [`docs/art/pet-animated-demo.html`](docs/art/pet-animated-demo.html) |
+| 🎨 画风对比 | [`docs/art/style-preview.html`](docs/art/style-preview.html) |
+
+<sub>美术方向是 **混合管线**：默认矢量风，同时支持通过 Plugin Engine 接入更精致的立绘/精灵资源 — 见 [docs/15-ARTE-PIPELINE-HIBRIDO.md](docs/15-ARTE-PIPELINE-HIBRIDO.md)。</sub>
 
 ---
 
-## 🧩 Funcionalidades
+## 🧩 功能一览
 
 <div align="center">
 
 | | | |
 |---|---|---|
-| 🏡 **Casa** — pet vivo, reage ao humor | 💬 **Conversa** — IA local/opcional com memória | 🌌 **Mundo espelho** — paisagem da jornada |
-| 📖 **História** — narrativa contínua | 📓 **Diário** — vira estrelas no mundo | 🌿 **Hábitos** — check-in gentil + streak |
-| 🫧 **Respirar** — minigame de calma | 🎣 **Pescar** — minigame cozy | 🎀 **Loja** — skins (fagulhas) |
-| 💛 **Apoio** — contatos + recursos de crise | 🏆 **Conquistas** — badges sem punição | ⚙️ **Ajustes** — IA, país, privacidade |
-| 🐾 **Modo 桌宠** — janela transparente no desktop + bandeja | 🧼 **Necessidades gentis** — fome/limpeza sem barras | 🚀 **Início automático** — opcional no Windows |
+| 🐾 **桌宠模式** — 透明悬浮、可拖动、鼠标穿透、托盘常驻 | 🏡 **主面板** — 液态玻璃界面、2D/3D 宠物 | 🍖 **温柔需求系统** — 饱食/清洁，不显示焦虑数值条 |
+| 🥚 **成长系统** — 蛋 → 宝宝 → 儿童 → 青少年 → 成年 → 老年 | 💬 **AI 对话** — 离线简易 / 本地 Ollama / 网关 | 🧠 **长期记忆** — 自动提取、话题召回、滚动摘要 |
+| 📚 **学习问答** — 逐字输入问题，实时解答 | 🌿 **习惯打卡** — 温和 streak、星屑奖励 | 📓 **日记** — 写下的回忆变成世界里的星星 |
+| 🌌 **镜像世界** — 你的坚持变成花园与星空 | 🫧 **呼吸练习** — 引导式 calm 小游戏 | 🎣 **钓鱼小游戏** — 轻松治愈互动 |
+| 🎀 **商店与皮肤** — 星屑解锁角色配色 | 🏆 **成就系统** — 徽章与温柔庆祝 | 💛 **支持网络** — 求助资源、可信任联系人、安全计划 |
+| 🔒 **隐私控制** — 导出/导入备份、清空聊天、清除全部数据 | ☁️ **可选同步** — 本地/混合/云端，默认完全离线 | 🚀 **Windows 开机自启** — 可选开启 |
 
 </div>
 
-**Por baixo:** Emotional Context Engine (lê o tom, sem clínica), Memory tiers
-(curto/longo/emocional/marco + resumo rolante), Growth Engine (ciclo de vida),
-AI Orchestrator (escolhe o melhor modelo local pela sua RAM), Safety Layer,
-Plugin Engine (extensível), necessidades gentis, sync opt-in e mais.
+**底层能力：** Emotional Context Engine（读懂对话情绪，不临床化）、Memory tiers（短/长/情绪/里程碑记忆 + 滚动摘要）、Growth Engine（生命周期与成长分支）、AI Orchestrator（按内存推荐本地模型）、Safety Layer、Plugin Engine、需求系统、可选 Sync Engine 等 20+ 个纯函数引擎。
 
 ---
 
-## 🚀 Começando
+## 🚀 快速开始
 
-### Pré-requisitos
-- [Node.js](https://nodejs.org) 18+ e [pnpm](https://pnpm.io) 9+
-- [Rust](https://rustup.rs) (para o app desktop via Tauri)
-- _(opcional)_ [Ollama](https://ollama.com) para IA local de verdade
+### 环境要求
 
-### Rodar o app desktop
+- [Node.js](https://nodejs.org) 18+ 和 [pnpm](https://pnpm.io) 9+
+- [Rust](https://rustup.rs)（运行桌面端 Tauri 需要）
+- Windows 10/11（当前主要验证平台）
+- *可选*：[Ollama](https://ollama.com)（本地 AI 对话）
+
+### 启动桌面端（推荐）
+
 ```bash
+cd luma
 pnpm install
 pnpm --filter @luma/desktop tauri dev
 ```
 
-### IA local (opcional)
+Windows 下也可以直接双击根目录的 **`LUMA-app.bat`**，保持弹出的终端窗口开启。首次启动需要编译 Rust，时间会稍长。
+
+> 启动后点击标题栏右上角 🐾 可切换桌宠模式；关闭窗口隐藏到托盘，托盘右键可退出。
+
+### 只预览界面（浏览器）
+
 ```bash
-ollama pull phi3:mini      # ou gemma2:2b, llama3.2, qwen2.5, mistral...
-# depois, no app: ⚙️ Ajustes → IA local (Ollama) → Testar conexão
+pnpm --filter @luma/desktop dev
+# http://localhost:1420
 ```
 
-### Gateway OpenAI-compatible (opcional)
-No app: ⚙️ Ajustes → 单位网关, informe Base URL (`http://host:port` ou `.../v1`),
-API Key e modelo (ex.: New API, LM Studio, vLLM, DeepSeek). Nesse modo as mensagens
-do chat são enviadas ao gateway; a API Key fica apenas no seu computador (localStorage
-+ SQLite local, em texto puro — não use em computador público). Memórias e diário
-continuam locais.
+浏览器模式只能看 UI；透明桌宠窗口、托盘、SQLite、开机自启等 Tauri 原生能力需要运行桌面端。
 
-### Comandos úteis
+### 可选：官网 / 同步 API
+
 ```bash
-pnpm -r test            # roda todos os testes (Vitest)
-pnpm -r typecheck       # checagem de tipos
-pnpm --filter @luma/characters generate   # (re)gera os 100 personagens
-pnpm --filter @luma/characters gallery    # gera a galeria visual
+pnpm --filter @luma/web dev      # 官网预览，http://localhost:3000
+pnpm --filter @luma/api start    # 本地同步 API，http://127.0.0.1:4000
+```
+
+也可以使用根目录的 `LUMA-site.bat`、`LUMA-api.bat`。
+
+### 常用开发命令
+
+```bash
+pnpm -r test          # 运行全部 Vitest 测试（262 个）
+pnpm -r typecheck     # 全部类型检查
+pnpm --filter @luma/desktop build   # 桌面端生产构建
+pnpm --filter @luma/characters generate   # (重新)生成 100 个角色
+pnpm --filter @luma/characters gallery    # 生成角色图鉴
 ```
 
 ---
 
-## 🏛️ Arquitetura
+## 🤖 AI 配置（三种模式）
 
-Monorepo **offline-first** com engines de domínio puras (testáveis, reutilizáveis
-entre Desktop / Web / Mobile).
+打开桌面端 **⚙️ 设置 → 宠物的智能**：
 
+| 模式 | 说明 | 联网 / 隐私 |
+|------|------|-------------|
+| 🌙 **简易（离线）** | 内置温暖回复模板，无需配置，开箱即用 | 完全离线，不发送任何请求 |
+| 🧠 **本地 Ollama** | 连接本机 Ollama（默认 `http://localhost:11434`），按内存推荐模型 | 100% 本地推理 |
+| 🌐 **OpenAI 兼容网关** | 填写 Base URL、API Key、模型 id；支持 New API、LM Studio、vLLM、DeepSeek 等 | 对话发送到你的网关；API Key 仅保存在本机（localStorage + SQLite 明文，公用电脑慎用） |
+
+```bash
+# Ollama 示例
+ollama pull phi3:mini
+# 然后在应用中：⚙️ 设置 → 本地 Ollama → 测试连接
 ```
-tamago/
+
+---
+
+## 🔒 隐私与数据
+
+- 默认数据保存在本机：`localStorage` 缓存 + 本地 SQLite 镜像（`app_kv`、`character_states`）
+- 聊天、长期记忆、日记、习惯、联系人均可在设置中管理或删除
+- 支持基础导出/导入备份与「从零开始（清除所有数据）」；清除会同时清理 localStorage 和 SQLite 本地表
+- 简易模式与 Ollama 不会向外部发送对话；网关模式只会把对话请求发送到你填写的网关
+- 同步默认关闭；本地同步 API 默认只监听 `127.0.0.1`
+
+---
+
+## 🏛️ 架构
+
+Monorepo **offline-first**，领域引擎纯函数化，可复用 Desktop / Web / Mobile。
+
+```text
+luma/
 ├── packages/
-│   ├── shared/      # tipos + contratos (sem I/O, sem framework)
-│   ├── core/        # 20+ engines puras: tamagotchi, memory, emotion, growth,
-│   │                #   ai, safety, world, narrative, plugin, fishing...
-│   ├── characters/  # 100 personagens (gerador) + renderizador SVG
-│   └── db/          # schema SQLite + PostgreSQL
+│   ├── shared/      # 共享类型 + 契约（无 I/O、无框架）
+│   ├── core/        # 20+ 纯引擎：tamagotchi, memory, emotion, growth,
+│   │                #   ai, safety, world, narrative, plugin, fishing, sync...
+│   ├── characters/  # 100 个角色（生成器）+ SVG 渲染器
+│   └── db/          # SQLite + PostgreSQL schema
 └── apps/
-    ├── desktop/     # Tauri + React + Zustand + Tailwind (app nativo + 3D ghost)
-    ├── web/         # site institucional Next.js
-    └── api/         # API de sync opcional (padrão: só 127.0.0.1)
+    ├── desktop/     # Tauri 2 + React + Zustand + Tailwind + Three.js
+    ├── web/         # Next.js 官网
+    └── api/         # 可选同步 API（默认仅 127.0.0.1）
 ```
 
-📚 **Documentação completa** em [`docs/`](docs/):
-[Arquitetura](docs/01-ARQUITETURA.md) ·
-[Roadmap](docs/02-ROADMAP.md) ·
-[Banco de dados](docs/03-BANCO-DE-DADOS.md) ·
-[Memory Engine](docs/06-MEMORY-ENGINE.md) ·
-[Safety Layer](docs/07-SAFETY-LAYER.md) ·
-[Estado atual](docs/00-CURRENT-STATE.md) ·
-[Plano de implementação](docs/00-IMPLEMENTATION-PLAN.md)
+📚 **文档：** [架构](docs/01-ARQUITETURA.md) · [路线图](docs/02-ROADMAP.md) · [数据库](docs/03-BANCO-DE-DADOS.md) · [Memory Engine](docs/06-MEMORY-ENGINE.md) · [Safety Layer](docs/07-SAFETY-LAYER.md) · [当前状态](docs/13-STATUS-ATUAL.md) · [同步引擎](docs/16-SYNC-ENGINE.md)
 
-### Princípios inegociáveis
-1. **Offline-first** — funciona 100% sem internet.
-2. **Sem barras** — o estado é *sentido* (luz, clima, animação), não lido em números.
-3. **Sem culpa, sem manipulação** — o pet nunca usa "você me abandonou".
-4. **Privacidade radical** — dados locais, exportáveis e apagáveis.
-5. **Ética no núcleo** — a Safety Layer envolve toda I/O da IA.
+### 核心原则
+
+1. **Offline-first** — 没有网络也能完整使用
+2. **不用数值制造焦虑** — 状态通过光线、天气、动画被“感受到”
+3. **不制造负罪感** — 宠物不会说“你抛弃了我”
+4. **隐私优先** — 数据本地、可导出、可清除
+5. **伦理内置** — Safety Layer 包裹全部 AI 输入输出
 
 ---
 
-## 🤝 Contribuindo
+## 🤝 参与贡献
 
-Toda ajuda é bem-vinda — de código a arte, de ideias a tradução. Leia o guia
-completo em **[CONTRIBUTING.md](CONTRIBUTING.md)**.
+欢迎一切帮助——代码、美术、翻译、测试、文档或好点子。完整指南见 **[CONTRIBUTING.md](CONTRIBUTING.md)**。
 
-**Formas de contribuir:**
-- 🎨 **Criar personagens ou sprites** (o Plugin Engine aceita packs!)
-- 🐛 **Reportar bugs** ou sugerir features via [Issues](../../issues)
-- 💻 **Código** — pegue uma issue marcada `good first issue`
-- 🌍 **Tradução** e acessibilidade
-- 📖 **Documentação**
+- 🎨 **创作角色 / 皮肤 / 精灵**（Plugin Engine 支持资源包）
+- 🐛 **反馈 Bug 或建议**：[提交 Issue](https://github.com/jalin41/luma/issues)
+- 💻 **贡献代码** — 挑一个感兴趣的优化或功能提 PR
+- 🌍 **翻译与无障碍**
+- 📖 **完善文档**
 
-> 💗 Este é um projeto de **bem-estar**. Pedimos que toda contribuição respeite a
-> filosofia do LUMA: gentileza, privacidade e nada que substitua ajuda profissional.
+> 💗 这是一个关于 **温柔陪伴** 的项目。贡献时请保持善意，尊重隐私，不制造焦虑，也不替代专业帮助。
 
 ---
 
-## 🗺️ Roadmap
+## 🗺️ 路线图
 
-- [x] **Fase 1** — Desktop Pet + Character + Mood
-- [x] **Fase 2** — Chat + IA Local + Memory
-- [x] **Fase 3** — Relationship + World + Hábitos + Crescimento
-- [x] **Sprints A–D** — Emoção, Memória em camadas, Narrativa, Eventos, AI Orchestrator, Plugin Engine
-- [ ] **Fase 4** — Web sincronizada + Backend + Sync (site, API de sync opt-in e pull no desktop já existem)
-- [ ] **V2** — Família do pet (moradores), Mobile, galeria comunitária
+- [x] **Fase 1** — 桌面宠物 + 角色 + 情绪
+- [x] **Fase 2** — 对话 + 本地 AI + 记忆
+- [x] **Fase 3** — 关系 + 镜像世界 + 习惯 + 成长
+- [x] **Sprints A–D** — 情绪、分层记忆、叙事、事件、AI Orchestrator、Plugin Engine
+- [x] **体验升级** — 透明桌宠、托盘/自启、3D 幽灵、需求系统、液态玻璃 UI
+- [ ] **Fase 4** — Web 同步 + 同步持久化 + 完整 Outbox/墓碑
+- [ ] **V2** — 宠物家族、移动端、社区画廊、TTS / 宠物梦境
 
-Detalhes em [docs/02-ROADMAP.md](docs/02-ROADMAP.md) e [docs/14-ROADMAP-UNIFICADO.md](docs/14-ROADMAP-UNIFICADO.md).
+详见 [docs/14-ROADMAP-UNIFICADO.md](docs/14-ROADMAP-UNIFICADO.md)。
 
 ---
 
-## 📜 Licença & Crédito
+## 📜 许可证与声明
 
-Código sob licença **MIT** (ver [LICENSE](LICENSE)). Conteúdo de terceiros, quando
-reutilizado, é creditado em [NOTICE](NOTICE).
+代码基于 **MIT License**，见 [LICENSE](LICENSE)。第三方内容与署名见 [NOTICE](NOTICE)。
 
 <div align="center">
+
 <br/>
-<sub>Feito com 💗 para fazer companhia.</sub><br/>
-<sub><b>LUMA não substitui ajuda profissional.</b> Em crise no Brasil, ligue para o <b>CVV: 188</b> (24h, gratuito).</sub>
+
+**如果 LUMA 让你觉得有一点点温暖，欢迎点一个 ⭐ Star，让更多人看到这个开源小项目。**
+
+<sub>LUMA 是陪伴与关怀工具，不能替代心理治疗、医疗诊断或专业建议。</sub><br/>
+<sub>如遇紧急情况，请联系当地急救服务；中国大陆心理援助热线可拨打 <b>12356</b>。</sub>
+
 </div>
